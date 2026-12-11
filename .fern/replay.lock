@@ -30,5 +30,213 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-go-sdk: 1.57.10
-current_generation: 38710398c038520b6ad4259913c3e0ad3c318cf1
-patches: []
+  - commit_sha: 81bdf7f323c87679c4db5360b413b75db4045e33
+    tree_hash: 876970d7bab8e50dcad72c27a387f5fd75630088
+    timestamp: 2026-12-11T18:02:22.249Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-go-sdk: 1.74.0
+current_generation: 81bdf7f323c87679c4db5360b413b75db4045e33
+patches:
+  - id: patch-8157dd0f
+    content_hash: sha256:c9e3be677c8debf9de16e7103d8dc51d343a76e92fcf521e7febcc5a332dd9ad
+    original_commit: 8157dd0f6eb5c9b084eef4bf0f3cf6e2d34e4407
+    original_message: Release v1.0.3
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: 39d2cd93f6c7845b13bbc7cd5505d32507c8492e
+    files:
+      - core/request_option.go
+    patch_content: |+
+      diff --git a/core/request_option.go b/core/request_option.go
+      index ab9bd37..21cfb20 100644
+      --- a/core/request_option.go
+      +++ b/core/request_option.go
+      @@ -65,8 +65,8 @@ func (r *RequestOptions) cloneHeader() http.Header {
+       	headers := r.HTTPHeader.Clone()
+       	headers.Set("X-Fern-Language", "Go")
+       	headers.Set("X-Fern-SDK-Name", "github.com/mailchimp/mailchimp-marketing-go-sdk")
+      -	headers.Set("X-Fern-SDK-Version", "v0.0.196")
+      -	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/0.0.196")
+      +	headers.Set("X-Fern-SDK-Version", "v1.0.3")
+      +	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/1.0.3")
+       	return headers
+       }
+       
+    theirs_snapshot:
+      core/request_option.go: |
+        // Code generated from our API definition. DO NOT EDIT.
+
+        package core
+
+        import (
+        	http "net/http"
+        	url "net/url"
+        )
+
+        // RequestOption adapts the behavior of the client or an individual request.
+        type RequestOption interface {
+        	applyRequestOptions(*RequestOptions)
+        }
+
+        // RequestOptions defines all of the possible request options.
+        //
+        // This type is primarily used by the generated code and is not meant
+        // to be used directly; use the option package instead.
+        type RequestOptions struct {
+        	BaseURL                    string
+        	HTTPClient                 HTTPClient
+        	HTTPHeader                 http.Header
+        	BodyProperties             map[string]interface{}
+        	QueryParameters            url.Values
+        	MaxAttempts                uint
+        	MaxBufSize                 int
+        	MaxStreamReconnectAttempts uint
+        	DisableStreamReconnection  bool
+        	DisableRetries             bool
+        	Token                      string
+        	TokenFunc                  func() (string, error)
+        }
+
+        // NewRequestOptions returns a new *RequestOptions value.
+        //
+        // This function is primarily used by the generated code and is not meant
+        // to be used directly; use RequestOption instead.
+        func NewRequestOptions(opts ...RequestOption) *RequestOptions {
+        	options := &RequestOptions{
+        		HTTPHeader:      make(http.Header),
+        		BodyProperties:  make(map[string]interface{}),
+        		QueryParameters: make(url.Values),
+        	}
+        	for _, opt := range opts {
+        		opt.applyRequestOptions(options)
+        	}
+        	return options
+        }
+
+        // ToHeader maps the configured request options into a http.Header used
+        // for the request(s).
+        func (r *RequestOptions) ToHeader() http.Header {
+        	header := r.cloneHeader()
+        	if r.Token != "" {
+        		header.Set("Authorization", "Bearer "+r.Token)
+        	} else if r.TokenFunc != nil {
+        		if token, err := r.TokenFunc(); err == nil && token != "" {
+        			header.Set("Authorization", "Bearer "+token)
+        		}
+        	}
+        	return header
+        }
+
+        func (r *RequestOptions) cloneHeader() http.Header {
+        	headers := r.HTTPHeader.Clone()
+        	headers.Set("X-Fern-Language", "Go")
+        	headers.Set("X-Fern-SDK-Name", "github.com/mailchimp/mailchimp-marketing-go-sdk")
+        	headers.Set("X-Fern-SDK-Version", "v1.0.3")
+        	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/1.0.3")
+        	return headers
+        }
+
+        // BaseURLOption implements the RequestOption interface.
+        type BaseURLOption struct {
+        	BaseURL string
+        }
+
+        func (b *BaseURLOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.BaseURL = b.BaseURL
+        }
+
+        // HTTPClientOption implements the RequestOption interface.
+        type HTTPClientOption struct {
+        	HTTPClient HTTPClient
+        }
+
+        func (h *HTTPClientOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.HTTPClient = h.HTTPClient
+        }
+
+        // HTTPHeaderOption implements the RequestOption interface.
+        type HTTPHeaderOption struct {
+        	HTTPHeader http.Header
+        }
+
+        func (h *HTTPHeaderOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.HTTPHeader = h.HTTPHeader
+        }
+
+        // BodyPropertiesOption implements the RequestOption interface.
+        type BodyPropertiesOption struct {
+        	BodyProperties map[string]interface{}
+        }
+
+        func (b *BodyPropertiesOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.BodyProperties = b.BodyProperties
+        }
+
+        // QueryParametersOption implements the RequestOption interface.
+        type QueryParametersOption struct {
+        	QueryParameters url.Values
+        }
+
+        func (q *QueryParametersOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.QueryParameters = q.QueryParameters
+        }
+
+        // MaxAttemptsOption implements the RequestOption interface.
+        type MaxAttemptsOption struct {
+        	MaxAttempts uint
+        }
+
+        func (m *MaxAttemptsOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxAttempts = m.MaxAttempts
+        }
+
+        // MaxBufSizeOption implements the RequestOption interface.
+        type MaxBufSizeOption struct {
+        	MaxBufSize int
+        }
+
+        func (m *MaxBufSizeOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxBufSize = m.MaxBufSize
+        }
+
+        // MaxStreamReconnectAttemptsOption implements the RequestOption interface.
+        type MaxStreamReconnectAttemptsOption struct {
+        	MaxStreamReconnectAttempts uint
+        }
+
+        func (m *MaxStreamReconnectAttemptsOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxStreamReconnectAttempts = m.MaxStreamReconnectAttempts
+        }
+
+        // WithoutStreamReconnectionOption implements the RequestOption interface.
+        type WithoutStreamReconnectionOption struct{}
+
+        func (w *WithoutStreamReconnectionOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.DisableStreamReconnection = true
+        }
+
+        // WithoutRetriesOption implements the RequestOption interface.
+        type WithoutRetriesOption struct{}
+
+        func (w *WithoutRetriesOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.DisableRetries = true
+        }
+
+        // TokenOption implements the RequestOption interface.
+        type TokenOption struct {
+        	Token string
+        }
+
+        func (t *TokenOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.Token = t.Token
+        }
+
+        // TokenFuncOption implements the RequestOption interface.
+        type TokenFuncOption struct {
+        	TokenFunc func() (string, error)
+        }
+
+        func (t *TokenFuncOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.TokenFunc = t.TokenFunc
+        }
+    status: unresolved
