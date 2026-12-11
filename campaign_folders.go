@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -22,10 +38,12 @@ type CreateCampaignFoldersRequest struct {
 }
 
 func (c *CreateCampaignFoldersRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -69,10 +87,12 @@ type DeleteCampaignFoldersRequest struct {
 }
 
 func (d *DeleteCampaignFoldersRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -101,10 +121,12 @@ type GetCampaignFoldersRequest struct {
 }
 
 func (g *GetCampaignFoldersRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -150,10 +172,12 @@ type ListCampaignFoldersRequest struct {
 }
 
 func (l *ListCampaignFoldersRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -184,13 +208,13 @@ func (l *ListCampaignFoldersRequest) SetOffset(offset *int) {
 	l.require(listCampaignFoldersRequestFieldOffset)
 }
 
-// A list of campaign folders
 var (
 	campaignFoldersFieldLinks      = big.NewInt(1 << 0)
 	campaignFoldersFieldFolders    = big.NewInt(1 << 1)
 	campaignFoldersFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A list of campaign folders
 type CampaignFolders struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CampaignFoldersLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -235,10 +259,12 @@ func (c *CampaignFolders) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CampaignFolders) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -304,7 +330,6 @@ func (c *CampaignFolders) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A folder used to organize campaigns.
 var (
 	campaignFoldersFoldersItemFieldLinks = big.NewInt(1 << 0)
 	campaignFoldersFoldersItemFieldCount = big.NewInt(1 << 1)
@@ -312,6 +337,7 @@ var (
 	campaignFoldersFoldersItemFieldName  = big.NewInt(1 << 3)
 )
 
+// A folder used to organize campaigns.
 type CampaignFoldersFoldersItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CampaignFoldersFoldersItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -365,10 +391,12 @@ func (c *CampaignFoldersFoldersItem) GetExtraProperties() map[string]interface{}
 }
 
 func (c *CampaignFoldersFoldersItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -441,7 +469,6 @@ func (c *CampaignFoldersFoldersItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	campaignFoldersFoldersItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	campaignFoldersFoldersItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -450,6 +477,7 @@ var (
 	campaignFoldersFoldersItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CampaignFoldersFoldersItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -512,10 +540,12 @@ func (c *CampaignFoldersFoldersItemLinksItem) GetExtraProperties() map[string]in
 }
 
 func (c *CampaignFoldersFoldersItemLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -633,7 +663,6 @@ func (c CampaignFoldersFoldersItemLinksItemMethod) Ptr() *CampaignFoldersFolders
 	return &c
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	campaignFoldersLinksItemFieldHref         = big.NewInt(1 << 0)
 	campaignFoldersLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -642,6 +671,7 @@ var (
 	campaignFoldersLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CampaignFoldersLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -704,10 +734,12 @@ func (c *CampaignFoldersLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CampaignFoldersLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -825,7 +857,6 @@ func (c CampaignFoldersLinksItemMethod) Ptr() *CampaignFoldersLinksItemMethod {
 	return &c
 }
 
-// A folder used to organize campaigns.
 var (
 	getCampaignFoldersResponseFieldLinks = big.NewInt(1 << 0)
 	getCampaignFoldersResponseFieldCount = big.NewInt(1 << 1)
@@ -833,6 +864,7 @@ var (
 	getCampaignFoldersResponseFieldName  = big.NewInt(1 << 3)
 )
 
+// A folder used to organize campaigns.
 type GetCampaignFoldersResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GetCampaignFoldersResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -886,10 +918,12 @@ func (g *GetCampaignFoldersResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (g *GetCampaignFoldersResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -962,7 +996,6 @@ func (g *GetCampaignFoldersResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getCampaignFoldersResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getCampaignFoldersResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -971,6 +1004,7 @@ var (
 	getCampaignFoldersResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetCampaignFoldersResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1033,10 +1067,12 @@ func (g *GetCampaignFoldersResponseLinksItem) GetExtraProperties() map[string]in
 }
 
 func (g *GetCampaignFoldersResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1154,7 +1190,6 @@ func (g GetCampaignFoldersResponseLinksItemMethod) Ptr() *GetCampaignFoldersResp
 	return &g
 }
 
-// A folder used to organize campaigns.
 var (
 	updateCampaignFoldersResponseFieldLinks = big.NewInt(1 << 0)
 	updateCampaignFoldersResponseFieldCount = big.NewInt(1 << 1)
@@ -1162,6 +1197,7 @@ var (
 	updateCampaignFoldersResponseFieldName  = big.NewInt(1 << 3)
 )
 
+// A folder used to organize campaigns.
 type UpdateCampaignFoldersResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*UpdateCampaignFoldersResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1215,10 +1251,12 @@ func (u *UpdateCampaignFoldersResponse) GetExtraProperties() map[string]interfac
 }
 
 func (u *UpdateCampaignFoldersResponse) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1291,7 +1329,6 @@ func (u *UpdateCampaignFoldersResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	updateCampaignFoldersResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	updateCampaignFoldersResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1300,6 +1337,7 @@ var (
 	updateCampaignFoldersResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type UpdateCampaignFoldersResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1362,10 +1400,12 @@ func (u *UpdateCampaignFoldersResponseLinksItem) GetExtraProperties() map[string
 }
 
 func (u *UpdateCampaignFoldersResponseLinksItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1499,10 +1539,12 @@ type UpdateCampaignFoldersRequest struct {
 }
 
 func (u *UpdateCampaignFoldersRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;

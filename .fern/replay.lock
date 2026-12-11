@@ -30,469 +30,213 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-go-sdk: 1.57.10
-current_generation: 38710398c038520b6ad4259913c3e0ad3c318cf1
+  - commit_sha: 81bdf7f323c87679c4db5360b413b75db4045e33
+    tree_hash: 876970d7bab8e50dcad72c27a387f5fd75630088
+    timestamp: 2026-12-11T18:02:22.249Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-go-sdk: 1.74.0
+current_generation: 81bdf7f323c87679c4db5360b413b75db4045e33
 patches:
-  - id: patch-31613dc5
-    content_hash: sha256:3e3cc02736c30de8beb3c08d2cebfbac01446999e0f230abb812110cd1c920b8
-    original_commit: 31613dc573ec6e2634c7d4bce2e21731a5d6a4f1
-    original_message: Create LICENSE file
-    original_author: Ben Ramsey <ben_ramsey@intuit.com>
-    base_generation: 38710398c038520b6ad4259913c3e0ad3c318cf1
+  - id: patch-8157dd0f
+    content_hash: sha256:c9e3be677c8debf9de16e7103d8dc51d343a76e92fcf521e7febcc5a332dd9ad
+    original_commit: 8157dd0f6eb5c9b084eef4bf0f3cf6e2d34e4407
+    original_message: Release v1.0.3
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: 39d2cd93f6c7845b13bbc7cd5505d32507c8492e
     files:
-      - LICENSE
-    patch_content: |
-      diff --git a/LICENSE b/LICENSE
-      new file mode 100644
-      index 0000000..261eeb9
-      --- /dev/null
-      +++ b/LICENSE
-      @@ -0,0 +1,201 @@
-      +                                 Apache License
-      +                           Version 2.0, January 2004
-      +                        http://www.apache.org/licenses/
-      +
-      +   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-      +
-      +   1. Definitions.
-      +
-      +      "License" shall mean the terms and conditions for use, reproduction,
-      +      and distribution as defined by Sections 1 through 9 of this document.
-      +
-      +      "Licensor" shall mean the copyright owner or entity authorized by
-      +      the copyright owner that is granting the License.
-      +
-      +      "Legal Entity" shall mean the union of the acting entity and all
-      +      other entities that control, are controlled by, or are under common
-      +      control with that entity. For the purposes of this definition,
-      +      "control" means (i) the power, direct or indirect, to cause the
-      +      direction or management of such entity, whether by contract or
-      +      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      +      outstanding shares, or (iii) beneficial ownership of such entity.
-      +
-      +      "You" (or "Your") shall mean an individual or Legal Entity
-      +      exercising permissions granted by this License.
-      +
-      +      "Source" form shall mean the preferred form for making modifications,
-      +      including but not limited to software source code, documentation
-      +      source, and configuration files.
-      +
-      +      "Object" form shall mean any form resulting from mechanical
-      +      transformation or translation of a Source form, including but
-      +      not limited to compiled object code, generated documentation,
-      +      and conversions to other media types.
-      +
-      +      "Work" shall mean the work of authorship, whether in Source or
-      +      Object form, made available under the License, as indicated by a
-      +      copyright notice that is included in or attached to the work
-      +      (an example is provided in the Appendix below).
-      +
-      +      "Derivative Works" shall mean any work, whether in Source or Object
-      +      form, that is based on (or derived from) the Work and for which the
-      +      editorial revisions, annotations, elaborations, or other modifications
-      +      represent, as a whole, an original work of authorship. For the purposes
-      +      of this License, Derivative Works shall not include works that remain
-      +      separable from, or merely link (or bind by name) to the interfaces of,
-      +      the Work and Derivative Works thereof.
-      +
-      +      "Contribution" shall mean any work of authorship, including
-      +      the original version of the Work and any modifications or additions
-      +      to that Work or Derivative Works thereof, that is intentionally
-      +      submitted to Licensor for inclusion in the Work by the copyright owner
-      +      or by an individual or Legal Entity authorized to submit on behalf of
-      +      the copyright owner. For the purposes of this definition, "submitted"
-      +      means any form of electronic, verbal, or written communication sent
-      +      to the Licensor or its representatives, including but not limited to
-      +      communication on electronic mailing lists, source code control systems,
-      +      and issue tracking systems that are managed by, or on behalf of, the
-      +      Licensor for the purpose of discussing and improving the Work, but
-      +      excluding communication that is conspicuously marked or otherwise
-      +      designated in writing by the copyright owner as "Not a Contribution."
-      +
-      +      "Contributor" shall mean Licensor and any individual or Legal Entity
-      +      on behalf of whom a Contribution has been received by Licensor and
-      +      subsequently incorporated within the Work.
-      +
-      +   2. Grant of Copyright License. Subject to the terms and conditions of
-      +      this License, each Contributor hereby grants to You a perpetual,
-      +      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      +      copyright license to reproduce, prepare Derivative Works of,
-      +      publicly display, publicly perform, sublicense, and distribute the
-      +      Work and such Derivative Works in Source or Object form.
-      +
-      +   3. Grant of Patent License. Subject to the terms and conditions of
-      +      this License, each Contributor hereby grants to You a perpetual,
-      +      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      +      (except as stated in this section) patent license to make, have made,
-      +      use, offer to sell, sell, import, and otherwise transfer the Work,
-      +      where such license applies only to those patent claims licensable
-      +      by such Contributor that are necessarily infringed by their
-      +      Contribution(s) alone or by combination of their Contribution(s)
-      +      with the Work to which such Contribution(s) was submitted. If You
-      +      institute patent litigation against any entity (including a
-      +      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      +      or a Contribution incorporated within the Work constitutes direct
-      +      or contributory patent infringement, then any patent licenses
-      +      granted to You under this License for that Work shall terminate
-      +      as of the date such litigation is filed.
-      +
-      +   4. Redistribution. You may reproduce and distribute copies of the
-      +      Work or Derivative Works thereof in any medium, with or without
-      +      modifications, and in Source or Object form, provided that You
-      +      meet the following conditions:
-      +
-      +      (a) You must give any other recipients of the Work or
-      +          Derivative Works a copy of this License; and
-      +
-      +      (b) You must cause any modified files to carry prominent notices
-      +          stating that You changed the files; and
-      +
-      +      (c) You must retain, in the Source form of any Derivative Works
-      +          that You distribute, all copyright, patent, trademark, and
-      +          attribution notices from the Source form of the Work,
-      +          excluding those notices that do not pertain to any part of
-      +          the Derivative Works; and
-      +
-      +      (d) If the Work includes a "NOTICE" text file as part of its
-      +          distribution, then any Derivative Works that You distribute must
-      +          include a readable copy of the attribution notices contained
-      +          within such NOTICE file, excluding those notices that do not
-      +          pertain to any part of the Derivative Works, in at least one
-      +          of the following places: within a NOTICE text file distributed
-      +          as part of the Derivative Works; within the Source form or
-      +          documentation, if provided along with the Derivative Works; or,
-      +          within a display generated by the Derivative Works, if and
-      +          wherever such third-party notices normally appear. The contents
-      +          of the NOTICE file are for informational purposes only and
-      +          do not modify the License. You may add Your own attribution
-      +          notices within Derivative Works that You distribute, alongside
-      +          or as an addendum to the NOTICE text from the Work, provided
-      +          that such additional attribution notices cannot be construed
-      +          as modifying the License.
-      +
-      +      You may add Your own copyright statement to Your modifications and
-      +      may provide additional or different license terms and conditions
-      +      for use, reproduction, or distribution of Your modifications, or
-      +      for any such Derivative Works as a whole, provided Your use,
-      +      reproduction, and distribution of the Work otherwise complies with
-      +      the conditions stated in this License.
-      +
-      +   5. Submission of Contributions. Unless You explicitly state otherwise,
-      +      any Contribution intentionally submitted for inclusion in the Work
-      +      by You to the Licensor shall be under the terms and conditions of
-      +      this License, without any additional terms or conditions.
-      +      Notwithstanding the above, nothing herein shall supersede or modify
-      +      the terms of any separate license agreement you may have executed
-      +      with Licensor regarding such Contributions.
-      +
-      +   6. Trademarks. This License does not grant permission to use the trade
-      +      names, trademarks, service marks, or product names of the Licensor,
-      +      except as required for reasonable and customary use in describing the
-      +      origin of the Work and reproducing the content of the NOTICE file.
-      +
-      +   7. Disclaimer of Warranty. Unless required by applicable law or
-      +      agreed to in writing, Licensor provides the Work (and each
-      +      Contributor provides its Contributions) on an "AS IS" BASIS,
-      +      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      +      implied, including, without limitation, any warranties or conditions
-      +      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      +      PARTICULAR PURPOSE. You are solely responsible for determining the
-      +      appropriateness of using or redistributing the Work and assume any
-      +      risks associated with Your exercise of permissions under this License.
-      +
-      +   8. Limitation of Liability. In no event and under no legal theory,
-      +      whether in tort (including negligence), contract, or otherwise,
-      +      unless required by applicable law (such as deliberate and grossly
-      +      negligent acts) or agreed to in writing, shall any Contributor be
-      +      liable to You for damages, including any direct, indirect, special,
-      +      incidental, or consequential damages of any character arising as a
-      +      result of this License or out of the use or inability to use the
-      +      Work (including but not limited to damages for loss of goodwill,
-      +      work stoppage, computer failure or malfunction, or any and all
-      +      other commercial damages or losses), even if such Contributor
-      +      has been advised of the possibility of such damages.
-      +
-      +   9. Accepting Warranty or Additional Liability. While redistributing
-      +      the Work or Derivative Works thereof, You may choose to offer,
-      +      and charge a fee for, acceptance of support, warranty, indemnity,
-      +      or other liability obligations and/or rights consistent with this
-      +      License. However, in accepting such obligations, You may act only
-      +      on Your own behalf and on Your sole responsibility, not on behalf
-      +      of any other Contributor, and only if You agree to indemnify,
-      +      defend, and hold each Contributor harmless for any liability
-      +      incurred by, or claims asserted against, such Contributor by reason
-      +      of your accepting any such warranty or additional liability.
-      +
-      +   END OF TERMS AND CONDITIONS
-      +
-      +   APPENDIX: How to apply the Apache License to your work.
-      +
-      +      To apply the Apache License to your work, attach the following
-      +      boilerplate notice, with the fields enclosed by brackets "[]"
-      +      replaced with your own identifying information. (Don't include
-      +      the brackets!)  The text should be enclosed in the appropriate
-      +      comment syntax for the file format. We also recommend that a
-      +      file or class name and description of purpose be included on the
-      +      same "printed page" as the copyright notice for easier
-      +      identification within third-party archives.
-      +
-      +   Copyright [yyyy] [name of copyright owner]
-      +
-      +   Licensed under the Apache License, Version 2.0 (the "License");
-      +   you may not use this file except in compliance with the License.
-      +   You may obtain a copy of the License at
-      +
-      +       http://www.apache.org/licenses/LICENSE-2.0
-      +
-      +   Unless required by applicable law or agreed to in writing, software
-      +   distributed under the License is distributed on an "AS IS" BASIS,
-      +   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-      +   See the License for the specific language governing permissions and
-      +   limitations under the License.
+      - core/request_option.go
+    patch_content: |+
+      diff --git a/core/request_option.go b/core/request_option.go
+      index ab9bd37..21cfb20 100644
+      --- a/core/request_option.go
+      +++ b/core/request_option.go
+      @@ -65,8 +65,8 @@ func (r *RequestOptions) cloneHeader() http.Header {
+       	headers := r.HTTPHeader.Clone()
+       	headers.Set("X-Fern-Language", "Go")
+       	headers.Set("X-Fern-SDK-Name", "github.com/mailchimp/mailchimp-marketing-go-sdk")
+      -	headers.Set("X-Fern-SDK-Version", "v0.0.196")
+      -	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/0.0.196")
+      +	headers.Set("X-Fern-SDK-Version", "v1.0.3")
+      +	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/1.0.3")
+       	return headers
+       }
+       
     theirs_snapshot:
-      LICENSE: |2
-                                         Apache License
-                                   Version 2.0, January 2004
-                                http://www.apache.org/licenses/
+      core/request_option.go: |
+        // Code generated from our API definition. DO NOT EDIT.
 
-           TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+        package core
 
-           1. Definitions.
+        import (
+        	http "net/http"
+        	url "net/url"
+        )
 
-              "License" shall mean the terms and conditions for use, reproduction,
-              and distribution as defined by Sections 1 through 9 of this document.
+        // RequestOption adapts the behavior of the client or an individual request.
+        type RequestOption interface {
+        	applyRequestOptions(*RequestOptions)
+        }
 
-              "Licensor" shall mean the copyright owner or entity authorized by
-              the copyright owner that is granting the License.
+        // RequestOptions defines all of the possible request options.
+        //
+        // This type is primarily used by the generated code and is not meant
+        // to be used directly; use the option package instead.
+        type RequestOptions struct {
+        	BaseURL                    string
+        	HTTPClient                 HTTPClient
+        	HTTPHeader                 http.Header
+        	BodyProperties             map[string]interface{}
+        	QueryParameters            url.Values
+        	MaxAttempts                uint
+        	MaxBufSize                 int
+        	MaxStreamReconnectAttempts uint
+        	DisableStreamReconnection  bool
+        	DisableRetries             bool
+        	Token                      string
+        	TokenFunc                  func() (string, error)
+        }
 
-              "Legal Entity" shall mean the union of the acting entity and all
-              other entities that control, are controlled by, or are under common
-              control with that entity. For the purposes of this definition,
-              "control" means (i) the power, direct or indirect, to cause the
-              direction or management of such entity, whether by contract or
-              otherwise, or (ii) ownership of fifty percent (50%) or more of the
-              outstanding shares, or (iii) beneficial ownership of such entity.
+        // NewRequestOptions returns a new *RequestOptions value.
+        //
+        // This function is primarily used by the generated code and is not meant
+        // to be used directly; use RequestOption instead.
+        func NewRequestOptions(opts ...RequestOption) *RequestOptions {
+        	options := &RequestOptions{
+        		HTTPHeader:      make(http.Header),
+        		BodyProperties:  make(map[string]interface{}),
+        		QueryParameters: make(url.Values),
+        	}
+        	for _, opt := range opts {
+        		opt.applyRequestOptions(options)
+        	}
+        	return options
+        }
 
-              "You" (or "Your") shall mean an individual or Legal Entity
-              exercising permissions granted by this License.
+        // ToHeader maps the configured request options into a http.Header used
+        // for the request(s).
+        func (r *RequestOptions) ToHeader() http.Header {
+        	header := r.cloneHeader()
+        	if r.Token != "" {
+        		header.Set("Authorization", "Bearer "+r.Token)
+        	} else if r.TokenFunc != nil {
+        		if token, err := r.TokenFunc(); err == nil && token != "" {
+        			header.Set("Authorization", "Bearer "+token)
+        		}
+        	}
+        	return header
+        }
 
-              "Source" form shall mean the preferred form for making modifications,
-              including but not limited to software source code, documentation
-              source, and configuration files.
+        func (r *RequestOptions) cloneHeader() http.Header {
+        	headers := r.HTTPHeader.Clone()
+        	headers.Set("X-Fern-Language", "Go")
+        	headers.Set("X-Fern-SDK-Name", "github.com/mailchimp/mailchimp-marketing-go-sdk")
+        	headers.Set("X-Fern-SDK-Version", "v1.0.3")
+        	headers.Set("User-Agent", "github.com/mailchimp/mailchimp-marketing-go-sdk/1.0.3")
+        	return headers
+        }
 
-              "Object" form shall mean any form resulting from mechanical
-              transformation or translation of a Source form, including but
-              not limited to compiled object code, generated documentation,
-              and conversions to other media types.
+        // BaseURLOption implements the RequestOption interface.
+        type BaseURLOption struct {
+        	BaseURL string
+        }
 
-              "Work" shall mean the work of authorship, whether in Source or
-              Object form, made available under the License, as indicated by a
-              copyright notice that is included in or attached to the work
-              (an example is provided in the Appendix below).
+        func (b *BaseURLOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.BaseURL = b.BaseURL
+        }
 
-              "Derivative Works" shall mean any work, whether in Source or Object
-              form, that is based on (or derived from) the Work and for which the
-              editorial revisions, annotations, elaborations, or other modifications
-              represent, as a whole, an original work of authorship. For the purposes
-              of this License, Derivative Works shall not include works that remain
-              separable from, or merely link (or bind by name) to the interfaces of,
-              the Work and Derivative Works thereof.
+        // HTTPClientOption implements the RequestOption interface.
+        type HTTPClientOption struct {
+        	HTTPClient HTTPClient
+        }
 
-              "Contribution" shall mean any work of authorship, including
-              the original version of the Work and any modifications or additions
-              to that Work or Derivative Works thereof, that is intentionally
-              submitted to Licensor for inclusion in the Work by the copyright owner
-              or by an individual or Legal Entity authorized to submit on behalf of
-              the copyright owner. For the purposes of this definition, "submitted"
-              means any form of electronic, verbal, or written communication sent
-              to the Licensor or its representatives, including but not limited to
-              communication on electronic mailing lists, source code control systems,
-              and issue tracking systems that are managed by, or on behalf of, the
-              Licensor for the purpose of discussing and improving the Work, but
-              excluding communication that is conspicuously marked or otherwise
-              designated in writing by the copyright owner as "Not a Contribution."
+        func (h *HTTPClientOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.HTTPClient = h.HTTPClient
+        }
 
-              "Contributor" shall mean Licensor and any individual or Legal Entity
-              on behalf of whom a Contribution has been received by Licensor and
-              subsequently incorporated within the Work.
+        // HTTPHeaderOption implements the RequestOption interface.
+        type HTTPHeaderOption struct {
+        	HTTPHeader http.Header
+        }
 
-           2. Grant of Copyright License. Subject to the terms and conditions of
-              this License, each Contributor hereby grants to You a perpetual,
-              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-              copyright license to reproduce, prepare Derivative Works of,
-              publicly display, publicly perform, sublicense, and distribute the
-              Work and such Derivative Works in Source or Object form.
+        func (h *HTTPHeaderOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.HTTPHeader = h.HTTPHeader
+        }
 
-           3. Grant of Patent License. Subject to the terms and conditions of
-              this License, each Contributor hereby grants to You a perpetual,
-              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-              (except as stated in this section) patent license to make, have made,
-              use, offer to sell, sell, import, and otherwise transfer the Work,
-              where such license applies only to those patent claims licensable
-              by such Contributor that are necessarily infringed by their
-              Contribution(s) alone or by combination of their Contribution(s)
-              with the Work to which such Contribution(s) was submitted. If You
-              institute patent litigation against any entity (including a
-              cross-claim or counterclaim in a lawsuit) alleging that the Work
-              or a Contribution incorporated within the Work constitutes direct
-              or contributory patent infringement, then any patent licenses
-              granted to You under this License for that Work shall terminate
-              as of the date such litigation is filed.
+        // BodyPropertiesOption implements the RequestOption interface.
+        type BodyPropertiesOption struct {
+        	BodyProperties map[string]interface{}
+        }
 
-           4. Redistribution. You may reproduce and distribute copies of the
-              Work or Derivative Works thereof in any medium, with or without
-              modifications, and in Source or Object form, provided that You
-              meet the following conditions:
+        func (b *BodyPropertiesOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.BodyProperties = b.BodyProperties
+        }
 
-              (a) You must give any other recipients of the Work or
-                  Derivative Works a copy of this License; and
+        // QueryParametersOption implements the RequestOption interface.
+        type QueryParametersOption struct {
+        	QueryParameters url.Values
+        }
 
-              (b) You must cause any modified files to carry prominent notices
-                  stating that You changed the files; and
+        func (q *QueryParametersOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.QueryParameters = q.QueryParameters
+        }
 
-              (c) You must retain, in the Source form of any Derivative Works
-                  that You distribute, all copyright, patent, trademark, and
-                  attribution notices from the Source form of the Work,
-                  excluding those notices that do not pertain to any part of
-                  the Derivative Works; and
+        // MaxAttemptsOption implements the RequestOption interface.
+        type MaxAttemptsOption struct {
+        	MaxAttempts uint
+        }
 
-              (d) If the Work includes a "NOTICE" text file as part of its
-                  distribution, then any Derivative Works that You distribute must
-                  include a readable copy of the attribution notices contained
-                  within such NOTICE file, excluding those notices that do not
-                  pertain to any part of the Derivative Works, in at least one
-                  of the following places: within a NOTICE text file distributed
-                  as part of the Derivative Works; within the Source form or
-                  documentation, if provided along with the Derivative Works; or,
-                  within a display generated by the Derivative Works, if and
-                  wherever such third-party notices normally appear. The contents
-                  of the NOTICE file are for informational purposes only and
-                  do not modify the License. You may add Your own attribution
-                  notices within Derivative Works that You distribute, alongside
-                  or as an addendum to the NOTICE text from the Work, provided
-                  that such additional attribution notices cannot be construed
-                  as modifying the License.
+        func (m *MaxAttemptsOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxAttempts = m.MaxAttempts
+        }
 
-              You may add Your own copyright statement to Your modifications and
-              may provide additional or different license terms and conditions
-              for use, reproduction, or distribution of Your modifications, or
-              for any such Derivative Works as a whole, provided Your use,
-              reproduction, and distribution of the Work otherwise complies with
-              the conditions stated in this License.
+        // MaxBufSizeOption implements the RequestOption interface.
+        type MaxBufSizeOption struct {
+        	MaxBufSize int
+        }
 
-           5. Submission of Contributions. Unless You explicitly state otherwise,
-              any Contribution intentionally submitted for inclusion in the Work
-              by You to the Licensor shall be under the terms and conditions of
-              this License, without any additional terms or conditions.
-              Notwithstanding the above, nothing herein shall supersede or modify
-              the terms of any separate license agreement you may have executed
-              with Licensor regarding such Contributions.
+        func (m *MaxBufSizeOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxBufSize = m.MaxBufSize
+        }
 
-           6. Trademarks. This License does not grant permission to use the trade
-              names, trademarks, service marks, or product names of the Licensor,
-              except as required for reasonable and customary use in describing the
-              origin of the Work and reproducing the content of the NOTICE file.
+        // MaxStreamReconnectAttemptsOption implements the RequestOption interface.
+        type MaxStreamReconnectAttemptsOption struct {
+        	MaxStreamReconnectAttempts uint
+        }
 
-           7. Disclaimer of Warranty. Unless required by applicable law or
-              agreed to in writing, Licensor provides the Work (and each
-              Contributor provides its Contributions) on an "AS IS" BASIS,
-              WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-              implied, including, without limitation, any warranties or conditions
-              of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-              PARTICULAR PURPOSE. You are solely responsible for determining the
-              appropriateness of using or redistributing the Work and assume any
-              risks associated with Your exercise of permissions under this License.
+        func (m *MaxStreamReconnectAttemptsOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.MaxStreamReconnectAttempts = m.MaxStreamReconnectAttempts
+        }
 
-           8. Limitation of Liability. In no event and under no legal theory,
-              whether in tort (including negligence), contract, or otherwise,
-              unless required by applicable law (such as deliberate and grossly
-              negligent acts) or agreed to in writing, shall any Contributor be
-              liable to You for damages, including any direct, indirect, special,
-              incidental, or consequential damages of any character arising as a
-              result of this License or out of the use or inability to use the
-              Work (including but not limited to damages for loss of goodwill,
-              work stoppage, computer failure or malfunction, or any and all
-              other commercial damages or losses), even if such Contributor
-              has been advised of the possibility of such damages.
+        // WithoutStreamReconnectionOption implements the RequestOption interface.
+        type WithoutStreamReconnectionOption struct{}
 
-           9. Accepting Warranty or Additional Liability. While redistributing
-              the Work or Derivative Works thereof, You may choose to offer,
-              and charge a fee for, acceptance of support, warranty, indemnity,
-              or other liability obligations and/or rights consistent with this
-              License. However, in accepting such obligations, You may act only
-              on Your own behalf and on Your sole responsibility, not on behalf
-              of any other Contributor, and only if You agree to indemnify,
-              defend, and hold each Contributor harmless for any liability
-              incurred by, or claims asserted against, such Contributor by reason
-              of your accepting any such warranty or additional liability.
+        func (w *WithoutStreamReconnectionOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.DisableStreamReconnection = true
+        }
 
-           END OF TERMS AND CONDITIONS
+        // WithoutRetriesOption implements the RequestOption interface.
+        type WithoutRetriesOption struct{}
 
-           APPENDIX: How to apply the Apache License to your work.
+        func (w *WithoutRetriesOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.DisableRetries = true
+        }
 
-              To apply the Apache License to your work, attach the following
-              boilerplate notice, with the fields enclosed by brackets "[]"
-              replaced with your own identifying information. (Don't include
-              the brackets!)  The text should be enclosed in the appropriate
-              comment syntax for the file format. We also recommend that a
-              file or class name and description of purpose be included on the
-              same "printed page" as the copyright notice for easier
-              identification within third-party archives.
+        // TokenOption implements the RequestOption interface.
+        type TokenOption struct {
+        	Token string
+        }
 
-           Copyright [yyyy] [name of copyright owner]
+        func (t *TokenOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.Token = t.Token
+        }
 
-           Licensed under the Apache License, Version 2.0 (the "License");
-           you may not use this file except in compliance with the License.
-           You may obtain a copy of the License at
+        // TokenFuncOption implements the RequestOption interface.
+        type TokenFuncOption struct {
+        	TokenFunc func() (string, error)
+        }
 
-               http://www.apache.org/licenses/LICENSE-2.0
-
-           Unless required by applicable law or agreed to in writing, software
-           distributed under the License is distributed on an "AS IS" BASIS,
-           WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-           See the License for the specific language governing permissions and
-           limitations under the License.
-    user_owned: true
-  - id: patch-8f3b4cd7
-    content_hash: sha256:2cd9c594b2d260b139732a262e145605d4d96cc93ac908ec81dfe09b98f35a9e
-    original_commit: 8f3b4cd7327103a66620b098aaab782a4d934878
-    original_message: Create NOTICE
-    original_author: Ben Ramsey <ben_ramsey@intuit.com>
-    base_generation: 38710398c038520b6ad4259913c3e0ad3c318cf1
-    files:
-      - NOTICE
-    patch_content: |
-      diff --git a/NOTICE b/NOTICE
-      new file mode 100644
-      index 0000000..b958186
-      --- /dev/null
-      +++ b/NOTICE
-      @@ -0,0 +1,13 @@
-      +Copyright 2026 Intuit Inc.
-      +
-      +Licensed under the Apache License, Version 2.0 (the "License");
-      +you may not use this file except in compliance with the License.
-      +You may obtain a copy of the License at
-      +
-      +    http://www.apache.org/licenses/LICENSE-2.0
-      +
-      +Unless required by applicable law or agreed to in writing, software
-      +distributed under the License is distributed on an "AS IS" BASIS,
-      +WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-      +See the License for the specific language governing permissions and
-      +limitations under the License.
-    theirs_snapshot:
-      NOTICE: |
-        Copyright 2026 Intuit Inc.
-
-        Licensed under the Apache License, Version 2.0 (the "License");
-        you may not use this file except in compliance with the License.
-        You may obtain a copy of the License at
-
-            http://www.apache.org/licenses/LICENSE-2.0
-
-        Unless required by applicable law or agreed to in writing, software
-        distributed under the License is distributed on an "AS IS" BASIS,
-        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-        See the License for the specific language governing permissions and
-        limitations under the License.
-    user_owned: true
+        func (t *TokenFuncOption) applyRequestOptions(opts *RequestOptions) {
+        	opts.TokenFunc = t.TokenFunc
+        }
+    status: unresolved

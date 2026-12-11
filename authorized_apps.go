@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -28,10 +44,12 @@ type GetAuthorizedAppsRequest struct {
 }
 
 func (g *GetAuthorizedAppsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetAppID sets the AppID field and marks it as non-optional;
@@ -77,10 +95,12 @@ type ListAuthorizedAppsRequest struct {
 }
 
 func (l *ListAuthorizedAppsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -111,7 +131,6 @@ func (l *ListAuthorizedAppsRequest) SetOffset(offset *int) {
 	l.require(listAuthorizedAppsRequestFieldOffset)
 }
 
-// An authorized app.
 var (
 	getAuthorizedAppsResponseFieldLinks       = big.NewInt(1 << 0)
 	getAuthorizedAppsResponseFieldDescription = big.NewInt(1 << 1)
@@ -120,6 +139,7 @@ var (
 	getAuthorizedAppsResponseFieldUsers       = big.NewInt(1 << 4)
 )
 
+// An authorized app.
 type GetAuthorizedAppsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GetAuthorizedAppsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -182,10 +202,12 @@ func (g *GetAuthorizedAppsResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (g *GetAuthorizedAppsResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -265,7 +287,6 @@ func (g *GetAuthorizedAppsResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getAuthorizedAppsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getAuthorizedAppsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -274,6 +295,7 @@ var (
 	getAuthorizedAppsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetAuthorizedAppsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -336,10 +358,12 @@ func (g *GetAuthorizedAppsResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (g *GetAuthorizedAppsResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -457,13 +481,13 @@ func (g GetAuthorizedAppsResponseLinksItemMethod) Ptr() *GetAuthorizedAppsRespon
 	return &g
 }
 
-// An array of objects, each representing an authorized application.
 var (
 	listAuthorizedAppsResponseFieldLinks      = big.NewInt(1 << 0)
 	listAuthorizedAppsResponseFieldApps       = big.NewInt(1 << 1)
 	listAuthorizedAppsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// An array of objects, each representing an authorized application.
 type ListAuthorizedAppsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListAuthorizedAppsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -508,10 +532,12 @@ func (l *ListAuthorizedAppsResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListAuthorizedAppsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -577,7 +603,6 @@ func (l *ListAuthorizedAppsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// An authorized app.
 var (
 	listAuthorizedAppsResponseAppsItemFieldLinks       = big.NewInt(1 << 0)
 	listAuthorizedAppsResponseAppsItemFieldDescription = big.NewInt(1 << 1)
@@ -586,6 +611,7 @@ var (
 	listAuthorizedAppsResponseAppsItemFieldUsers       = big.NewInt(1 << 4)
 )
 
+// An authorized app.
 type ListAuthorizedAppsResponseAppsItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListAuthorizedAppsResponseAppsItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -648,10 +674,12 @@ func (l *ListAuthorizedAppsResponseAppsItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListAuthorizedAppsResponseAppsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -731,7 +759,6 @@ func (l *ListAuthorizedAppsResponseAppsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listAuthorizedAppsResponseAppsItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listAuthorizedAppsResponseAppsItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -740,6 +767,7 @@ var (
 	listAuthorizedAppsResponseAppsItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListAuthorizedAppsResponseAppsItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -802,10 +830,12 @@ func (l *ListAuthorizedAppsResponseAppsItemLinksItem) GetExtraProperties() map[s
 }
 
 func (l *ListAuthorizedAppsResponseAppsItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -923,7 +953,6 @@ func (l ListAuthorizedAppsResponseAppsItemLinksItemMethod) Ptr() *ListAuthorized
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listAuthorizedAppsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listAuthorizedAppsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -932,6 +961,7 @@ var (
 	listAuthorizedAppsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListAuthorizedAppsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -994,10 +1024,12 @@ func (l *ListAuthorizedAppsResponseLinksItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListAuthorizedAppsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;

@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -25,10 +41,12 @@ type CreateBatchWebhooksRequest struct {
 }
 
 func (c *CreateBatchWebhooksRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetEnabled sets the Enabled field and marks it as non-optional;
@@ -79,10 +97,12 @@ type DeleteBatchWebhooksRequest struct {
 }
 
 func (d *DeleteBatchWebhooksRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetBatchWebhookID sets the BatchWebhookID field and marks it as non-optional;
@@ -111,10 +131,12 @@ type GetBatchWebhooksRequest struct {
 }
 
 func (g *GetBatchWebhooksRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetBatchWebhookID sets the BatchWebhookID field and marks it as non-optional;
@@ -160,10 +182,12 @@ type ListBatchWebhooksRequest struct {
 }
 
 func (l *ListBatchWebhooksRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -194,7 +218,6 @@ func (l *ListBatchWebhooksRequest) SetOffset(offset *int) {
 	l.require(listBatchWebhooksRequestFieldOffset)
 }
 
-// A webhook configured for batch status updates.
 var (
 	batchWebhookFieldLinks          = big.NewInt(1 << 0)
 	batchWebhookFieldEnabled        = big.NewInt(1 << 1)
@@ -203,6 +226,7 @@ var (
 	batchWebhookFieldURL            = big.NewInt(1 << 4)
 )
 
+// A webhook configured for batch status updates.
 type BatchWebhook struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links [][]*BatchWebhookLinksItemItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -265,10 +289,12 @@ func (b *BatchWebhook) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BatchWebhook) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -348,7 +374,6 @@ func (b *BatchWebhook) String() string {
 	return fmt.Sprintf("%#v", b)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	batchWebhookLinksItemItemFieldHref         = big.NewInt(1 << 0)
 	batchWebhookLinksItemItemFieldMethod       = big.NewInt(1 << 1)
@@ -357,6 +382,7 @@ var (
 	batchWebhookLinksItemItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type BatchWebhookLinksItemItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -419,10 +445,12 @@ func (b *BatchWebhookLinksItemItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (b *BatchWebhookLinksItemItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -620,10 +648,12 @@ func (c *CreateBatchWebhooksResponse) GetExtraProperties() map[string]interface{
 }
 
 func (c *CreateBatchWebhooksResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -710,13 +740,13 @@ func (c *CreateBatchWebhooksResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Manage webhooks for batch requests.
 var (
 	listBatchWebhooksResponseFieldLinks      = big.NewInt(1 << 0)
 	listBatchWebhooksResponseFieldTotalItems = big.NewInt(1 << 1)
 	listBatchWebhooksResponseFieldWebhooks   = big.NewInt(1 << 2)
 )
 
+// Manage webhooks for batch requests.
 type ListBatchWebhooksResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListBatchWebhooksResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -761,10 +791,12 @@ func (l *ListBatchWebhooksResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListBatchWebhooksResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -830,7 +862,6 @@ func (l *ListBatchWebhooksResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listBatchWebhooksResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listBatchWebhooksResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -839,6 +870,7 @@ var (
 	listBatchWebhooksResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListBatchWebhooksResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -901,10 +933,12 @@ func (l *ListBatchWebhooksResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListBatchWebhooksResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1041,10 +1075,12 @@ type UpdateBatchWebhooksRequest struct {
 }
 
 func (u *UpdateBatchWebhooksRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetBatchWebhookID sets the BatchWebhookID field and marks it as non-optional;

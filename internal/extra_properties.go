@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package internal
 
 import (
@@ -27,8 +43,10 @@ func MarshalJSONWithExtraProperties(marshaler interface{}, extraProperties map[s
 		return nil, err
 	}
 	for _, key := range keys {
-		if _, ok := extraProperties[key]; ok {
-			return nil, fmt.Errorf("cannot add extra property %q because it is already defined on the type", key)
+		for extraKey := range extraProperties {
+			if strings.EqualFold(extraKey, key) {
+				return nil, fmt.Errorf("cannot add extra property %q because it is already defined on the type", extraKey)
+			}
 		}
 	}
 	extraBytes, err := json.Marshal(extraProperties)
@@ -51,7 +69,7 @@ func MarshalJSONWithExtraProperties(marshaler interface{}, extraProperties map[s
 // ExtractExtraProperties extracts any extra properties from the given value.
 func ExtractExtraProperties(bytes []byte, value interface{}, exclude ...string) (map[string]interface{}, error) {
 	val := reflect.ValueOf(value)
-	for val.Kind() == reflect.Ptr {
+	for val.Kind() == reflect.Pointer {
 		if val.IsNil() {
 			return nil, fmt.Errorf("value must be non-nil to extract extra properties")
 		}
@@ -64,15 +82,24 @@ func ExtractExtraProperties(bytes []byte, value interface{}, exclude ...string) 
 	if err := json.Unmarshal(bytes, &extraProperties); err != nil {
 		return nil, err
 	}
+	declaredKeys := append([]string(nil), exclude...)
 	for i := 0; i < val.Type().NumField(); i++ {
 		key := jsonKey(val.Type().Field(i))
 		if key == "" || key == "-" {
 			continue
 		}
-		delete(extraProperties, key)
+		declaredKeys = append(declaredKeys, key)
 	}
-	for _, key := range exclude {
-		delete(extraProperties, key)
+	// Keys that match a declared key case-insensitively are dropped too: JSON
+	// decoders such as encoding/json match keys case-insensitively, so
+	// re-emitting them would let them override the declared field downstream.
+	for key := range extraProperties {
+		for _, declaredKey := range declaredKeys {
+			if strings.EqualFold(key, declaredKey) {
+				delete(extraProperties, key)
+				break
+			}
+		}
 	}
 	if len(extraProperties) == 0 {
 		return nil, nil
@@ -80,11 +107,50 @@ func ExtractExtraProperties(bytes []byte, value interface{}, exclude ...string) 
 	return extraProperties, nil
 }
 
+// MatchesObjectKeys reports whether the given data is a JSON object that only
+// contains keys from known and includes every key in required.
+func MatchesObjectKeys(data []byte, known []string, required []string) bool {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err != nil || object == nil {
+		return false
+	}
+	for _, key := range required {
+		if _, ok := object[key]; !ok {
+			return false
+		}
+	}
+	knownKeys := make(map[string]struct{}, len(known))
+	for _, key := range known {
+		knownKeys[key] = struct{}{}
+	}
+	for key := range object {
+		if _, ok := knownKeys[key]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
+// HasObjectKeys reports whether the given data is a JSON object that includes
+// every key in required.
+func HasObjectKeys(data []byte, required []string) bool {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(data, &object); err != nil || object == nil {
+		return false
+	}
+	for _, key := range required {
+		if _, ok := object[key]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
 // getKeys returns the keys associated with the given value. The value must be a
 // a struct or a map with string keys.
 func getKeys(value interface{}) ([]string, error) {
 	val := reflect.ValueOf(value)
-	if val.Kind() == reflect.Ptr {
+	if val.Kind() == reflect.Pointer {
 		val = val.Elem()
 	}
 	if !val.IsValid() {

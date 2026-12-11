@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -29,10 +45,12 @@ type CreateFileFileManagerRequest struct {
 }
 
 func (c *CreateFileFileManagerRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFileData sets the FileData field and marks it as non-optional;
@@ -90,10 +108,12 @@ type CreateFolderFileManagerRequest struct {
 }
 
 func (c *CreateFolderFileManagerRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -137,10 +157,12 @@ type DeleteFileFileManagerRequest struct {
 }
 
 func (d *DeleteFileFileManagerRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetFileID sets the FileID field and marks it as non-optional;
@@ -163,10 +185,12 @@ type DeleteFolderFileManagerRequest struct {
 }
 
 func (d *DeleteFolderFileManagerRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -195,10 +219,12 @@ type GetFileFileManagerRequest struct {
 }
 
 func (g *GetFileFileManagerRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetFileID sets the FileID field and marks it as non-optional;
@@ -241,10 +267,12 @@ type GetFolderFileManagerRequest struct {
 }
 
 func (g *GetFolderFileManagerRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -308,10 +336,12 @@ type ListFilesFileManagerRequest struct {
 }
 
 func (l *ListFilesFileManagerRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -427,10 +457,12 @@ type ListFolderFilesFileManagerRequest struct {
 }
 
 func (l *ListFolderFilesFileManagerRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -541,10 +573,12 @@ type ListFoldersFileManagerRequest struct {
 }
 
 func (l *ListFoldersFileManagerRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -596,7 +630,6 @@ func (l *ListFoldersFileManagerRequest) SetSinceCreatedAt(sinceCreatedAt *string
 	l.require(listFoldersFileManagerRequestFieldSinceCreatedAt)
 }
 
-// An individual file listed in the File Manager.
 var (
 	galleryFileFieldLinks        = big.NewInt(1 << 0)
 	galleryFileFieldCreatedAt    = big.NewInt(1 << 1)
@@ -612,6 +645,7 @@ var (
 	galleryFileFieldWidth        = big.NewInt(1 << 11)
 )
 
+// An individual file listed in the File Manager.
 type GalleryFile struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GalleryFileLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -737,10 +771,12 @@ func (g *GalleryFile) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GalleryFile) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -877,7 +913,6 @@ func (g *GalleryFile) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	galleryFileLinksItemFieldHref         = big.NewInt(1 << 0)
 	galleryFileLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -886,6 +921,7 @@ var (
 	galleryFileLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GalleryFileLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -948,10 +984,12 @@ func (g *GalleryFileLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GalleryFileLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1092,7 +1130,6 @@ func (g GalleryFileType) Ptr() *GalleryFileType {
 	return &g
 }
 
-// An individual folder listed in the File Manager.
 var (
 	createFolderFileManagerResponseFieldLinks     = big.NewInt(1 << 0)
 	createFolderFileManagerResponseFieldCreatedAt = big.NewInt(1 << 1)
@@ -1102,6 +1139,7 @@ var (
 	createFolderFileManagerResponseFieldName      = big.NewInt(1 << 5)
 )
 
+// An individual folder listed in the File Manager.
 type CreateFolderFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CreateFolderFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1173,10 +1211,12 @@ func (c *CreateFolderFileManagerResponse) GetExtraProperties() map[string]interf
 }
 
 func (c *CreateFolderFileManagerResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1271,7 +1311,6 @@ func (c *CreateFolderFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	createFolderFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	createFolderFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1280,6 +1319,7 @@ var (
 	createFolderFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CreateFolderFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1342,10 +1382,12 @@ func (c *CreateFolderFileManagerResponseLinksItem) GetExtraProperties() map[stri
 }
 
 func (c *CreateFolderFileManagerResponseLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1463,7 +1505,6 @@ func (c CreateFolderFileManagerResponseLinksItemMethod) Ptr() *CreateFolderFileM
 	return &c
 }
 
-// An individual folder listed in the File Manager.
 var (
 	getFolderFileManagerResponseFieldLinks     = big.NewInt(1 << 0)
 	getFolderFileManagerResponseFieldCreatedAt = big.NewInt(1 << 1)
@@ -1473,6 +1514,7 @@ var (
 	getFolderFileManagerResponseFieldName      = big.NewInt(1 << 5)
 )
 
+// An individual folder listed in the File Manager.
 type GetFolderFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GetFolderFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1544,10 +1586,12 @@ func (g *GetFolderFileManagerResponse) GetExtraProperties() map[string]interface
 }
 
 func (g *GetFolderFileManagerResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1642,7 +1686,6 @@ func (g *GetFolderFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getFolderFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getFolderFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1651,6 +1694,7 @@ var (
 	getFolderFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetFolderFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1713,10 +1757,12 @@ func (g *GetFolderFileManagerResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (g *GetFolderFileManagerResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1834,7 +1880,6 @@ func (g GetFolderFileManagerResponseLinksItemMethod) Ptr() *GetFolderFileManager
 	return &g
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFileManagerResponseItemFieldHref         = big.NewInt(1 << 0)
 	listFileManagerResponseItemFieldMethod       = big.NewInt(1 << 1)
@@ -1843,6 +1888,7 @@ var (
 	listFileManagerResponseItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFileManagerResponseItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1905,10 +1951,12 @@ func (l *ListFileManagerResponseItem) GetExtraProperties() map[string]interface{
 }
 
 func (l *ListFileManagerResponseItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -2073,7 +2121,6 @@ func (l ListFilesFileManagerRequestSortField) Ptr() *ListFilesFileManagerRequest
 	return &l
 }
 
-// A list of available images and files stored in the File Manager for the account.
 var (
 	listFilesFileManagerResponseFieldLinks         = big.NewInt(1 << 0)
 	listFilesFileManagerResponseFieldFiles         = big.NewInt(1 << 1)
@@ -2081,6 +2128,7 @@ var (
 	listFilesFileManagerResponseFieldTotalItems    = big.NewInt(1 << 3)
 )
 
+// A list of available images and files stored in the File Manager for the account.
 type ListFilesFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFilesFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -2134,10 +2182,12 @@ func (l *ListFilesFileManagerResponse) GetExtraProperties() map[string]interface
 }
 
 func (l *ListFilesFileManagerResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -2210,7 +2260,6 @@ func (l *ListFilesFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFilesFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFilesFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -2219,6 +2268,7 @@ var (
 	listFilesFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFilesFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -2281,10 +2331,12 @@ func (l *ListFilesFileManagerResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (l *ListFilesFileManagerResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -2449,7 +2501,6 @@ func (l ListFolderFilesFileManagerRequestSortField) Ptr() *ListFolderFilesFileMa
 	return &l
 }
 
-// A list of available images and files stored in the File Manager for the account.
 var (
 	listFolderFilesFileManagerResponseFieldLinks         = big.NewInt(1 << 0)
 	listFolderFilesFileManagerResponseFieldFiles         = big.NewInt(1 << 1)
@@ -2457,6 +2508,7 @@ var (
 	listFolderFilesFileManagerResponseFieldTotalItems    = big.NewInt(1 << 3)
 )
 
+// A list of available images and files stored in the File Manager for the account.
 type ListFolderFilesFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFolderFilesFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -2510,10 +2562,12 @@ func (l *ListFolderFilesFileManagerResponse) GetExtraProperties() map[string]int
 }
 
 func (l *ListFolderFilesFileManagerResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -2586,7 +2640,6 @@ func (l *ListFolderFilesFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFolderFilesFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFolderFilesFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -2595,6 +2648,7 @@ var (
 	listFolderFilesFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFolderFilesFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -2657,10 +2711,12 @@ func (l *ListFolderFilesFileManagerResponseLinksItem) GetExtraProperties() map[s
 }
 
 func (l *ListFolderFilesFileManagerResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -2778,13 +2834,13 @@ func (l ListFolderFilesFileManagerResponseLinksItemMethod) Ptr() *ListFolderFile
 	return &l
 }
 
-// A list of all folders in the File Manager.
 var (
 	listFoldersFileManagerResponseFieldLinks      = big.NewInt(1 << 0)
 	listFoldersFileManagerResponseFieldFolders    = big.NewInt(1 << 1)
 	listFoldersFileManagerResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A list of all folders in the File Manager.
 type ListFoldersFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFoldersFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -2829,10 +2885,12 @@ func (l *ListFoldersFileManagerResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListFoldersFileManagerResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -2898,7 +2956,6 @@ func (l *ListFoldersFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// An individual folder listed in the File Manager.
 var (
 	listFoldersFileManagerResponseFoldersItemFieldLinks     = big.NewInt(1 << 0)
 	listFoldersFileManagerResponseFoldersItemFieldCreatedAt = big.NewInt(1 << 1)
@@ -2908,6 +2965,7 @@ var (
 	listFoldersFileManagerResponseFoldersItemFieldName      = big.NewInt(1 << 5)
 )
 
+// An individual folder listed in the File Manager.
 type ListFoldersFileManagerResponseFoldersItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFoldersFileManagerResponseFoldersItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -2979,10 +3037,12 @@ func (l *ListFoldersFileManagerResponseFoldersItem) GetExtraProperties() map[str
 }
 
 func (l *ListFoldersFileManagerResponseFoldersItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -3077,7 +3137,6 @@ func (l *ListFoldersFileManagerResponseFoldersItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFoldersFileManagerResponseFoldersItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFoldersFileManagerResponseFoldersItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -3086,6 +3145,7 @@ var (
 	listFoldersFileManagerResponseFoldersItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFoldersFileManagerResponseFoldersItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -3148,10 +3208,12 @@ func (l *ListFoldersFileManagerResponseFoldersItemLinksItem) GetExtraProperties(
 }
 
 func (l *ListFoldersFileManagerResponseFoldersItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -3269,7 +3331,6 @@ func (l ListFoldersFileManagerResponseFoldersItemLinksItemMethod) Ptr() *ListFol
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFoldersFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFoldersFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -3278,6 +3339,7 @@ var (
 	listFoldersFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFoldersFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -3340,10 +3402,12 @@ func (l *ListFoldersFileManagerResponseLinksItem) GetExtraProperties() map[strin
 }
 
 func (l *ListFoldersFileManagerResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -3461,7 +3525,6 @@ func (l ListFoldersFileManagerResponseLinksItemMethod) Ptr() *ListFoldersFileMan
 	return &l
 }
 
-// An individual folder listed in the File Manager.
 var (
 	updateFolderFileManagerResponseFieldLinks     = big.NewInt(1 << 0)
 	updateFolderFileManagerResponseFieldCreatedAt = big.NewInt(1 << 1)
@@ -3471,6 +3534,7 @@ var (
 	updateFolderFileManagerResponseFieldName      = big.NewInt(1 << 5)
 )
 
+// An individual folder listed in the File Manager.
 type UpdateFolderFileManagerResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*UpdateFolderFileManagerResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -3542,10 +3606,12 @@ func (u *UpdateFolderFileManagerResponse) GetExtraProperties() map[string]interf
 }
 
 func (u *UpdateFolderFileManagerResponse) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -3640,7 +3706,6 @@ func (u *UpdateFolderFileManagerResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	updateFolderFileManagerResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	updateFolderFileManagerResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -3649,6 +3714,7 @@ var (
 	updateFolderFileManagerResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type UpdateFolderFileManagerResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -3711,10 +3777,12 @@ func (u *UpdateFolderFileManagerResponseLinksItem) GetExtraProperties() map[stri
 }
 
 func (u *UpdateFolderFileManagerResponseLinksItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -3851,10 +3919,12 @@ type UpdateFileFileManagerRequest struct {
 }
 
 func (u *UpdateFileFileManagerRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFileID sets the FileID field and marks it as non-optional;
@@ -3915,10 +3985,12 @@ type UpdateFolderFileManagerRequest struct {
 }
 
 func (u *UpdateFolderFileManagerRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;

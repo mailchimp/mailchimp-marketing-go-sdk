@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -23,10 +39,12 @@ type CreateBatchesRequest struct {
 }
 
 func (c *CreateBatchesRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetOperations sets the Operations field and marks it as non-optional;
@@ -70,10 +88,12 @@ type DeleteBatchesRequest struct {
 }
 
 func (d *DeleteBatchesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetBatchID sets the BatchID field and marks it as non-optional;
@@ -102,10 +122,12 @@ type GetBatchesRequest struct {
 }
 
 func (g *GetBatchesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetBatchID sets the BatchID field and marks it as non-optional;
@@ -151,10 +173,12 @@ type ListBatchesRequest struct {
 }
 
 func (l *ListBatchesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -185,7 +209,6 @@ func (l *ListBatchesRequest) SetOffset(offset *int) {
 	l.require(listBatchesRequestFieldOffset)
 }
 
-// The status of a batch request
 var (
 	batchFieldLinks              = big.NewInt(1 << 0)
 	batchFieldCompletedAt        = big.NewInt(1 << 1)
@@ -198,6 +221,7 @@ var (
 	batchFieldTotalOperations    = big.NewInt(1 << 8)
 )
 
+// The status of a batch request
 type Batch struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*BatchLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -296,10 +320,12 @@ func (b *Batch) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *Batch) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -497,7 +523,6 @@ func (b BatchCompletedAtOne) Ptr() *BatchCompletedAtOne {
 	return &b
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	batchLinksItemFieldHref         = big.NewInt(1 << 0)
 	batchLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -506,6 +531,7 @@ var (
 	batchLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type BatchLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -568,10 +594,12 @@ func (b *BatchLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BatchLinksItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -801,10 +829,12 @@ func (c *CreateBatchesRequestOperationsItem) GetExtraProperties() map[string]int
 }
 
 func (c *CreateBatchesRequestOperationsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetBody sets the Body field and marks it as non-optional;
@@ -909,10 +939,12 @@ func (c *CreateBatchesRequestOperationsItemHeaders) GetExtraProperties() map[str
 }
 
 func (c *CreateBatchesRequestOperationsItemHeaders) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *CreateBatchesRequestOperationsItemHeaders) UnmarshalJSON(data []byte) error {
@@ -1007,10 +1039,12 @@ func (c *CreateBatchesRequestOperationsItemParams) GetExtraProperties() map[stri
 }
 
 func (c *CreateBatchesRequestOperationsItemParams) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *CreateBatchesRequestOperationsItemParams) UnmarshalJSON(data []byte) error {
@@ -1055,13 +1089,13 @@ func (c *CreateBatchesRequestOperationsItemParams) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A summary of batch requests that have been made.
 var (
 	listBatchesResponseFieldLinks      = big.NewInt(1 << 0)
 	listBatchesResponseFieldBatches    = big.NewInt(1 << 1)
 	listBatchesResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A summary of batch requests that have been made.
 type ListBatchesResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListBatchesResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1106,10 +1140,12 @@ func (l *ListBatchesResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListBatchesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1175,7 +1211,6 @@ func (l *ListBatchesResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listBatchesResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listBatchesResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1184,6 +1219,7 @@ var (
 	listBatchesResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListBatchesResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1246,10 +1282,12 @@ func (l *ListBatchesResponseLinksItem) GetExtraProperties() map[string]interface
 }
 
 func (l *ListBatchesResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
