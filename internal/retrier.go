@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package internal
 
 import (
@@ -54,6 +70,9 @@ func buildRetryOptions(maxAttempts uint, disableRetries bool) []RetryOption {
 type Retrier struct {
 	attempts uint
 	disabled bool
+
+	// sleep waits between attempts; tests override it to avoid real delays.
+	sleep func(ctx context.Context, delay time.Duration) error
 }
 
 // NewRetrier constructs a new *Retrier with the given options, if any.
@@ -69,6 +88,7 @@ func NewRetrier(opts ...RetryOption) *Retrier {
 	return &Retrier{
 		attempts: attempts,
 		disabled: options.disabled,
+		sleep:    sleepWithContext,
 	}
 }
 
@@ -147,17 +167,23 @@ func (r *Retrier) run(
 	if r.shouldRetry(response) {
 		defer func() { _ = response.Body.Close() }()
 
+		body, err := decompressedResponseBody(response)
+		if err != nil {
+			return nil, err
+		}
+		retryError := decodeError(response, body, errorDecoder)
+
+		// Don't wait on a backoff if no attempts remain.
+		if retryAttempt+1 >= maxRetryAttempts {
+			return nil, retryError
+		}
+
 		delay, err := r.retryDelay(response, retryAttempt)
 		if err != nil {
 			return nil, err
 		}
 
-		if err := sleepWithContext(request.Context(), delay); err != nil {
-			return nil, err
-		}
-
-		body, err := decompressedResponseBody(response)
-		if err != nil {
+		if err := r.sleep(request.Context(), delay); err != nil {
 			return nil, err
 		}
 
@@ -167,7 +193,7 @@ func (r *Retrier) run(
 			errorDecoder,
 			maxRetryAttempts,
 			retryAttempt+1,
-			decodeError(response, body, errorDecoder),
+			retryError,
 		)
 	}
 
@@ -261,19 +287,28 @@ func (r *Retrier) exponentialBackoff(retryAttempt uint) (time.Duration, error) {
 // minPercent and maxPercent define the jitter range (e.g., 100, 120 for +0% to +20%).
 func (r *Retrier) addJitterWithRange(delay time.Duration, minPercent, maxPercent int) (time.Duration, error) {
 	jitterRange := big.NewInt(int64(delay * time.Duration(maxPercent-minPercent) / 100))
+	if jitterRange.Sign() <= 0 {
+		// The delay is too small to jitter; rand.Int panics on a non-positive max.
+		return clampRetryDelay(delay), nil
+	}
 	jitter, err := rand.Int(rand.Reader, jitterRange)
 	if err != nil {
 		return 0, err
 	}
 
 	jitteredDelay := delay + time.Duration(jitter.Int64()) + delay*time.Duration(minPercent-100)/100
-	if jitteredDelay < minRetryDelay {
-		jitteredDelay = minRetryDelay
+	return clampRetryDelay(jitteredDelay), nil
+}
+
+// clampRetryDelay bounds the given delay to [minRetryDelay, maxRetryDelay].
+func clampRetryDelay(delay time.Duration) time.Duration {
+	if delay < minRetryDelay {
+		return minRetryDelay
 	}
-	if jitteredDelay > maxRetryDelay {
-		jitteredDelay = maxRetryDelay
+	if delay > maxRetryDelay {
+		return maxRetryDelay
 	}
-	return jitteredDelay, nil
+	return delay
 }
 
 // addPositiveJitter applies positive jitter to the given delay (100%-120% range).
