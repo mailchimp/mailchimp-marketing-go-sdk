@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package internal
 
 import (
@@ -12,7 +28,21 @@ import (
 )
 
 // ErrorCodes maps HTTP status codes to error constructors.
+//
+// In addition to concrete status codes, the map may contain the
+// ClientErrorWildcard and ServerErrorWildcard keys, which match any
+// 4XX or 5XX status code (respectively) that has no concrete entry.
 type ErrorCodes map[int]func(*core.APIError) error
+
+const (
+	// ClientErrorWildcard is the ErrorCodes key that matches any 4XX status code
+	// not explicitly present in the map.
+	ClientErrorWildcard = 4
+
+	// ServerErrorWildcard is the ErrorCodes key that matches any 5XX status code
+	// not explicitly present in the map.
+	ServerErrorWildcard = 5
+)
 
 // ErrorDecoder decodes *http.Response errors and returns a
 // typed API error (e.g. *core.APIError).
@@ -47,7 +77,7 @@ func NewErrorDecoder(errorCodes ErrorCodes, errorCodesOverrides ...ErrorCodes) E
 			header,
 			errors.New(string(raw)),
 		)
-		newErrorFunc, ok := mergedErrorCodes[statusCode]
+		newErrorFunc, ok := lookupErrorFunc(mergedErrorCodes, statusCode)
 		if !ok {
 			// This status code isn't recognized, so we return
 			// the API error as-is.
@@ -61,4 +91,22 @@ func NewErrorDecoder(errorCodes ErrorCodes, errorCodesOverrides ...ErrorCodes) E
 		}
 		return customError
 	}
+}
+
+// lookupErrorFunc returns the error constructor for the given status code.
+// A concrete status code always takes precedence over a wildcard; wildcards
+// only apply to status codes in the 4XX and 5XX ranges.
+func lookupErrorFunc(errorCodes ErrorCodes, statusCode int) (func(*core.APIError) error, bool) {
+	if statusCode < 100 {
+		// Not a valid HTTP status code; never match a wildcard key literally.
+		return nil, false
+	}
+	if errorFunc, ok := errorCodes[statusCode]; ok {
+		return errorFunc, true
+	}
+	if statusCode < 400 || statusCode > 599 {
+		return nil, false
+	}
+	errorFunc, ok := errorCodes[statusCode/100]
+	return errorFunc, ok
 }

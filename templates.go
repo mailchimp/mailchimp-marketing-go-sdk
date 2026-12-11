@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -29,10 +45,12 @@ type CreateTemplatesRequest struct {
 }
 
 func (c *CreateTemplatesRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFolderID sets the FolderID field and marks it as non-optional;
@@ -90,10 +108,12 @@ type DeleteTemplatesRequest struct {
 }
 
 func (d *DeleteTemplatesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetTemplateID sets the TemplateID field and marks it as non-optional;
@@ -122,10 +142,12 @@ type GetTemplatesRequest struct {
 }
 
 func (g *GetTemplatesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetTemplateID sets the TemplateID field and marks it as non-optional;
@@ -198,10 +220,12 @@ type ListTemplatesRequest struct {
 }
 
 func (l *ListTemplatesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -314,10 +338,12 @@ type ListDefaultContentTemplatesRequest struct {
 }
 
 func (l *ListDefaultContentTemplatesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTemplateID sets the TemplateID field and marks it as non-optional;
@@ -341,7 +367,6 @@ func (l *ListDefaultContentTemplatesRequest) SetExcludeFields(excludeFields []*s
 	l.require(listDefaultContentTemplatesRequestFieldExcludeFields)
 }
 
-// Information about a specific template.
 var (
 	templateInstanceFieldLinks       = big.NewInt(1 << 0)
 	templateInstanceFieldActive      = big.NewInt(1 << 1)
@@ -361,6 +386,7 @@ var (
 	templateInstanceFieldType        = big.NewInt(1 << 15)
 )
 
+// Information about a specific template.
 type TemplateInstance struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*TemplateInstanceLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -522,10 +548,12 @@ func (t *TemplateInstance) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *TemplateInstance) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -720,7 +748,6 @@ func (t TemplateInstanceContentType) Ptr() *TemplateInstanceContentType {
 	return &t
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	templateInstanceLinksItemFieldHref         = big.NewInt(1 << 0)
 	templateInstanceLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -729,6 +756,7 @@ var (
 	templateInstanceLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type TemplateInstanceLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -791,10 +819,12 @@ func (t *TemplateInstanceLinksItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (t *TemplateInstanceLinksItem) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -912,12 +942,12 @@ func (t TemplateInstanceLinksItemMethod) Ptr() *TemplateInstanceLinksItemMethod 
 	return &t
 }
 
-// Default content for a template.
 var (
 	listDefaultContentTemplatesResponseFieldLinks    = big.NewInt(1 << 0)
 	listDefaultContentTemplatesResponseFieldSections = big.NewInt(1 << 1)
 )
 
+// Default content for a template.
 type ListDefaultContentTemplatesResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListDefaultContentTemplatesResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -953,10 +983,12 @@ func (l *ListDefaultContentTemplatesResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListDefaultContentTemplatesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1015,7 +1047,6 @@ func (l *ListDefaultContentTemplatesResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listDefaultContentTemplatesResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listDefaultContentTemplatesResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1024,6 +1055,7 @@ var (
 	listDefaultContentTemplatesResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListDefaultContentTemplatesResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1086,10 +1118,12 @@ func (l *ListDefaultContentTemplatesResponseLinksItem) GetExtraProperties() map[
 }
 
 func (l *ListDefaultContentTemplatesResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1279,13 +1313,13 @@ func (l ListTemplatesRequestSortField) Ptr() *ListTemplatesRequestSortField {
 	return &l
 }
 
-// A list an account's available templates.
 var (
 	listTemplatesResponseFieldLinks      = big.NewInt(1 << 0)
 	listTemplatesResponseFieldTemplates  = big.NewInt(1 << 1)
 	listTemplatesResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A list an account's available templates.
 type ListTemplatesResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListTemplatesResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1330,10 +1364,12 @@ func (l *ListTemplatesResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListTemplatesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1399,7 +1435,6 @@ func (l *ListTemplatesResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listTemplatesResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listTemplatesResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1408,6 +1443,7 @@ var (
 	listTemplatesResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListTemplatesResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1470,10 +1506,12 @@ func (l *ListTemplatesResponseLinksItem) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListTemplatesResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1613,10 +1651,12 @@ type UpdateTemplatesRequest struct {
 }
 
 func (u *UpdateTemplatesRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetTemplateID sets the TemplateID field and marks it as non-optional;

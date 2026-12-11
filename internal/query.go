@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package internal
 
 import (
@@ -33,7 +49,7 @@ type QueryEncoder interface {
 func prepareValue(v interface{}) (reflect.Value, url.Values, error) {
 	values := make(url.Values)
 	val := reflect.ValueOf(v)
-	for val.Kind() == reflect.Ptr {
+	for val.Kind() == reflect.Pointer {
 		if val.IsNil() {
 			return reflect.Value{}, values, nil
 		}
@@ -167,7 +183,7 @@ func reflectValue(values url.Values, val reflect.Value, scope string) error {
 		}
 
 		// Recursively dereference pointers, but stop at nil pointers.
-		for sv.Kind() == reflect.Ptr {
+		for sv.Kind() == reflect.Pointer {
 			if sv.IsNil() {
 				break
 			}
@@ -231,7 +247,7 @@ func reflectMap(values url.Values, val reflect.Value, scope string) error {
 		key := fmt.Sprint(k.Interface())
 		paramName := scope + "[" + key + "]"
 
-		for v.Kind() == reflect.Ptr {
+		for v.Kind() == reflect.Pointer {
 			if v.IsNil() {
 				break
 			}
@@ -281,7 +297,7 @@ func reflectMap(values url.Values, val reflect.Value, scope string) error {
 
 // valueString returns the string representation of a value.
 func valueString(v reflect.Value, opts tagOptions, sf reflect.StructField) string {
-	for v.Kind() == reflect.Ptr {
+	for v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			return ""
 		}
@@ -333,7 +349,7 @@ func isEmptyValue(v reflect.Value) bool {
 		return v.Uint() == 0
 	case reflect.Float32, reflect.Float64:
 		return v.Float() == 0
-	case reflect.Interface, reflect.Ptr:
+	case reflect.Interface, reflect.Pointer:
 		return v.IsNil()
 	case reflect.Invalid, reflect.Complex64, reflect.Complex128, reflect.Chan, reflect.Func, reflect.Struct, reflect.UnsafePointer:
 		return false
@@ -344,7 +360,7 @@ func isEmptyValue(v reflect.Value) bool {
 
 // isStructPointer returns true if the given reflect.Value is a pointer to a struct.
 func isStructPointer(v reflect.Value) bool {
-	return v.Kind() == reflect.Ptr && v.Elem().Kind() == reflect.Struct
+	return v.Kind() == reflect.Pointer && v.Elem().Kind() == reflect.Struct
 }
 
 // tagOptions is the string following a comma in a struct field's "url" tag, or

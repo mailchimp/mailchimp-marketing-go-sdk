@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package internal
 
 import (
@@ -45,7 +61,7 @@ func dereferenceArg(arg interface{}) interface{} {
 	v := reflect.ValueOf(arg)
 
 	// Keep dereferencing until we get to a non-pointer value or hit nil
-	for v.Kind() == reflect.Ptr {
+	for v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			return nil
 		}
@@ -59,12 +75,13 @@ func dereferenceArg(arg interface{}) interface{} {
 // takes precedence over the left.
 func MergeHeaders(left, right http.Header) http.Header {
 	for key, values := range right {
-		if len(values) > 1 {
-			left[key] = values
+		switch len(values) {
+		case 0:
 			continue
-		}
-		if value := right.Get(key); value != "" {
-			left.Set(key, value)
+		case 1:
+			left.Set(key, values[0])
+		default:
+			left[key] = values
 		}
 	}
 	return left

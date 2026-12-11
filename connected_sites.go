@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -13,6 +29,7 @@ import (
 var (
 	createConnectedSitesRequestFieldDomain    = big.NewInt(1 << 0)
 	createConnectedSitesRequestFieldForeignID = big.NewInt(1 << 1)
+	createConnectedSitesRequestFieldListID    = big.NewInt(1 << 2)
 )
 
 type CreateConnectedSitesRequest struct {
@@ -20,16 +37,20 @@ type CreateConnectedSitesRequest struct {
 	Domain string `json:"domain" url:"-"`
 	// The unique identifier for the site.
 	ForeignID string `json:"foreign_id" url:"-"`
+	// The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
+	ListID *string `json:"list_id,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
 func (c *CreateConnectedSitesRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetDomain sets the Domain field and marks it as non-optional;
@@ -44,6 +65,13 @@ func (c *CreateConnectedSitesRequest) SetDomain(domain string) {
 func (c *CreateConnectedSitesRequest) SetForeignID(foreignID string) {
 	c.ForeignID = foreignID
 	c.require(createConnectedSitesRequestFieldForeignID)
+}
+
+// SetListID sets the ListID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectedSitesRequest) SetListID(listID *string) {
+	c.ListID = listID
+	c.require(createConnectedSitesRequestFieldListID)
 }
 
 func (c *CreateConnectedSitesRequest) UnmarshalJSON(data []byte) error {
@@ -80,10 +108,12 @@ type CreateActionVerifyScriptInstallationConnectedSitesRequest struct {
 }
 
 func (c *CreateActionVerifyScriptInstallationConnectedSitesRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
@@ -106,10 +136,12 @@ type DeleteConnectedSitesRequest struct {
 }
 
 func (d *DeleteConnectedSitesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
@@ -138,10 +170,12 @@ type GetConnectedSitesRequest struct {
 }
 
 func (g *GetConnectedSitesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
@@ -187,10 +221,12 @@ type ListConnectedSitesRequest struct {
 }
 
 func (l *ListConnectedSitesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -221,18 +257,135 @@ func (l *ListConnectedSitesRequest) SetOffset(offset *int) {
 	l.require(listConnectedSitesRequestFieldOffset)
 }
 
-// Information about a specific connected site.
 var (
-	connectedSiteFieldLinks      = big.NewInt(1 << 0)
-	connectedSiteFieldCreatedAt  = big.NewInt(1 << 1)
-	connectedSiteFieldDomain     = big.NewInt(1 << 2)
-	connectedSiteFieldForeignID  = big.NewInt(1 << 3)
-	connectedSiteFieldPlatform   = big.NewInt(1 << 4)
-	connectedSiteFieldSiteScript = big.NewInt(1 << 5)
-	connectedSiteFieldStoreID    = big.NewInt(1 << 6)
-	connectedSiteFieldUpdatedAt  = big.NewInt(1 << 7)
+	patchConnectedSitesIDRequestFieldConnectedSiteID = big.NewInt(1 << 0)
+	patchConnectedSitesIDRequestFieldListID          = big.NewInt(1 << 1)
 )
 
+type PatchConnectedSitesIDRequest struct {
+	// The unique identifier for the site.
+	ConnectedSiteID string `json:"-" url:"-"`
+	// The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+	ListID string `json:"list_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PatchConnectedSitesIDRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PatchConnectedSitesIDRequest) SetConnectedSiteID(connectedSiteID string) {
+	p.ConnectedSiteID = connectedSiteID
+	p.require(patchConnectedSitesIDRequestFieldConnectedSiteID)
+}
+
+// SetListID sets the ListID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PatchConnectedSitesIDRequest) SetListID(listID string) {
+	p.ListID = listID
+	p.require(patchConnectedSitesIDRequestFieldListID)
+}
+
+func (p *PatchConnectedSitesIDRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler PatchConnectedSitesIDRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PatchConnectedSitesIDRequest(body)
+	return nil
+}
+
+func (p *PatchConnectedSitesIDRequest) MarshalJSON() ([]byte, error) {
+	type embed PatchConnectedSitesIDRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	postConnectedSitesIDActionsDisablePixelRequestFieldConnectedSiteID = big.NewInt(1 << 0)
+)
+
+type PostConnectedSitesIDActionsDisablePixelRequest struct {
+	// The unique identifier for the site.
+	ConnectedSiteID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PostConnectedSitesIDActionsDisablePixelRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostConnectedSitesIDActionsDisablePixelRequest) SetConnectedSiteID(connectedSiteID string) {
+	p.ConnectedSiteID = connectedSiteID
+	p.require(postConnectedSitesIDActionsDisablePixelRequestFieldConnectedSiteID)
+}
+
+var (
+	postConnectedSitesIDActionsEnablePixelRequestFieldConnectedSiteID = big.NewInt(1 << 0)
+)
+
+type PostConnectedSitesIDActionsEnablePixelRequest struct {
+	// The unique identifier for the site.
+	ConnectedSiteID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PostConnectedSitesIDActionsEnablePixelRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetConnectedSiteID sets the ConnectedSiteID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostConnectedSitesIDActionsEnablePixelRequest) SetConnectedSiteID(connectedSiteID string) {
+	p.ConnectedSiteID = connectedSiteID
+	p.require(postConnectedSitesIDActionsEnablePixelRequestFieldConnectedSiteID)
+}
+
+var (
+	connectedSiteFieldLinks          = big.NewInt(1 << 0)
+	connectedSiteFieldCreatedAt      = big.NewInt(1 << 1)
+	connectedSiteFieldDomain         = big.NewInt(1 << 2)
+	connectedSiteFieldForeignID      = big.NewInt(1 << 3)
+	connectedSiteFieldIsPixelEnabled = big.NewInt(1 << 4)
+	connectedSiteFieldListID         = big.NewInt(1 << 5)
+	connectedSiteFieldPlatform       = big.NewInt(1 << 6)
+	connectedSiteFieldSiteScript     = big.NewInt(1 << 7)
+	connectedSiteFieldStoreID        = big.NewInt(1 << 8)
+	connectedSiteFieldUpdatedAt      = big.NewInt(1 << 9)
+)
+
+// Information about a specific connected site.
 type ConnectedSite struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ConnectedSiteLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -242,6 +395,10 @@ type ConnectedSite struct {
 	Domain *string `json:"domain,omitempty" url:"domain,omitempty"`
 	// The unique identifier for the site.
 	ForeignID *string `json:"foreign_id,omitempty" url:"foreign_id,omitempty"`
+	// Whether the Mailchimp tracking pixel is enabled for this connected site.
+	IsPixelEnabled *bool `json:"is_pixel_enabled,omitempty" url:"is_pixel_enabled,omitempty"`
+	// The unique identifier for the list associated with the connected site, if any. Required before enabling the Mailchimp tracking pixel.
+	ListID *string `json:"list_id,omitempty" url:"list_id,omitempty"`
 	// The platform of the connected site.
 	Platform *string `json:"platform,omitempty" url:"platform,omitempty"`
 	// The script used to connect your site with Mailchimp.
@@ -286,6 +443,20 @@ func (c *ConnectedSite) GetForeignID() *string {
 	return c.ForeignID
 }
 
+func (c *ConnectedSite) GetIsPixelEnabled() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.IsPixelEnabled
+}
+
+func (c *ConnectedSite) GetListID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ListID
+}
+
 func (c *ConnectedSite) GetPlatform() *string {
 	if c == nil {
 		return nil
@@ -322,10 +493,12 @@ func (c *ConnectedSite) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ConnectedSite) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -354,6 +527,20 @@ func (c *ConnectedSite) SetDomain(domain *string) {
 func (c *ConnectedSite) SetForeignID(foreignID *string) {
 	c.ForeignID = foreignID
 	c.require(connectedSiteFieldForeignID)
+}
+
+// SetIsPixelEnabled sets the IsPixelEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectedSite) SetIsPixelEnabled(isPixelEnabled *bool) {
+	c.IsPixelEnabled = isPixelEnabled
+	c.require(connectedSiteFieldIsPixelEnabled)
+}
+
+// SetListID sets the ListID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectedSite) SetListID(listID *string) {
+	c.ListID = listID
+	c.require(connectedSiteFieldListID)
 }
 
 // SetPlatform sets the Platform field and marks it as non-optional;
@@ -438,7 +625,6 @@ func (c *ConnectedSite) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	connectedSiteLinksItemFieldHref         = big.NewInt(1 << 0)
 	connectedSiteLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -447,6 +633,7 @@ var (
 	connectedSiteLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ConnectedSiteLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -509,10 +696,12 @@ func (c *ConnectedSiteLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ConnectedSiteLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -630,12 +819,12 @@ func (c ConnectedSiteLinksItemMethod) Ptr() *ConnectedSiteLinksItemMethod {
 	return &c
 }
 
-// The script used to connect your site with Mailchimp.
 var (
 	connectedSiteSiteScriptFieldFragment = big.NewInt(1 << 0)
 	connectedSiteSiteScriptFieldURL      = big.NewInt(1 << 1)
 )
 
+// The script used to connect your site with Mailchimp.
 type ConnectedSiteSiteScript struct {
 	// A pre-built script that you can copy-and-paste into your site to integrate it with Mailchimp.
 	Fragment *string `json:"fragment,omitempty" url:"fragment,omitempty"`
@@ -671,10 +860,12 @@ func (c *ConnectedSiteSiteScript) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ConnectedSiteSiteScript) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFragment sets the Fragment field and marks it as non-optional;
@@ -733,13 +924,13 @@ func (c *ConnectedSiteSiteScript) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A collection of connected sites in the account.
 var (
 	listConnectedSitesResponseFieldLinks      = big.NewInt(1 << 0)
 	listConnectedSitesResponseFieldSites      = big.NewInt(1 << 1)
 	listConnectedSitesResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A collection of connected sites in the account.
 type ListConnectedSitesResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListConnectedSitesResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -784,10 +975,12 @@ func (l *ListConnectedSitesResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListConnectedSitesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -853,7 +1046,6 @@ func (l *ListConnectedSitesResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listConnectedSitesResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listConnectedSitesResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -862,6 +1054,7 @@ var (
 	listConnectedSitesResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListConnectedSitesResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -924,10 +1117,12 @@ func (l *ListConnectedSitesResponseLinksItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListConnectedSitesResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;

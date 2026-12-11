@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -32,10 +48,12 @@ type BatchAddOrRemoveMembersListsRequest struct {
 }
 
 func (b *BatchAddOrRemoveMembersListsRequest) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -115,10 +133,12 @@ type BatchSubscribeOrUnsubscribeListsRequest struct {
 }
 
 func (b *BatchSubscribeOrUnsubscribeListsRequest) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -224,10 +244,12 @@ type CreateListsRequest struct {
 }
 
 func (c *CreateListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignDefaults sets the CampaignDefaults field and marks it as non-optional;
@@ -343,10 +365,12 @@ type CreateInterestCategoryListsRequest struct {
 }
 
 func (c *CreateInterestCategoryListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -420,10 +444,12 @@ type CreateInterestCategoryInterestListsRequest struct {
 }
 
 func (c *CreateInterestCategoryInterestListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -497,10 +523,12 @@ type CreateListSurveyActionReplicateListsRequest struct {
 }
 
 func (c *CreateListSurveyActionReplicateListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListIDPathParam sets the ListIDPathParam field and marks it as non-optional;
@@ -608,10 +636,12 @@ type CreateMemberListsRequest struct {
 }
 
 func (c *CreateMemberListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -763,10 +793,12 @@ type CreateMemberActionDeletePermanentListsRequest struct {
 }
 
 func (c *CreateMemberActionDeletePermanentListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -811,10 +843,12 @@ type CreateMemberEventListsRequest struct {
 }
 
 func (c *CreateMemberEventListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -860,12 +894,18 @@ func (c *CreateMemberEventListsRequest) SetProperties(properties map[string]stri
 }
 
 func (c *CreateMemberEventListsRequest) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateMemberEventListsRequest
-	var body unmarshaler
+	type embed CreateMemberEventListsRequest
+	var body = struct {
+		embed
+		OccurredAt *internal.DateTime `json:"occurred_at,omitempty"`
+	}{
+		embed: embed(*c),
+	}
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateMemberEventListsRequest(body)
+	*c = CreateMemberEventListsRequest(body.embed)
+	c.OccurredAt = body.OccurredAt.TimePtr()
 	return nil
 }
 
@@ -894,17 +934,19 @@ type CreateMemberNoteListsRequest struct {
 	// The MD5 hash of the lowercase version of the list member's email address.
 	SubscriberHash string `json:"-" url:"-"`
 	// The content of the note. Note length is limited to 1,000 characters.
-	Note *string `json:"note,omitempty" url:"-"`
+	Note string `json:"note" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
 func (c *CreateMemberNoteListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -923,7 +965,7 @@ func (c *CreateMemberNoteListsRequest) SetSubscriberHash(subscriberHash string) 
 
 // SetNote sets the Note field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateMemberNoteListsRequest) SetNote(note *string) {
+func (c *CreateMemberNoteListsRequest) SetNote(note string) {
 	c.Note = note
 	c.require(createMemberNoteListsRequestFieldNote)
 }
@@ -971,10 +1013,12 @@ type CreateMemberTagListsRequest struct {
 }
 
 func (c *CreateMemberTagListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1066,10 +1110,12 @@ type CreateMergeFieldListsRequest struct {
 }
 
 func (c *CreateMergeFieldListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1185,10 +1231,12 @@ type CreateSegmentListsRequest struct {
 }
 
 func (c *CreateSegmentListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1259,10 +1307,12 @@ type CreateSegmentMemberListsRequest struct {
 }
 
 func (c *CreateSegmentMemberListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1329,10 +1379,12 @@ type CreateSignupFormListsRequest struct {
 }
 
 func (c *CreateSignupFormListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1403,10 +1455,12 @@ type CreateSurveyListsRequest struct {
 }
 
 func (c *CreateSurveyListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1465,10 +1519,12 @@ type CreateWebhookListsRequest struct {
 }
 
 func (c *CreateWebhookListsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1504,10 +1560,12 @@ type DeleteListsRequest struct {
 }
 
 func (d *DeleteListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1533,10 +1591,12 @@ type DeleteInterestCategoryListsRequest struct {
 }
 
 func (d *DeleteInterestCategoryListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1572,10 +1632,12 @@ type DeleteInterestCategoryInterestListsRequest struct {
 }
 
 func (d *DeleteInterestCategoryInterestListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1615,10 +1677,12 @@ type DeleteMemberListsRequest struct {
 }
 
 func (d *DeleteMemberListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1654,10 +1718,12 @@ type DeleteMemberNoteListsRequest struct {
 }
 
 func (d *DeleteMemberNoteListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1697,10 +1763,12 @@ type DeleteMergeFieldListsRequest struct {
 }
 
 func (d *DeleteMergeFieldListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1733,10 +1801,12 @@ type DeleteSegmentListsRequest struct {
 }
 
 func (d *DeleteSegmentListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1772,10 +1842,12 @@ type DeleteSegmentMemberListsRequest struct {
 }
 
 func (d *DeleteSegmentMemberListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1815,10 +1887,12 @@ type DeleteSurveyListsRequest struct {
 }
 
 func (d *DeleteSurveyListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1851,10 +1925,12 @@ type DeleteWebhookListsRequest struct {
 }
 
 func (d *DeleteWebhookListsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1893,10 +1969,12 @@ type GetListsRequest struct {
 }
 
 func (g *GetListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -1955,10 +2033,12 @@ type GetAbuseReportListsRequest struct {
 }
 
 func (g *GetAbuseReportListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2025,10 +2105,12 @@ type GetGrowthHistoryListsRequest struct {
 }
 
 func (g *GetGrowthHistoryListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2081,10 +2163,12 @@ type GetInterestCategoryListsRequest struct {
 }
 
 func (g *GetInterestCategoryListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2140,10 +2224,12 @@ type GetInterestCategoryInterestListsRequest struct {
 }
 
 func (g *GetInterestCategoryInterestListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2203,10 +2289,12 @@ type GetMemberListsRequest struct {
 }
 
 func (g *GetMemberListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2262,10 +2350,12 @@ type GetMemberNoteListsRequest struct {
 }
 
 func (g *GetMemberNoteListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2325,10 +2415,12 @@ type GetMergeFieldListsRequest struct {
 }
 
 func (g *GetMergeFieldListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2390,10 +2482,12 @@ type GetSegmentListsRequest struct {
 }
 
 func (g *GetSegmentListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2461,10 +2555,12 @@ type GetSurveyListsRequest struct {
 }
 
 func (g *GetSurveyListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2497,10 +2593,12 @@ type GetWebhookListsRequest struct {
 }
 
 func (g *GetWebhookListsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2566,10 +2664,12 @@ type ListListsRequest struct {
 }
 
 func (l *ListListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -2688,10 +2788,12 @@ type ListAbuseReportsListsRequest struct {
 }
 
 func (l *ListAbuseReportsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2754,10 +2856,12 @@ type ListActivityListsRequest struct {
 }
 
 func (l *ListActivityListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2814,10 +2918,12 @@ type ListClientsListsRequest struct {
 }
 
 func (l *ListClientsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2872,10 +2978,12 @@ type ListGrowthHistoryListsRequest struct {
 }
 
 func (l *ListGrowthHistoryListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2961,10 +3069,12 @@ type ListInterestCategoriesListsRequest struct {
 }
 
 func (l *ListInterestCategoriesListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3051,10 +3161,12 @@ type ListInterestCategoryInterestsListsRequest struct {
 }
 
 func (l *ListInterestCategoryInterestsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3118,10 +3230,12 @@ type ListLocationsListsRequest struct {
 }
 
 func (l *ListLocationsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3170,10 +3284,12 @@ type ListMemberActivityListsRequest struct {
 }
 
 func (l *ListMemberActivityListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3242,10 +3358,12 @@ type ListMemberActivityFeedListsRequest struct {
 }
 
 func (l *ListMemberActivityFeedListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3325,10 +3443,12 @@ type ListMemberEventsListsRequest struct {
 }
 
 func (l *ListMemberEventsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3395,10 +3515,12 @@ type ListMemberGoalsListsRequest struct {
 }
 
 func (l *ListMemberGoalsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3463,10 +3585,12 @@ type ListMemberNotesListsRequest struct {
 }
 
 func (l *ListMemberNotesListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3553,10 +3677,12 @@ type ListMemberTagsListsRequest struct {
 }
 
 func (l *ListMemberTagsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3671,10 +3797,12 @@ type ListMembersListsRequest struct {
 }
 
 func (l *ListMembersListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3848,10 +3976,12 @@ type ListMergeFieldsListsRequest struct {
 }
 
 func (l *ListMergeFieldsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -3940,10 +4070,12 @@ type ListSegmentMembersListsRequest struct {
 }
 
 func (l *ListSegmentMembersListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4061,10 +4193,12 @@ type ListSegmentsListsRequest struct {
 }
 
 func (l *ListSegmentsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4178,10 +4312,12 @@ type ListSignupFormsListsRequest struct {
 }
 
 func (l *ListSignupFormsListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4204,10 +4340,12 @@ type ListSurveysListsRequest struct {
 }
 
 func (l *ListSurveysListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4233,10 +4371,12 @@ type ListTagSearchListsRequest struct {
 }
 
 func (l *ListTagSearchListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4266,10 +4406,12 @@ type ListWebhooksListsRequest struct {
 }
 
 func (l *ListWebhooksListsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -4279,13 +4421,13 @@ func (l *ListWebhooksListsRequest) SetListID(listID string) {
 	l.require(listWebhooksListsRequestFieldListID)
 }
 
-// Configure a webhook for the given list.
 var (
 	addWebhookFieldEvents  = big.NewInt(1 << 0)
 	addWebhookFieldSources = big.NewInt(1 << 1)
 	addWebhookFieldURL     = big.NewInt(1 << 2)
 )
 
+// Configure a webhook for the given list.
 type AddWebhook struct {
 	// The events that can trigger the webhook and whether they are enabled.
 	Events *AddWebhookEvents `json:"events,omitempty" url:"events,omitempty"`
@@ -4330,10 +4472,12 @@ func (a *AddWebhook) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AddWebhook) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetEvents sets the Events field and marks it as non-optional;
@@ -4399,7 +4543,6 @@ func (a *AddWebhook) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The events that can trigger the webhook and whether they are enabled.
 var (
 	addWebhookEventsFieldCampaign       = big.NewInt(1 << 0)
 	addWebhookEventsFieldCleaned        = big.NewInt(1 << 1)
@@ -4413,6 +4556,7 @@ var (
 	addWebhookEventsFieldSmsCampaign    = big.NewInt(1 << 9)
 )
 
+// The events that can trigger the webhook and whether they are enabled.
 type AddWebhookEvents struct {
 	// Whether the webhook is triggered when a campaign is sent or cancelled.
 	Campaign *bool `json:"campaign,omitempty" url:"campaign,omitempty"`
@@ -4520,10 +4664,12 @@ func (a *AddWebhookEvents) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AddWebhookEvents) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetCampaign sets the Campaign field and marks it as non-optional;
@@ -4638,13 +4784,13 @@ func (a *AddWebhookEvents) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The possible sources of any events that can trigger the webhook and whether they are enabled.
 var (
 	addWebhookSourcesFieldAdmin = big.NewInt(1 << 0)
 	addWebhookSourcesFieldAPI   = big.NewInt(1 << 1)
 	addWebhookSourcesFieldUser  = big.NewInt(1 << 2)
 )
 
+// The possible sources of any events that can trigger the webhook and whether they are enabled.
 type AddWebhookSources struct {
 	// Whether the webhook is triggered by admin-initiated actions in the web interface.
 	Admin *bool `json:"admin,omitempty" url:"admin,omitempty"`
@@ -4689,10 +4835,12 @@ func (a *AddWebhookSources) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AddWebhookSources) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetAdmin sets the Admin field and marks it as non-optional;
@@ -4758,7 +4906,6 @@ func (a *AddWebhookSources) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// A summary of a specific list's growth activity for a specific month and year.
 var (
 	growthHistoryFieldLinks         = big.NewInt(1 << 0)
 	growthHistoryFieldCleaned       = big.NewInt(1 << 1)
@@ -4775,6 +4922,7 @@ var (
 	growthHistoryFieldUnsubscribed  = big.NewInt(1 << 12)
 )
 
+// A summary of a specific list's growth activity for a specific month and year.
 type GrowthHistory struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GrowthHistoryLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -4909,10 +5057,12 @@ func (g *GrowthHistory) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GrowthHistory) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -5048,7 +5198,6 @@ func (g *GrowthHistory) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	growthHistoryLinksItemFieldHref         = big.NewInt(1 << 0)
 	growthHistoryLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -5057,6 +5206,7 @@ var (
 	growthHistoryLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GrowthHistoryLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -5119,10 +5269,12 @@ func (g *GrowthHistoryLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GrowthHistoryLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -5240,7 +5392,6 @@ func (g GrowthHistoryLinksItemMethod) Ptr() *GrowthHistoryLinksItemMethod {
 	return &g
 }
 
-// Assign subscribers to interests to group them together. Interests are referred to as 'group names' in the Mailchimp application.
 var (
 	interestFieldLinks           = big.NewInt(1 << 0)
 	interestFieldCategoryID      = big.NewInt(1 << 1)
@@ -5251,6 +5402,7 @@ var (
 	interestFieldSubscriberCount = big.NewInt(1 << 6)
 )
 
+// Assign subscribers to interests to group them together. Interests are referred to as 'group names' in the Mailchimp application.
 type Interest struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*InterestLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -5331,10 +5483,12 @@ func (i *Interest) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *Interest) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -5428,7 +5582,6 @@ func (i *Interest) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
-// Interest categories organize interests, which are used to group subscribers based on their preferences. These correspond to Group Titles the application.
 var (
 	interestCategoryFieldLinks        = big.NewInt(1 << 0)
 	interestCategoryFieldDisplayOrder = big.NewInt(1 << 1)
@@ -5438,6 +5591,7 @@ var (
 	interestCategoryFieldType         = big.NewInt(1 << 5)
 )
 
+// Interest categories organize interests, which are used to group subscribers based on their preferences. These correspond to Group Titles the application.
 type InterestCategory struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*InterestCategoryLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -5509,10 +5663,12 @@ func (i *InterestCategory) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *InterestCategory) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -5599,7 +5755,6 @@ func (i *InterestCategory) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	interestCategoryLinksItemFieldHref         = big.NewInt(1 << 0)
 	interestCategoryLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -5608,6 +5763,7 @@ var (
 	interestCategoryLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type InterestCategoryLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -5670,10 +5826,12 @@ func (i *InterestCategoryLinksItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (i *InterestCategoryLinksItem) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -5820,7 +5978,6 @@ func (i InterestCategoryType) Ptr() *InterestCategoryType {
 	return &i
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	interestLinksItemFieldHref         = big.NewInt(1 << 0)
 	interestLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -5829,6 +5986,7 @@ var (
 	interestLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type InterestLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -5891,10 +6049,12 @@ func (i *InterestLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *InterestLinksItem) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -6012,7 +6172,6 @@ func (i InterestLinksItemMethod) Ptr() *InterestLinksItemMethod {
 	return &i
 }
 
-// Information about a specific segment.
 var (
 	listFieldLinks       = big.NewInt(1 << 0)
 	listFieldCreatedAt   = big.NewInt(1 << 1)
@@ -6025,6 +6184,7 @@ var (
 	listFieldUpdatedAt   = big.NewInt(1 << 8)
 )
 
+// Information about a specific segment.
 type List struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -6123,10 +6283,12 @@ func (l *List) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *List) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -6246,7 +6408,6 @@ func (l *List) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listLinksItemFieldHref         = big.NewInt(1 << 0)
 	listLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -6255,6 +6416,7 @@ var (
 	listLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -6317,10 +6479,12 @@ func (l *ListLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -6438,12 +6602,12 @@ func (l ListLinksItemMethod) Ptr() *ListLinksItemMethod {
 	return &l
 }
 
-// The conditions of the segment. Static segments (tags) and fuzzy segments don't have conditions.
 var (
 	listOptionsFieldConditions = big.NewInt(1 << 0)
 	listOptionsFieldMatch      = big.NewInt(1 << 1)
 )
 
+// The conditions of the segment. Static segments (tags) and fuzzy segments don't have conditions.
 type ListOptions struct {
 	Conditions *SegmentType `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// Match type.
@@ -6478,10 +6642,12 @@ func (l *ListOptions) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListOptions) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetConditions sets the Conditions field and marks it as non-optional;
@@ -6589,7 +6755,6 @@ func (l ListType) Ptr() *ListType {
 	return &l
 }
 
-// Webhook configured for the given list.
 var (
 	listWebhooksFieldLinks          = big.NewInt(1 << 0)
 	listWebhooksFieldEvents         = big.NewInt(1 << 1)
@@ -6600,6 +6765,7 @@ var (
 	listWebhooksFieldURL            = big.NewInt(1 << 6)
 )
 
+// Webhook configured for the given list.
 type ListWebhooks struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListWebhooksLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -6680,10 +6846,12 @@ func (l *ListWebhooks) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListWebhooks) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -6777,7 +6945,6 @@ func (l *ListWebhooks) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The events that can trigger the webhook and whether they are enabled.
 var (
 	listWebhooksEventsFieldCampaign       = big.NewInt(1 << 0)
 	listWebhooksEventsFieldCleaned        = big.NewInt(1 << 1)
@@ -6791,6 +6958,7 @@ var (
 	listWebhooksEventsFieldSmsCampaign    = big.NewInt(1 << 9)
 )
 
+// The events that can trigger the webhook and whether they are enabled.
 type ListWebhooksEvents struct {
 	// Whether the webhook is triggered when a campaign is sent or cancelled.
 	Campaign *bool `json:"campaign,omitempty" url:"campaign,omitempty"`
@@ -6898,10 +7066,12 @@ func (l *ListWebhooksEvents) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListWebhooksEvents) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCampaign sets the Campaign field and marks it as non-optional;
@@ -7016,7 +7186,6 @@ func (l *ListWebhooksEvents) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listWebhooksLinksItemFieldHref         = big.NewInt(1 << 0)
 	listWebhooksLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -7025,6 +7194,7 @@ var (
 	listWebhooksLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListWebhooksLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -7087,10 +7257,12 @@ func (l *ListWebhooksLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListWebhooksLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -7208,13 +7380,13 @@ func (l ListWebhooksLinksItemMethod) Ptr() *ListWebhooksLinksItemMethod {
 	return &l
 }
 
-// The possible sources of any events that can trigger the webhook and whether they are enabled.
 var (
 	listWebhooksSourcesFieldAdmin = big.NewInt(1 << 0)
 	listWebhooksSourcesFieldAPI   = big.NewInt(1 << 1)
 	listWebhooksSourcesFieldUser  = big.NewInt(1 << 2)
 )
 
+// The possible sources of any events that can trigger the webhook and whether they are enabled.
 type ListWebhooksSources struct {
 	// Whether the webhook is triggered by admin-initiated actions in the web interface.
 	Admin *bool `json:"admin,omitempty" url:"admin,omitempty"`
@@ -7259,10 +7431,12 @@ func (l *ListWebhooksSources) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListWebhooksSources) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAdmin sets the Admin field and marks it as non-optional;
@@ -7328,7 +7502,6 @@ func (l *ListWebhooksSources) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Details of abuse complaints for a specific list. An abuse complaint occurs when your recipient clicks to 'report spam' in their email program.
 var (
 	listsAbuseReportsFieldLinks        = big.NewInt(1 << 0)
 	listsAbuseReportsFieldCampaignID   = big.NewInt(1 << 1)
@@ -7341,6 +7514,7 @@ var (
 	listsAbuseReportsFieldVip          = big.NewInt(1 << 8)
 )
 
+// Details of abuse complaints for a specific list. An abuse complaint occurs when your recipient clicks to 'report spam' in their email program.
 type ListsAbuseReports struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListsAbuseReportsLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -7439,10 +7613,12 @@ func (l *ListsAbuseReports) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsAbuseReports) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -7550,7 +7726,6 @@ func (l *ListsAbuseReports) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listsAbuseReportsLinksItemFieldHref         = big.NewInt(1 << 0)
 	listsAbuseReportsLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -7559,6 +7734,7 @@ var (
 	listsAbuseReportsLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListsAbuseReportsLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -7621,10 +7797,12 @@ func (l *ListsAbuseReportsLinksItem) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListsAbuseReportsLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -7773,11 +7951,13 @@ func (l *ListsAbuseReportsMergeFieldsValue) GetDouble() float64 {
 }
 
 func (l *ListsAbuseReportsMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueListsAbuseReportsMergeFieldsValueAddr1 := new(ListsAbuseReportsMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueListsAbuseReportsMergeFieldsValueAddr1); err == nil {
-		l.typ = "ListsAbuseReportsMergeFieldsValueAddr1"
-		l.ListsAbuseReportsMergeFieldsValueAddr1 = valueListsAbuseReportsMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueListsAbuseReportsMergeFieldsValueAddr1 := new(ListsAbuseReportsMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueListsAbuseReportsMergeFieldsValueAddr1); err == nil {
+			l.typ = "ListsAbuseReportsMergeFieldsValueAddr1"
+			l.ListsAbuseReportsMergeFieldsValueAddr1 = valueListsAbuseReportsMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -7789,6 +7969,20 @@ func (l *ListsAbuseReportsMergeFieldsValue) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		l.typ = "Double"
 		l.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueListsAbuseReportsMergeFieldsValueAddr1 := new(ListsAbuseReportsMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueListsAbuseReportsMergeFieldsValueAddr1); err == nil {
+			l.typ = "ListsAbuseReportsMergeFieldsValueAddr1"
+			l.ListsAbuseReportsMergeFieldsValueAddr1 = valueListsAbuseReportsMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueListsAbuseReportsMergeFieldsValueAddr1 := new(ListsAbuseReportsMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueListsAbuseReportsMergeFieldsValueAddr1); err == nil {
+		l.typ = "ListsAbuseReportsMergeFieldsValueAddr1"
+		l.ListsAbuseReportsMergeFieldsValueAddr1 = valueListsAbuseReportsMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, l)
@@ -7900,10 +8094,12 @@ func (l *ListsAbuseReportsMergeFieldsValueAddr1) GetExtraProperties() map[string
 }
 
 func (l *ListsAbuseReportsMergeFieldsValueAddr1) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -7990,7 +8186,6 @@ func (l *ListsAbuseReportsMergeFieldsValueAddr1) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.
 var (
 	listsPostFieldLinks           = big.NewInt(1 << 0)
 	listsPostFieldContactID       = big.NewInt(1 << 1)
@@ -8018,6 +8213,7 @@ var (
 	listsPostFieldVip             = big.NewInt(1 << 23)
 )
 
+// Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.
 type ListsPost struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListsPostLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -8251,10 +8447,12 @@ func (l *ListsPost) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPost) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -8483,7 +8681,6 @@ func (l *ListsPost) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The most recent Note added about this member.
 var (
 	listsPostLastNoteFieldCreatedAt = big.NewInt(1 << 0)
 	listsPostLastNoteFieldCreatedBy = big.NewInt(1 << 1)
@@ -8491,6 +8688,7 @@ var (
 	listsPostLastNoteFieldNoteID    = big.NewInt(1 << 3)
 )
 
+// The most recent Note added about this member.
 type ListsPostLastNote struct {
 	// The date and time the note was created in ISO 8601 format.
 	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
@@ -8544,10 +8742,12 @@ func (l *ListsPostLastNote) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPostLastNote) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -8628,7 +8828,6 @@ func (l *ListsPostLastNote) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listsPostLinksItemFieldHref         = big.NewInt(1 << 0)
 	listsPostLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -8637,6 +8836,7 @@ var (
 	listsPostLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListsPostLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -8699,10 +8899,12 @@ func (l *ListsPostLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPostLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -8820,7 +9022,6 @@ func (l ListsPostLinksItemMethod) Ptr() *ListsPostLinksItemMethod {
 	return &l
 }
 
-// Subscriber location information.
 var (
 	listsPostLocationFieldCountryCode = big.NewInt(1 << 0)
 	listsPostLocationFieldDstoff      = big.NewInt(1 << 1)
@@ -8830,6 +9031,7 @@ var (
 	listsPostLocationFieldTimezone    = big.NewInt(1 << 5)
 )
 
+// Subscriber location information.
 type ListsPostLocation struct {
 	// The unique code for the location country.
 	CountryCode *string `json:"country_code,omitempty" url:"country_code,omitempty"`
@@ -8901,10 +9103,12 @@ func (l *ListsPostLocation) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPostLocation) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCountryCode sets the CountryCode field and marks it as non-optional;
@@ -8991,12 +9195,12 @@ func (l *ListsPostLocation) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Open and click rates for this subscriber.
 var (
 	listsPostStatsFieldAvgClickRate = big.NewInt(1 << 0)
 	listsPostStatsFieldAvgOpenRate  = big.NewInt(1 << 1)
 )
 
+// Open and click rates for this subscriber.
 type ListsPostStats struct {
 	// A subscriber's average clickthrough rate.
 	AvgClickRate *float64 `json:"avg_click_rate,omitempty" url:"avg_click_rate,omitempty"`
@@ -9032,10 +9236,12 @@ func (l *ListsPostStats) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPostStats) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAvgClickRate sets the AvgClickRate field and marks it as non-optional;
@@ -9166,10 +9372,12 @@ func (l *ListsPostTagsItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsPostTagsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -9228,7 +9436,6 @@ func (l *ListsPostTagsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.
 var (
 	listsSegmentsMembersFieldLinks           = big.NewInt(1 << 0)
 	listsSegmentsMembersFieldEmailAddress    = big.NewInt(1 << 1)
@@ -9254,6 +9461,7 @@ var (
 	listsSegmentsMembersFieldVip             = big.NewInt(1 << 21)
 )
 
+// Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.
 type ListsSegmentsMembers struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListsSegmentsMembersLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -9469,10 +9677,12 @@ func (l *ListsSegmentsMembers) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListsSegmentsMembers) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -9687,7 +9897,6 @@ func (l *ListsSegmentsMembers) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The most recent Note added about this member.
 var (
 	listsSegmentsMembersLastNoteFieldCreatedAt = big.NewInt(1 << 0)
 	listsSegmentsMembersLastNoteFieldCreatedBy = big.NewInt(1 << 1)
@@ -9695,6 +9904,7 @@ var (
 	listsSegmentsMembersLastNoteFieldNoteID    = big.NewInt(1 << 3)
 )
 
+// The most recent Note added about this member.
 type ListsSegmentsMembersLastNote struct {
 	// The date and time the note was created in ISO 8601 format.
 	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
@@ -9748,10 +9958,12 @@ func (l *ListsSegmentsMembersLastNote) GetExtraProperties() map[string]interface
 }
 
 func (l *ListsSegmentsMembersLastNote) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -9832,7 +10044,6 @@ func (l *ListsSegmentsMembersLastNote) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listsSegmentsMembersLinksItemFieldHref         = big.NewInt(1 << 0)
 	listsSegmentsMembersLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -9841,6 +10052,7 @@ var (
 	listsSegmentsMembersLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListsSegmentsMembersLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -9903,10 +10115,12 @@ func (l *ListsSegmentsMembersLinksItem) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListsSegmentsMembersLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -10024,7 +10238,6 @@ func (l ListsSegmentsMembersLinksItemMethod) Ptr() *ListsSegmentsMembersLinksIte
 	return &l
 }
 
-// Subscriber location information.
 var (
 	listsSegmentsMembersLocationFieldCountryCode = big.NewInt(1 << 0)
 	listsSegmentsMembersLocationFieldDstoff      = big.NewInt(1 << 1)
@@ -10034,6 +10247,7 @@ var (
 	listsSegmentsMembersLocationFieldTimezone    = big.NewInt(1 << 5)
 )
 
+// Subscriber location information.
 type ListsSegmentsMembersLocation struct {
 	// The unique code for the location country.
 	CountryCode *string `json:"country_code,omitempty" url:"country_code,omitempty"`
@@ -10105,10 +10319,12 @@ func (l *ListsSegmentsMembersLocation) GetExtraProperties() map[string]interface
 }
 
 func (l *ListsSegmentsMembersLocation) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCountryCode sets the CountryCode field and marks it as non-optional;
@@ -10226,11 +10442,13 @@ func (l *ListsSegmentsMembersMergeFieldsValue) GetDouble() float64 {
 }
 
 func (l *ListsSegmentsMembersMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueListsSegmentsMembersMergeFieldsValueAddr1 := new(ListsSegmentsMembersMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueListsSegmentsMembersMergeFieldsValueAddr1); err == nil {
-		l.typ = "ListsSegmentsMembersMergeFieldsValueAddr1"
-		l.ListsSegmentsMembersMergeFieldsValueAddr1 = valueListsSegmentsMembersMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueListsSegmentsMembersMergeFieldsValueAddr1 := new(ListsSegmentsMembersMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueListsSegmentsMembersMergeFieldsValueAddr1); err == nil {
+			l.typ = "ListsSegmentsMembersMergeFieldsValueAddr1"
+			l.ListsSegmentsMembersMergeFieldsValueAddr1 = valueListsSegmentsMembersMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -10242,6 +10460,20 @@ func (l *ListsSegmentsMembersMergeFieldsValue) UnmarshalJSON(data []byte) error 
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		l.typ = "Double"
 		l.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueListsSegmentsMembersMergeFieldsValueAddr1 := new(ListsSegmentsMembersMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueListsSegmentsMembersMergeFieldsValueAddr1); err == nil {
+			l.typ = "ListsSegmentsMembersMergeFieldsValueAddr1"
+			l.ListsSegmentsMembersMergeFieldsValueAddr1 = valueListsSegmentsMembersMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueListsSegmentsMembersMergeFieldsValueAddr1 := new(ListsSegmentsMembersMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueListsSegmentsMembersMergeFieldsValueAddr1); err == nil {
+		l.typ = "ListsSegmentsMembersMergeFieldsValueAddr1"
+		l.ListsSegmentsMembersMergeFieldsValueAddr1 = valueListsSegmentsMembersMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, l)
@@ -10353,10 +10585,12 @@ func (l *ListsSegmentsMembersMergeFieldsValueAddr1) GetExtraProperties() map[str
 }
 
 func (l *ListsSegmentsMembersMergeFieldsValueAddr1) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -10443,12 +10677,12 @@ func (l *ListsSegmentsMembersMergeFieldsValueAddr1) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Open and click rates for this subscriber.
 var (
 	listsSegmentsMembersStatsFieldAvgClickRate = big.NewInt(1 << 0)
 	listsSegmentsMembersStatsFieldAvgOpenRate  = big.NewInt(1 << 1)
 )
 
+// Open and click rates for this subscriber.
 type ListsSegmentsMembersStats struct {
 	// A subscriber's average clickthrough rate.
 	AvgClickRate *float64 `json:"avg_click_rate,omitempty" url:"avg_click_rate,omitempty"`
@@ -10484,10 +10718,12 @@ func (l *ListsSegmentsMembersStats) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListsSegmentsMembersStats) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAvgClickRate sets the AvgClickRate field and marks it as non-optional;
@@ -10578,7 +10814,6 @@ func (l ListsSegmentsMembersStatus) Ptr() *ListsSegmentsMembersStatus {
 	return &l
 }
 
-// A specific note for a specific member.
 var (
 	memberNotesFieldLinks     = big.NewInt(1 << 0)
 	memberNotesFieldContactID = big.NewInt(1 << 1)
@@ -10591,6 +10826,7 @@ var (
 	memberNotesFieldUpdatedAt = big.NewInt(1 << 8)
 )
 
+// A specific note for a specific member.
 type MemberNotes struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*MemberNotesLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -10689,10 +10925,12 @@ func (m *MemberNotes) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MemberNotes) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -10812,7 +11050,6 @@ func (m *MemberNotes) String() string {
 	return fmt.Sprintf("%#v", m)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	memberNotesLinksItemFieldHref         = big.NewInt(1 << 0)
 	memberNotesLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -10821,6 +11058,7 @@ var (
 	memberNotesLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type MemberNotesLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -10883,10 +11121,12 @@ func (m *MemberNotesLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MemberNotesLinksItem) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -11004,7 +11244,6 @@ func (m MemberNotesLinksItemMethod) Ptr() *MemberNotesLinksItemMethod {
 	return &m
 }
 
-// A [merge field](https://mailchimp.com/developer/marketing/docs/merge-fields/) for an audience.
 var (
 	mergeFieldFieldLinks           = big.NewInt(1 << 0)
 	mergeFieldFieldDefaultValue    = big.NewInt(1 << 1)
@@ -11022,6 +11261,7 @@ var (
 	mergeFieldFieldType            = big.NewInt(1 << 13)
 )
 
+// A [merge field](https://mailchimp.com/developer/marketing/docs/merge-fields/) for an audience.
 type MergeField struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*MergeFieldLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -11165,10 +11405,12 @@ func (m *MergeField) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MergeField) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -11311,7 +11553,6 @@ func (m *MergeField) String() string {
 	return fmt.Sprintf("%#v", m)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	mergeFieldLinksItemFieldHref         = big.NewInt(1 << 0)
 	mergeFieldLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -11320,6 +11561,7 @@ var (
 	mergeFieldLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type MergeFieldLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -11382,10 +11624,12 @@ func (m *MergeFieldLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MergeFieldLinksItem) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -11503,7 +11747,6 @@ func (m MergeFieldLinksItemMethod) Ptr() *MergeFieldLinksItemMethod {
 	return &m
 }
 
-// Extra options for some merge field types.
 var (
 	mergeFieldOptionsFieldChoices        = big.NewInt(1 << 0)
 	mergeFieldOptionsFieldDateFormat     = big.NewInt(1 << 1)
@@ -11512,6 +11755,7 @@ var (
 	mergeFieldOptionsFieldSize           = big.NewInt(1 << 4)
 )
 
+// Extra options for some merge field types.
 type MergeFieldOptions struct {
 	// In a radio or dropdown non-group field, the available options for contacts to pick from.
 	Choices []string `json:"choices,omitempty" url:"choices,omitempty"`
@@ -11574,10 +11818,12 @@ func (m *MergeFieldOptions) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MergeFieldOptions) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetChoices sets the Choices field and marks it as non-optional;
@@ -11707,7 +11953,6 @@ func (m MergeFieldType) Ptr() *MergeFieldType {
 	return &m
 }
 
-// List signup form.
 var (
 	signupFormFieldLinks         = big.NewInt(1 << 0)
 	signupFormFieldContents      = big.NewInt(1 << 1)
@@ -11717,6 +11962,7 @@ var (
 	signupFormFieldStyles        = big.NewInt(1 << 5)
 )
 
+// List signup form.
 type SignupForm struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*SignupFormLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -11788,10 +12034,12 @@ func (s *SignupForm) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SignupForm) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -11878,12 +12126,12 @@ func (s *SignupForm) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// Collection of Content for List Signup Forms.
 var (
 	signupFormContentsItemFieldSection = big.NewInt(1 << 0)
 	signupFormContentsItemFieldValue   = big.NewInt(1 << 1)
 )
 
+// Collection of Content for List Signup Forms.
 type SignupFormContentsItem struct {
 	// The content section name.
 	Section *SignupFormContentsItemSection `json:"section,omitempty" url:"section,omitempty"`
@@ -11919,10 +12167,12 @@ func (s *SignupFormContentsItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SignupFormContentsItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetSection sets the Section field and marks it as non-optional;
@@ -12007,7 +12257,6 @@ func (s SignupFormContentsItemSection) Ptr() *SignupFormContentsItemSection {
 	return &s
 }
 
-// Options for customizing your signup form header.
 var (
 	signupFormHeaderFieldImageAlign       = big.NewInt(1 << 0)
 	signupFormHeaderFieldImageAlt         = big.NewInt(1 << 1)
@@ -12022,6 +12271,7 @@ var (
 	signupFormHeaderFieldText             = big.NewInt(1 << 10)
 )
 
+// Options for customizing your signup form header.
 type SignupFormHeader struct {
 	// Image alignment.
 	ImageAlign *SignupFormHeaderImageAlign `json:"image_align,omitempty" url:"image_align,omitempty"`
@@ -12138,10 +12388,12 @@ func (s *SignupFormHeader) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SignupFormHeader) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetImageAlign sets the ImageAlign field and marks it as non-optional;
@@ -12359,7 +12611,6 @@ func (s SignupFormHeaderImageTarget) Ptr() *SignupFormHeaderImageTarget {
 	return &s
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	signupFormLinksItemFieldHref         = big.NewInt(1 << 0)
 	signupFormLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -12368,6 +12619,7 @@ var (
 	signupFormLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type SignupFormLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -12430,10 +12682,12 @@ func (s *SignupFormLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SignupFormLinksItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -12551,12 +12805,12 @@ func (s SignupFormLinksItemMethod) Ptr() *SignupFormLinksItemMethod {
 	return &s
 }
 
-// Collection of Element style for List Signup Forms.
 var (
 	signupFormStylesItemFieldOptions  = big.NewInt(1 << 0)
 	signupFormStylesItemFieldSelector = big.NewInt(1 << 1)
 )
 
+// Collection of Element style for List Signup Forms.
 type SignupFormStylesItem struct {
 	// A collection of options for a selector.
 	Options []*SignupFormStylesItemOptionsItem `json:"options,omitempty" url:"options,omitempty"`
@@ -12592,10 +12846,12 @@ func (s *SignupFormStylesItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SignupFormStylesItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetOptions sets the Options field and marks it as non-optional;
@@ -12654,12 +12910,12 @@ func (s *SignupFormStylesItem) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// An option for Signup Form Styles.
 var (
 	signupFormStylesItemOptionsItemFieldProperty = big.NewInt(1 << 0)
 	signupFormStylesItemOptionsItemFieldValue    = big.NewInt(1 << 1)
 )
 
+// An option for Signup Form Styles.
 type SignupFormStylesItemOptionsItem struct {
 	// A string that identifies the property.
 	Property *string `json:"property,omitempty" url:"property,omitempty"`
@@ -12695,10 +12951,12 @@ func (s *SignupFormStylesItemOptionsItem) GetExtraProperties() map[string]interf
 }
 
 func (s *SignupFormStylesItemOptionsItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetProperty sets the Property field and marks it as non-optional;
@@ -12816,7 +13074,6 @@ func (s SignupFormStylesItemSelector) Ptr() *SignupFormStylesItemSelector {
 	return &s
 }
 
-// Information about a specific list.
 var (
 	subscriberListFieldLinks                = big.NewInt(1 << 0)
 	subscriberListFieldBeamerAddress        = big.NewInt(1 << 1)
@@ -12842,6 +13099,7 @@ var (
 	subscriberListFieldWebID                = big.NewInt(1 << 21)
 )
 
+// Information about a specific list.
 type SubscriberList struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*SubscriberListLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -13057,10 +13315,12 @@ func (s *SubscriberList) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SubscriberList) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -13267,7 +13527,6 @@ func (s *SubscriberList) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 var (
 	subscriberListCampaignDefaultsFieldFromEmail = big.NewInt(1 << 0)
 	subscriberListCampaignDefaultsFieldFromName  = big.NewInt(1 << 1)
@@ -13275,6 +13534,7 @@ var (
 	subscriberListCampaignDefaultsFieldSubject   = big.NewInt(1 << 3)
 )
 
+// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 type SubscriberListCampaignDefaults struct {
 	// The default from email for campaigns sent to this list.
 	FromEmail *string `json:"from_email,omitempty" url:"from_email,omitempty"`
@@ -13328,10 +13588,12 @@ func (s *SubscriberListCampaignDefaults) GetExtraProperties() map[string]interfa
 }
 
 func (s *SubscriberListCampaignDefaults) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetFromEmail sets the FromEmail field and marks it as non-optional;
@@ -13404,7 +13666,6 @@ func (s *SubscriberListCampaignDefaults) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 var (
 	subscriberListContactFieldAddress1 = big.NewInt(1 << 0)
 	subscriberListContactFieldAddress2 = big.NewInt(1 << 1)
@@ -13416,6 +13677,7 @@ var (
 	subscriberListContactFieldZip      = big.NewInt(1 << 7)
 )
 
+// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 type SubscriberListContact struct {
 	// The street address for the list contact.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -13505,10 +13767,12 @@ func (s *SubscriberListContact) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SubscriberListContact) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -13609,7 +13873,6 @@ func (s *SubscriberListContact) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	subscriberListLinksItemFieldHref         = big.NewInt(1 << 0)
 	subscriberListLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -13618,6 +13881,7 @@ var (
 	subscriberListLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type SubscriberListLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -13680,10 +13944,12 @@ func (s *SubscriberListLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SubscriberListLinksItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -13801,7 +14067,6 @@ func (s SubscriberListLinksItemMethod) Ptr() *SubscriberListLinksItemMethod {
 	return &s
 }
 
-// Stats for the list. Many of these are cached for at least five minutes.
 var (
 	subscriberListStatsFieldAvgSubRate                = big.NewInt(1 << 0)
 	subscriberListStatsFieldAvgUnsubRate              = big.NewInt(1 << 1)
@@ -13822,6 +14087,7 @@ var (
 	subscriberListStatsFieldUnsubscribeCountSinceSend = big.NewInt(1 << 16)
 )
 
+// Stats for the list. Many of these are cached for at least five minutes.
 type SubscriberListStats struct {
 	// The average number of subscriptions per month for the list (not returned if we haven't calculated it yet).
 	AvgSubRate *float64 `json:"avg_sub_rate,omitempty" url:"avg_sub_rate,omitempty"`
@@ -13992,10 +14258,12 @@ func (s *SubscriberListStats) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SubscriberListStats) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetAvgSubRate sets the AvgSubRate field and marks it as non-optional;
@@ -14198,7 +14466,6 @@ func (s SubscriberListVisibility) Ptr() *SubscriberListVisibility {
 	return &s
 }
 
-// A survey section. On PATCH, include the section id to update it; omit the section from the sections array to delete it (and any question it contains).
 var (
 	surveySectionRequestFieldID       = big.NewInt(1 << 0)
 	surveySectionRequestFieldType     = big.NewInt(1 << 1)
@@ -14207,6 +14474,7 @@ var (
 	surveySectionRequestFieldQuestion = big.NewInt(1 << 4)
 )
 
+// A survey section. On PATCH, include the section id to update it; omit the section from the sections array to delete it (and any question it contains).
 type SurveySectionRequest struct {
 	// The section ID. On PATCH, include to update an existing section; omit to add a new section.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -14269,10 +14537,12 @@ func (s *SurveySectionRequest) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SurveySectionRequest) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -14352,7 +14622,6 @@ func (s *SurveySectionRequest) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// A survey question. On PATCH, include the question id to update it. Omitting question id creates a new question; it does not delete an existing one. To delete a question, omit its section from the sections array.
 var (
 	surveySectionRequestQuestionFieldID                       = big.NewInt(1 << 0)
 	surveySectionRequestQuestionFieldQuery                    = big.NewInt(1 << 1)
@@ -14373,6 +14642,7 @@ var (
 	surveySectionRequestQuestionFieldMergeField               = big.NewInt(1 << 16)
 )
 
+// A survey question. On PATCH, include the question id to update it. Omitting question id creates a new question; it does not delete an existing one. To delete a question, omit its section from the sections array.
 type SurveySectionRequestQuestion struct {
 	// The question ID. On PATCH, include to update an existing question; omit to add a new question.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -14543,10 +14813,12 @@ func (s *SurveySectionRequestQuestion) GetExtraProperties() map[string]interface
 }
 
 func (s *SurveySectionRequestQuestion) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -14748,10 +15020,12 @@ func (s *SurveySectionRequestQuestionOptionsItem) GetExtraProperties() map[strin
 }
 
 func (s *SurveySectionRequestQuestionOptionsItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetLabel sets the Label field and marks it as non-optional;
@@ -14874,7 +15148,6 @@ func (s SurveySectionRequestType) Ptr() *SurveySectionRequestType {
 	return &s
 }
 
-// Batch add/remove List members to/from static segment
 var (
 	batchAddOrRemoveMembersListsResponseFieldLinks          = big.NewInt(1 << 0)
 	batchAddOrRemoveMembersListsResponseFieldErrorCount     = big.NewInt(1 << 1)
@@ -14885,6 +15158,7 @@ var (
 	batchAddOrRemoveMembersListsResponseFieldTotalRemoved   = big.NewInt(1 << 6)
 )
 
+// Batch add/remove List members to/from static segment
 type BatchAddOrRemoveMembersListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*BatchAddOrRemoveMembersListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -14965,10 +15239,12 @@ func (b *BatchAddOrRemoveMembersListsResponse) GetExtraProperties() map[string]i
 }
 
 func (b *BatchAddOrRemoveMembersListsResponse) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -15102,10 +15378,12 @@ func (b *BatchAddOrRemoveMembersListsResponseErrorsItem) GetExtraProperties() ma
 }
 
 func (b *BatchAddOrRemoveMembersListsResponseErrorsItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetEmailAddresses sets the EmailAddresses field and marks it as non-optional;
@@ -15164,7 +15442,6 @@ func (b *BatchAddOrRemoveMembersListsResponseErrorsItem) String() string {
 	return fmt.Sprintf("%#v", b)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	batchAddOrRemoveMembersListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	batchAddOrRemoveMembersListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -15173,6 +15450,7 @@ var (
 	batchAddOrRemoveMembersListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type BatchAddOrRemoveMembersListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -15235,10 +15513,12 @@ func (b *BatchAddOrRemoveMembersListsResponseLinksItem) GetExtraProperties() map
 }
 
 func (b *BatchAddOrRemoveMembersListsResponseLinksItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -15622,7 +15902,6 @@ func (b BatchSubscribeOrUnsubscribeListsRequestMembersItemTimestampSignupOne) Pt
 	return &b
 }
 
-// Batch update list members.
 var (
 	batchSubscribeOrUnsubscribeListsResponseFieldLinks          = big.NewInt(1 << 0)
 	batchSubscribeOrUnsubscribeListsResponseFieldErrorCount     = big.NewInt(1 << 1)
@@ -15633,6 +15912,7 @@ var (
 	batchSubscribeOrUnsubscribeListsResponseFieldUpdatedMembers = big.NewInt(1 << 6)
 )
 
+// Batch update list members.
 type BatchSubscribeOrUnsubscribeListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*BatchSubscribeOrUnsubscribeListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -15713,10 +15993,12 @@ func (b *BatchSubscribeOrUnsubscribeListsResponse) GetExtraProperties() map[stri
 }
 
 func (b *BatchSubscribeOrUnsubscribeListsResponse) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -15880,10 +16162,12 @@ func (b *BatchSubscribeOrUnsubscribeListsResponseErrorsItem) GetExtraProperties(
 }
 
 func (b *BatchSubscribeOrUnsubscribeListsResponseErrorsItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetEmailAddress sets the EmailAddress field and marks it as non-optional;
@@ -15986,7 +16270,6 @@ func (b BatchSubscribeOrUnsubscribeListsResponseErrorsItemErrorCode) Ptr() *Batc
 	return &b
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	batchSubscribeOrUnsubscribeListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	batchSubscribeOrUnsubscribeListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -15995,6 +16278,7 @@ var (
 	batchSubscribeOrUnsubscribeListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type BatchSubscribeOrUnsubscribeListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -16057,10 +16341,12 @@ func (b *BatchSubscribeOrUnsubscribeListsResponseLinksItem) GetExtraProperties()
 }
 
 func (b *BatchSubscribeOrUnsubscribeListsResponseLinksItem) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -16207,7 +16493,6 @@ func (c CreateInterestCategoryListsRequestType) Ptr() *CreateInterestCategoryLis
 	return &c
 }
 
-// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 var (
 	createListsRequestCampaignDefaultsFieldFromEmail = big.NewInt(1 << 0)
 	createListsRequestCampaignDefaultsFieldFromName  = big.NewInt(1 << 1)
@@ -16215,6 +16500,7 @@ var (
 	createListsRequestCampaignDefaultsFieldSubject   = big.NewInt(1 << 3)
 )
 
+// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 type CreateListsRequestCampaignDefaults struct {
 	// The default from email for campaigns sent to this list.
 	FromEmail string `json:"from_email" url:"from_email"`
@@ -16268,10 +16554,12 @@ func (c *CreateListsRequestCampaignDefaults) GetExtraProperties() map[string]int
 }
 
 func (c *CreateListsRequestCampaignDefaults) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFromEmail sets the FromEmail field and marks it as non-optional;
@@ -16344,7 +16632,6 @@ func (c *CreateListsRequestCampaignDefaults) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 var (
 	createListsRequestContactFieldAddress1 = big.NewInt(1 << 0)
 	createListsRequestContactFieldAddress2 = big.NewInt(1 << 1)
@@ -16356,6 +16643,7 @@ var (
 	createListsRequestContactFieldZip      = big.NewInt(1 << 7)
 )
 
+// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 type CreateListsRequestContact struct {
 	// The street address for the list contact.
 	Address1 string `json:"address1" url:"address1"`
@@ -16445,10 +16733,12 @@ func (c *CreateListsRequestContact) GetExtraProperties() map[string]interface{} 
 }
 
 func (c *CreateListsRequestContact) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -16549,12 +16839,12 @@ func (c *CreateListsRequestContact) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Subscriber location information.
 var (
 	createMemberListsRequestLocationFieldLatitude  = big.NewInt(1 << 0)
 	createMemberListsRequestLocationFieldLongitude = big.NewInt(1 << 1)
 )
 
+// Subscriber location information.
 type CreateMemberListsRequestLocation struct {
 	Latitude  *CreateMemberListsRequestLocationLatitude  `json:"latitude,omitempty" url:"latitude,omitempty"`
 	Longitude *CreateMemberListsRequestLocationLongitude `json:"longitude,omitempty" url:"longitude,omitempty"`
@@ -16588,10 +16878,12 @@ func (c *CreateMemberListsRequestLocation) GetExtraProperties() map[string]inter
 }
 
 func (c *CreateMemberListsRequestLocation) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLatitude sets the Latitude field and marks it as non-optional;
@@ -16774,12 +17066,12 @@ func (c *CreateMemberListsRequestLocationLongitude) Accept(visitor CreateMemberL
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// A single marketing permission a subscriber has either opted-in to or opted-out of.
 var (
 	createMemberListsRequestMarketingPermissionsItemFieldEnabled               = big.NewInt(1 << 0)
 	createMemberListsRequestMarketingPermissionsItemFieldMarketingPermissionID = big.NewInt(1 << 1)
 )
 
+// A single marketing permission a subscriber has either opted-in to or opted-out of.
 type CreateMemberListsRequestMarketingPermissionsItem struct {
 	// If the subscriber has opted-in to the marketing permission.
 	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
@@ -16815,10 +17107,12 @@ func (c *CreateMemberListsRequestMarketingPermissionsItem) GetExtraProperties() 
 }
 
 func (c *CreateMemberListsRequestMarketingPermissionsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetEnabled sets the Enabled field and marks it as non-optional;
@@ -16908,11 +17202,13 @@ func (c *CreateMemberListsRequestMergeFieldsValue) GetDouble() float64 {
 }
 
 func (c *CreateMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueCreateMemberListsRequestMergeFieldsValueAddr1 := new(CreateMemberListsRequestMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueCreateMemberListsRequestMergeFieldsValueAddr1); err == nil {
-		c.typ = "CreateMemberListsRequestMergeFieldsValueAddr1"
-		c.CreateMemberListsRequestMergeFieldsValueAddr1 = valueCreateMemberListsRequestMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueCreateMemberListsRequestMergeFieldsValueAddr1 := new(CreateMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueCreateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			c.typ = "CreateMemberListsRequestMergeFieldsValueAddr1"
+			c.CreateMemberListsRequestMergeFieldsValueAddr1 = valueCreateMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -16924,6 +17220,20 @@ func (c *CreateMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		c.typ = "Double"
 		c.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueCreateMemberListsRequestMergeFieldsValueAddr1 := new(CreateMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueCreateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			c.typ = "CreateMemberListsRequestMergeFieldsValueAddr1"
+			c.CreateMemberListsRequestMergeFieldsValueAddr1 = valueCreateMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueCreateMemberListsRequestMergeFieldsValueAddr1 := new(CreateMemberListsRequestMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueCreateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+		c.typ = "CreateMemberListsRequestMergeFieldsValueAddr1"
+		c.CreateMemberListsRequestMergeFieldsValueAddr1 = valueCreateMemberListsRequestMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
@@ -17035,10 +17345,12 @@ func (c *CreateMemberListsRequestMergeFieldsValueAddr1) GetExtraProperties() map
 }
 
 func (c *CreateMemberListsRequestMergeFieldsValueAddr1) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -17319,12 +17631,12 @@ func (c CreateMemberListsRequestTimestampSignupOne) Ptr() *CreateMemberListsRequ
 	return &c
 }
 
-// Add or remove tags on a member by declaring a tag either active or inactive on a member.
 var (
 	createMemberTagListsRequestTagsItemFieldName   = big.NewInt(1 << 0)
 	createMemberTagListsRequestTagsItemFieldStatus = big.NewInt(1 << 1)
 )
 
+// Add or remove tags on a member by declaring a tag either active or inactive on a member.
 type CreateMemberTagListsRequestTagsItem struct {
 	// The name of the tag.
 	Name string `json:"name" url:"name"`
@@ -17360,10 +17672,12 @@ func (c *CreateMemberTagListsRequestTagsItem) GetExtraProperties() map[string]in
 }
 
 func (c *CreateMemberTagListsRequestTagsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -17445,7 +17759,6 @@ func (c CreateMemberTagListsRequestTagsItemStatus) Ptr() *CreateMemberTagListsRe
 	return &c
 }
 
-// Extra options for some merge field types.
 var (
 	createMergeFieldListsRequestOptionsFieldChoices        = big.NewInt(1 << 0)
 	createMergeFieldListsRequestOptionsFieldDateFormat     = big.NewInt(1 << 1)
@@ -17454,6 +17767,7 @@ var (
 	createMergeFieldListsRequestOptionsFieldSize           = big.NewInt(1 << 4)
 )
 
+// Extra options for some merge field types.
 type CreateMergeFieldListsRequestOptions struct {
 	// In a radio or dropdown non-group field, the available options for contacts to pick from.
 	Choices []string `json:"choices,omitempty" url:"choices,omitempty"`
@@ -17516,10 +17830,12 @@ func (c *CreateMergeFieldListsRequestOptions) GetExtraProperties() map[string]in
 }
 
 func (c *CreateMergeFieldListsRequestOptions) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetChoices sets the Choices field and marks it as non-optional;
@@ -17649,12 +17965,12 @@ func (c CreateMergeFieldListsRequestType) Ptr() *CreateMergeFieldListsRequestTyp
 	return &c
 }
 
-// The [conditions of the segment](https://mailchimp.com/help/save-and-manage-segments/). Static and fuzzy segments don't have conditions.
 var (
 	createSegmentListsRequestOptionsFieldConditions = big.NewInt(1 << 0)
 	createSegmentListsRequestOptionsFieldMatch      = big.NewInt(1 << 1)
 )
 
+// The [conditions of the segment](https://mailchimp.com/help/save-and-manage-segments/). Static and fuzzy segments don't have conditions.
 type CreateSegmentListsRequestOptions struct {
 	Conditions *SegmentType `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// Match type.
@@ -17689,10 +18005,12 @@ func (c *CreateSegmentListsRequestOptions) GetExtraProperties() map[string]inter
 }
 
 func (c *CreateSegmentListsRequestOptions) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConditions sets the Conditions field and marks it as non-optional;
@@ -17774,12 +18092,12 @@ func (c CreateSegmentListsRequestOptionsMatch) Ptr() *CreateSegmentListsRequestO
 	return &c
 }
 
-// Collection of Content for List Signup Forms.
 var (
 	createSignupFormListsRequestContentsItemFieldSection = big.NewInt(1 << 0)
 	createSignupFormListsRequestContentsItemFieldValue   = big.NewInt(1 << 1)
 )
 
+// Collection of Content for List Signup Forms.
 type CreateSignupFormListsRequestContentsItem struct {
 	// The content section name.
 	Section *CreateSignupFormListsRequestContentsItemSection `json:"section,omitempty" url:"section,omitempty"`
@@ -17815,10 +18133,12 @@ func (c *CreateSignupFormListsRequestContentsItem) GetExtraProperties() map[stri
 }
 
 func (c *CreateSignupFormListsRequestContentsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSection sets the Section field and marks it as non-optional;
@@ -17903,7 +18223,6 @@ func (c CreateSignupFormListsRequestContentsItemSection) Ptr() *CreateSignupForm
 	return &c
 }
 
-// Options for customizing your signup form header.
 var (
 	createSignupFormListsRequestHeaderFieldImageAlign       = big.NewInt(1 << 0)
 	createSignupFormListsRequestHeaderFieldImageAlt         = big.NewInt(1 << 1)
@@ -17918,6 +18237,7 @@ var (
 	createSignupFormListsRequestHeaderFieldText             = big.NewInt(1 << 10)
 )
 
+// Options for customizing your signup form header.
 type CreateSignupFormListsRequestHeader struct {
 	// Image alignment.
 	ImageAlign *CreateSignupFormListsRequestHeaderImageAlign `json:"image_align,omitempty" url:"image_align,omitempty"`
@@ -18034,10 +18354,12 @@ func (c *CreateSignupFormListsRequestHeader) GetExtraProperties() map[string]int
 }
 
 func (c *CreateSignupFormListsRequestHeader) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetImageAlign sets the ImageAlign field and marks it as non-optional;
@@ -18255,12 +18577,12 @@ func (c CreateSignupFormListsRequestHeaderImageTarget) Ptr() *CreateSignupFormLi
 	return &c
 }
 
-// Collection of Element style for List Signup Forms.
 var (
 	createSignupFormListsRequestStylesItemFieldOptions  = big.NewInt(1 << 0)
 	createSignupFormListsRequestStylesItemFieldSelector = big.NewInt(1 << 1)
 )
 
+// Collection of Element style for List Signup Forms.
 type CreateSignupFormListsRequestStylesItem struct {
 	// A collection of options for a selector.
 	Options []*CreateSignupFormListsRequestStylesItemOptionsItem `json:"options,omitempty" url:"options,omitempty"`
@@ -18296,10 +18618,12 @@ func (c *CreateSignupFormListsRequestStylesItem) GetExtraProperties() map[string
 }
 
 func (c *CreateSignupFormListsRequestStylesItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetOptions sets the Options field and marks it as non-optional;
@@ -18358,12 +18682,12 @@ func (c *CreateSignupFormListsRequestStylesItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// An option for Signup Form Styles.
 var (
 	createSignupFormListsRequestStylesItemOptionsItemFieldProperty = big.NewInt(1 << 0)
 	createSignupFormListsRequestStylesItemOptionsItemFieldValue    = big.NewInt(1 << 1)
 )
 
+// An option for Signup Form Styles.
 type CreateSignupFormListsRequestStylesItemOptionsItem struct {
 	// A string that identifies the property.
 	Property *string `json:"property,omitempty" url:"property,omitempty"`
@@ -18399,10 +18723,12 @@ func (c *CreateSignupFormListsRequestStylesItemOptionsItem) GetExtraProperties()
 }
 
 func (c *CreateSignupFormListsRequestStylesItemOptionsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetProperty sets the Property field and marks it as non-optional;
@@ -18620,10 +18946,12 @@ func (c *CreateWebhookListsResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (c *CreateWebhookListsResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -18724,7 +19052,6 @@ func (c *CreateWebhookListsResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A collection of abuse complaints for a specific list. An abuse complaint occurs when your recipient clicks to 'report spam' in their email program.
 var (
 	listAbuseReportsListsResponseFieldLinks        = big.NewInt(1 << 0)
 	listAbuseReportsListsResponseFieldAbuseReports = big.NewInt(1 << 1)
@@ -18732,6 +19059,7 @@ var (
 	listAbuseReportsListsResponseFieldTotalItems   = big.NewInt(1 << 3)
 )
 
+// A collection of abuse complaints for a specific list. An abuse complaint occurs when your recipient clicks to 'report spam' in their email program.
 type ListAbuseReportsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListAbuseReportsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -18785,10 +19113,12 @@ func (l *ListAbuseReportsListsResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListAbuseReportsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -18861,7 +19191,6 @@ func (l *ListAbuseReportsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listAbuseReportsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listAbuseReportsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -18870,6 +19199,7 @@ var (
 	listAbuseReportsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListAbuseReportsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -18932,10 +19262,12 @@ func (l *ListAbuseReportsListsResponseLinksItem) GetExtraProperties() map[string
 }
 
 func (l *ListAbuseReportsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19053,7 +19385,6 @@ func (l ListAbuseReportsListsResponseLinksItemMethod) Ptr() *ListAbuseReportsLis
 	return &l
 }
 
-// Up to the previous 180 days of daily detailed aggregated activity stats for a specific list. Does not include AutoResponder or Automation activity.
 var (
 	listActivityListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listActivityListsResponseFieldActivity   = big.NewInt(1 << 1)
@@ -19061,6 +19392,7 @@ var (
 	listActivityListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// Up to the previous 180 days of daily detailed aggregated activity stats for a specific list. Does not include AutoResponder or Automation activity.
 type ListActivityListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListActivityListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -19114,10 +19446,12 @@ func (l *ListActivityListsResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListActivityListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -19190,7 +19524,6 @@ func (l *ListActivityListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// One day's worth of list activity. Doesn't include Automation activity.
 var (
 	listActivityListsResponseActivityItemFieldLinks           = big.NewInt(1 << 0)
 	listActivityListsResponseActivityItemFieldDay             = big.NewInt(1 << 1)
@@ -19205,6 +19538,7 @@ var (
 	listActivityListsResponseActivityItemFieldUnsubs          = big.NewInt(1 << 10)
 )
 
+// One day's worth of list activity. Doesn't include Automation activity.
 type ListActivityListsResponseActivityItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListActivityListsResponseActivityItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -19321,10 +19655,12 @@ func (l *ListActivityListsResponseActivityItem) GetExtraProperties() map[string]
 }
 
 func (l *ListActivityListsResponseActivityItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -19446,7 +19782,6 @@ func (l *ListActivityListsResponseActivityItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listActivityListsResponseActivityItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listActivityListsResponseActivityItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -19455,6 +19790,7 @@ var (
 	listActivityListsResponseActivityItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListActivityListsResponseActivityItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -19517,10 +19853,12 @@ func (l *ListActivityListsResponseActivityItemLinksItem) GetExtraProperties() ma
 }
 
 func (l *ListActivityListsResponseActivityItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19638,7 +19976,6 @@ func (l ListActivityListsResponseActivityItemLinksItemMethod) Ptr() *ListActivit
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listActivityListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listActivityListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -19647,6 +19984,7 @@ var (
 	listActivityListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListActivityListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -19709,10 +20047,12 @@ func (l *ListActivityListsResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListActivityListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19830,7 +20170,6 @@ func (l ListActivityListsResponseLinksItemMethod) Ptr() *ListActivityListsRespon
 	return &l
 }
 
-// The top email clients based on user-agent strings.
 var (
 	listClientsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listClientsListsResponseFieldClients    = big.NewInt(1 << 1)
@@ -19838,6 +20177,7 @@ var (
 	listClientsListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// The top email clients based on user-agent strings.
 type ListClientsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListClientsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -19891,10 +20231,12 @@ func (l *ListClientsListsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListClientsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -19967,12 +20309,12 @@ func (l *ListClientsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// The email client.
 var (
 	listClientsListsResponseClientsItemFieldClient  = big.NewInt(1 << 0)
 	listClientsListsResponseClientsItemFieldMembers = big.NewInt(1 << 1)
 )
 
+// The email client.
 type ListClientsListsResponseClientsItem struct {
 	// The name of the email client.
 	Client *string `json:"client,omitempty" url:"client,omitempty"`
@@ -20008,10 +20350,12 @@ func (l *ListClientsListsResponseClientsItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListClientsListsResponseClientsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetClient sets the Client field and marks it as non-optional;
@@ -20070,7 +20414,6 @@ func (l *ListClientsListsResponseClientsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listClientsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listClientsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20079,6 +20422,7 @@ var (
 	listClientsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListClientsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20141,10 +20485,12 @@ func (l *ListClientsListsResponseLinksItem) GetExtraProperties() map[string]inte
 }
 
 func (l *ListClientsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -20303,7 +20649,6 @@ func (l ListGrowthHistoryListsRequestSortField) Ptr() *ListGrowthHistoryListsReq
 	return &l
 }
 
-// A month-by-month summary of a specific list's growth activity.
 var (
 	listGrowthHistoryListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listGrowthHistoryListsResponseFieldHistory    = big.NewInt(1 << 1)
@@ -20311,6 +20656,7 @@ var (
 	listGrowthHistoryListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A month-by-month summary of a specific list's growth activity.
 type ListGrowthHistoryListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListGrowthHistoryListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -20364,10 +20710,12 @@ func (l *ListGrowthHistoryListsResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListGrowthHistoryListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -20440,7 +20788,6 @@ func (l *ListGrowthHistoryListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listGrowthHistoryListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listGrowthHistoryListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20449,6 +20796,7 @@ var (
 	listGrowthHistoryListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListGrowthHistoryListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20511,10 +20859,12 @@ func (l *ListGrowthHistoryListsResponseLinksItem) GetExtraProperties() map[strin
 }
 
 func (l *ListGrowthHistoryListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -20676,7 +21026,6 @@ func (l ListInterestCategoriesListsRequestSortField) Ptr() *ListInterestCategori
 	return &l
 }
 
-// Information about this list's interest categories.
 var (
 	listInterestCategoriesListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listInterestCategoriesListsResponseFieldCategories = big.NewInt(1 << 1)
@@ -20684,6 +21033,7 @@ var (
 	listInterestCategoriesListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// Information about this list's interest categories.
 type ListInterestCategoriesListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListInterestCategoriesListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -20737,10 +21087,12 @@ func (l *ListInterestCategoriesListsResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListInterestCategoriesListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -20813,7 +21165,6 @@ func (l *ListInterestCategoriesListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listInterestCategoriesListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listInterestCategoriesListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20822,6 +21173,7 @@ var (
 	listInterestCategoriesListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListInterestCategoriesListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20884,10 +21236,12 @@ func (l *ListInterestCategoriesListsResponseLinksItem) GetExtraProperties() map[
 }
 
 func (l *ListInterestCategoriesListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21005,7 +21359,6 @@ func (l ListInterestCategoriesListsResponseLinksItemMethod) Ptr() *ListInterestC
 	return &l
 }
 
-// A list of this category's interests
 var (
 	listInterestCategoryInterestsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listInterestCategoryInterestsListsResponseFieldCategoryID = big.NewInt(1 << 1)
@@ -21014,6 +21367,7 @@ var (
 	listInterestCategoryInterestsListsResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// A list of this category's interests
 type ListInterestCategoryInterestsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListInterestCategoryInterestsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -21076,10 +21430,12 @@ func (l *ListInterestCategoryInterestsListsResponse) GetExtraProperties() map[st
 }
 
 func (l *ListInterestCategoryInterestsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -21159,7 +21515,6 @@ func (l *ListInterestCategoryInterestsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listInterestCategoryInterestsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listInterestCategoryInterestsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -21168,6 +21523,7 @@ var (
 	listInterestCategoryInterestsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListInterestCategoryInterestsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -21230,10 +21586,12 @@ func (l *ListInterestCategoryInterestsListsResponseLinksItem) GetExtraProperties
 }
 
 func (l *ListInterestCategoryInterestsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21392,7 +21750,6 @@ func (l ListListsRequestSortField) Ptr() *ListListsRequestSortField {
 	return &l
 }
 
-// A collection of subscriber lists for this account.
 var (
 	listListsResponseFieldLinks       = big.NewInt(1 << 0)
 	listListsResponseFieldConstraints = big.NewInt(1 << 1)
@@ -21400,6 +21757,7 @@ var (
 	listListsResponseFieldTotalItems  = big.NewInt(1 << 3)
 )
 
+// A collection of subscriber lists for this account.
 type ListListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -21453,10 +21811,12 @@ func (l *ListListsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -21529,13 +21889,13 @@ func (l *ListListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Do particular authorization constraints around this collection limit creation of new instances?
 var (
 	listListsResponseConstraintsFieldCurrentTotalInstances = big.NewInt(1 << 0)
 	listListsResponseConstraintsFieldMaxInstances          = big.NewInt(1 << 1)
 	listListsResponseConstraintsFieldMayCreate             = big.NewInt(1 << 2)
 )
 
+// Do particular authorization constraints around this collection limit creation of new instances?
 type ListListsResponseConstraints struct {
 	// How many total instances of this resource are already in use? This is independent of any filter conditions applied to the query. Value may be larger than max_instances. As a special case, -1 is returned when access is unlimited.
 	CurrentTotalInstances *int `json:"current_total_instances,omitempty" url:"current_total_instances,omitempty"`
@@ -21580,10 +21940,12 @@ func (l *ListListsResponseConstraints) GetExtraProperties() map[string]interface
 }
 
 func (l *ListListsResponseConstraints) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCurrentTotalInstances sets the CurrentTotalInstances field and marks it as non-optional;
@@ -21649,7 +22011,6 @@ func (l *ListListsResponseConstraints) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -21658,6 +22019,7 @@ var (
 	listListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -21720,10 +22082,12 @@ func (l *ListListsResponseLinksItem) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21841,7 +22205,6 @@ func (l ListListsResponseLinksItemMethod) Ptr() *ListListsResponseLinksItemMetho
 	return &l
 }
 
-// A summary of List's locations.
 var (
 	listLocationsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listLocationsListsResponseFieldListID     = big.NewInt(1 << 1)
@@ -21849,6 +22212,7 @@ var (
 	listLocationsListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A summary of List's locations.
 type ListLocationsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListLocationsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -21902,10 +22266,12 @@ func (l *ListLocationsListsResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListLocationsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -21978,7 +22344,6 @@ func (l *ListLocationsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listLocationsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listLocationsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -21987,6 +22352,7 @@ var (
 	listLocationsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListLocationsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -22049,10 +22415,12 @@ func (l *ListLocationsListsResponseLinksItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListLocationsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -22230,10 +22598,12 @@ func (l *ListLocationsListsResponseLocationsItem) GetExtraProperties() map[strin
 }
 
 func (l *ListLocationsListsResponseLocationsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCc sets the Cc field and marks it as non-optional;
@@ -22397,7 +22767,6 @@ func (l ListMemberActivityFeedListsRequestActivityFiltersItem) Ptr() *ListMember
 	return &l
 }
 
-// The member activity events for a given member.
 var (
 	listMemberActivityFeedListsResponseFieldLinks    = big.NewInt(1 << 0)
 	listMemberActivityFeedListsResponseFieldActivity = big.NewInt(1 << 1)
@@ -22405,6 +22774,7 @@ var (
 	listMemberActivityFeedListsResponseFieldListID   = big.NewInt(1 << 3)
 )
 
+// The member activity events for a given member.
 type ListMemberActivityFeedListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberActivityFeedListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -22458,10 +22828,12 @@ func (l *ListMemberActivityFeedListsResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListMemberActivityFeedListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -22534,7 +22906,6 @@ func (l *ListMemberActivityFeedListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberActivityFeedListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberActivityFeedListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -22543,6 +22914,7 @@ var (
 	listMemberActivityFeedListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberActivityFeedListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -22605,10 +22977,12 @@ func (l *ListMemberActivityFeedListsResponseLinksItem) GetExtraProperties() map[
 }
 
 func (l *ListMemberActivityFeedListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -22763,7 +23137,6 @@ func (l ListMemberActivityListsRequestActionItem) Ptr() *ListMemberActivityLists
 	return &l
 }
 
-// The last 50 member events for a list.
 var (
 	listMemberActivityListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMemberActivityListsResponseFieldActivity   = big.NewInt(1 << 1)
@@ -22773,6 +23146,7 @@ var (
 	listMemberActivityListsResponseFieldTotalItems = big.NewInt(1 << 5)
 )
 
+// The last 50 member events for a list.
 type ListMemberActivityListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberActivityListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -22844,10 +23218,12 @@ func (l *ListMemberActivityListsResponse) GetExtraProperties() map[string]interf
 }
 
 func (l *ListMemberActivityListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -22934,7 +23310,6 @@ func (l *ListMemberActivityListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Member activity events.
 var (
 	listMemberActivityListsResponseActivityItemFieldAction         = big.NewInt(1 << 0)
 	listMemberActivityListsResponseActivityItemFieldCampaignID     = big.NewInt(1 << 1)
@@ -22945,6 +23320,7 @@ var (
 	listMemberActivityListsResponseActivityItemFieldURL            = big.NewInt(1 << 6)
 )
 
+// Member activity events.
 type ListMemberActivityListsResponseActivityItem struct {
 	// The type of action recorded for the subscriber.
 	Action *string `json:"action,omitempty" url:"action,omitempty"`
@@ -23025,10 +23401,12 @@ func (l *ListMemberActivityListsResponseActivityItem) GetExtraProperties() map[s
 }
 
 func (l *ListMemberActivityListsResponseActivityItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetAction sets the Action field and marks it as non-optional;
@@ -23130,7 +23508,6 @@ func (l *ListMemberActivityListsResponseActivityItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberActivityListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberActivityListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -23139,6 +23516,7 @@ var (
 	listMemberActivityListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberActivityListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -23201,10 +23579,12 @@ func (l *ListMemberActivityListsResponseLinksItem) GetExtraProperties() map[stri
 }
 
 func (l *ListMemberActivityListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -23322,13 +23702,13 @@ func (l ListMemberActivityListsResponseLinksItemMethod) Ptr() *ListMemberActivit
 	return &l
 }
 
-// A collection of events for a given contact
 var (
 	listMemberEventsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMemberEventsListsResponseFieldEvents     = big.NewInt(1 << 1)
 	listMemberEventsListsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A collection of events for a given contact
 type ListMemberEventsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberEventsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -23373,10 +23753,12 @@ func (l *ListMemberEventsListsResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListMemberEventsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -23442,13 +23824,13 @@ func (l *ListMemberEventsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// A specific event for a contact.
 var (
 	listMemberEventsListsResponseEventsItemFieldName       = big.NewInt(1 << 0)
 	listMemberEventsListsResponseEventsItemFieldOccurredAt = big.NewInt(1 << 1)
 	listMemberEventsListsResponseEventsItemFieldProperties = big.NewInt(1 << 2)
 )
 
+// A specific event for a contact.
 type ListMemberEventsListsResponseEventsItem struct {
 	// The name for this type of event ('purchased', 'visited', etc). Must be 2-30 characters in length
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -23493,10 +23875,12 @@ func (l *ListMemberEventsListsResponseEventsItem) GetExtraProperties() map[strin
 }
 
 func (l *ListMemberEventsListsResponseEventsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -23570,7 +23954,6 @@ func (l *ListMemberEventsListsResponseEventsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberEventsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberEventsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -23579,6 +23962,7 @@ var (
 	listMemberEventsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberEventsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -23641,10 +24025,12 @@ func (l *ListMemberEventsListsResponseLinksItem) GetExtraProperties() map[string
 }
 
 func (l *ListMemberEventsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -23762,7 +24148,6 @@ func (l ListMemberEventsListsResponseLinksItemMethod) Ptr() *ListMemberEventsLis
 	return &l
 }
 
-// The last 50 Goal events for a member on a specific list.
 var (
 	listMemberGoalsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMemberGoalsListsResponseFieldEmailID    = big.NewInt(1 << 1)
@@ -23771,6 +24156,7 @@ var (
 	listMemberGoalsListsResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// The last 50 Goal events for a member on a specific list.
 type ListMemberGoalsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberGoalsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -23833,10 +24219,12 @@ func (l *ListMemberGoalsListsResponse) GetExtraProperties() map[string]interface
 }
 
 func (l *ListMemberGoalsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -23916,7 +24304,6 @@ func (l *ListMemberGoalsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// A single instance of a goal activity.
 var (
 	listMemberGoalsListsResponseGoalsItemFieldData          = big.NewInt(1 << 0)
 	listMemberGoalsListsResponseGoalsItemFieldEvent         = big.NewInt(1 << 1)
@@ -23924,6 +24311,7 @@ var (
 	listMemberGoalsListsResponseGoalsItemFieldLastVisitedAt = big.NewInt(1 << 3)
 )
 
+// A single instance of a goal activity.
 type ListMemberGoalsListsResponseGoalsItem struct {
 	// Any extra data passed with the Goal event.
 	Data *string `json:"data,omitempty" url:"data,omitempty"`
@@ -23977,10 +24365,12 @@ func (l *ListMemberGoalsListsResponseGoalsItem) GetExtraProperties() map[string]
 }
 
 func (l *ListMemberGoalsListsResponseGoalsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetData sets the Data field and marks it as non-optional;
@@ -24061,7 +24451,6 @@ func (l *ListMemberGoalsListsResponseGoalsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberGoalsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberGoalsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -24070,6 +24459,7 @@ var (
 	listMemberGoalsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberGoalsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -24132,10 +24522,12 @@ func (l *ListMemberGoalsListsResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (l *ListMemberGoalsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -24300,7 +24692,6 @@ func (l ListMemberNotesListsRequestSortField) Ptr() *ListMemberNotesListsRequest
 	return &l
 }
 
-// The last 10 notes for a specific list member, based on date created.
 var (
 	listMemberNotesListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMemberNotesListsResponseFieldEmailID    = big.NewInt(1 << 1)
@@ -24309,6 +24700,7 @@ var (
 	listMemberNotesListsResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// The last 10 notes for a specific list member, based on date created.
 type ListMemberNotesListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberNotesListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -24371,10 +24763,12 @@ func (l *ListMemberNotesListsResponse) GetExtraProperties() map[string]interface
 }
 
 func (l *ListMemberNotesListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -24454,7 +24848,6 @@ func (l *ListMemberNotesListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberNotesListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberNotesListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -24463,6 +24856,7 @@ var (
 	listMemberNotesListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberNotesListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -24525,10 +24919,12 @@ func (l *ListMemberNotesListsResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (l *ListMemberNotesListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -24646,13 +25042,13 @@ func (l ListMemberNotesListsResponseLinksItemMethod) Ptr() *ListMemberNotesLists
 	return &l
 }
 
-// A list of tags assigned to a list member.
 var (
 	listMemberTagsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMemberTagsListsResponseFieldTags       = big.NewInt(1 << 1)
 	listMemberTagsListsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A list of tags assigned to a list member.
 type ListMemberTagsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMemberTagsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -24697,10 +25093,12 @@ func (l *ListMemberTagsListsResponse) GetExtraProperties() map[string]interface{
 }
 
 func (l *ListMemberTagsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -24766,7 +25164,6 @@ func (l *ListMemberTagsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMemberTagsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMemberTagsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -24775,6 +25172,7 @@ var (
 	listMemberTagsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMemberTagsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -24837,10 +25235,12 @@ func (l *ListMemberTagsListsResponseLinksItem) GetExtraProperties() map[string]i
 }
 
 func (l *ListMemberTagsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -25008,10 +25408,12 @@ func (l *ListMemberTagsListsResponseTagsItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListMemberTagsListsResponseTagsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetDateAdded sets the DateAdded field and marks it as non-optional;
@@ -25191,7 +25593,6 @@ func (l ListMembersListsRequestStatus) Ptr() *ListMembersListsRequestStatus {
 	return &l
 }
 
-// Manage members of a specific Mailchimp list, including currently subscribed, unsubscribed, and bounced members.
 var (
 	listMembersListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listMembersListsResponseFieldListID     = big.NewInt(1 << 1)
@@ -25199,6 +25600,7 @@ var (
 	listMembersListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// Manage members of a specific Mailchimp list, including currently subscribed, unsubscribed, and bounced members.
 type ListMembersListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMembersListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -25252,10 +25654,12 @@ func (l *ListMembersListsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListMembersListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -25328,7 +25732,6 @@ func (l *ListMembersListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMembersListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMembersListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -25337,6 +25740,7 @@ var (
 	listMembersListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMembersListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -25399,10 +25803,12 @@ func (l *ListMembersListsResponseLinksItem) GetExtraProperties() map[string]inte
 }
 
 func (l *ListMembersListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -25520,7 +25926,6 @@ func (l ListMembersListsResponseLinksItemMethod) Ptr() *ListMembersListsResponse
 	return &l
 }
 
-// The [merge fields](https://mailchimp.com/developer/marketing/docs/merge-fields/) for an audience.
 var (
 	listMergeFieldsListsResponseFieldLinks           = big.NewInt(1 << 0)
 	listMergeFieldsListsResponseFieldListID          = big.NewInt(1 << 1)
@@ -25529,6 +25934,7 @@ var (
 	listMergeFieldsListsResponseFieldTotalItems      = big.NewInt(1 << 4)
 )
 
+// The [merge fields](https://mailchimp.com/developer/marketing/docs/merge-fields/) for an audience.
 type ListMergeFieldsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListMergeFieldsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -25591,10 +25997,12 @@ func (l *ListMergeFieldsListsResponse) GetExtraProperties() map[string]interface
 }
 
 func (l *ListMergeFieldsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -25674,7 +26082,6 @@ func (l *ListMergeFieldsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listMergeFieldsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listMergeFieldsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -25683,6 +26090,7 @@ var (
 	listMergeFieldsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListMergeFieldsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -25745,10 +26153,12 @@ func (l *ListMergeFieldsListsResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (l *ListMergeFieldsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -25866,13 +26276,13 @@ func (l ListMergeFieldsListsResponseLinksItemMethod) Ptr() *ListMergeFieldsLists
 	return &l
 }
 
-// View members in a specific list segment.
 var (
 	listSegmentMembersListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listSegmentMembersListsResponseFieldMembers    = big.NewInt(1 << 1)
 	listSegmentMembersListsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// View members in a specific list segment.
 type ListSegmentMembersListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListSegmentMembersListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -25917,10 +26327,12 @@ func (l *ListSegmentMembersListsResponse) GetExtraProperties() map[string]interf
 }
 
 func (l *ListSegmentMembersListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -25986,7 +26398,6 @@ func (l *ListSegmentMembersListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listSegmentMembersListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listSegmentMembersListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -25995,6 +26406,7 @@ var (
 	listSegmentMembersListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListSegmentMembersListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -26057,10 +26469,12 @@ func (l *ListSegmentMembersListsResponseLinksItem) GetExtraProperties() map[stri
 }
 
 func (l *ListSegmentMembersListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -26203,7 +26617,6 @@ func (l ListSegmentsListsRequestExcludeType) Ptr() *ListSegmentsListsRequestExcl
 	return &l
 }
 
-// A list of available segments.
 var (
 	listSegmentsListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listSegmentsListsResponseFieldListID     = big.NewInt(1 << 1)
@@ -26211,6 +26624,7 @@ var (
 	listSegmentsListsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A list of available segments.
 type ListSegmentsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListSegmentsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -26264,10 +26678,12 @@ func (l *ListSegmentsListsResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListSegmentsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -26340,7 +26756,6 @@ func (l *ListSegmentsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listSegmentsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listSegmentsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -26349,6 +26764,7 @@ var (
 	listSegmentsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListSegmentsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -26411,10 +26827,12 @@ func (l *ListSegmentsListsResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListSegmentsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -26532,7 +26950,6 @@ func (l ListSegmentsListsResponseLinksItemMethod) Ptr() *ListSegmentsListsRespon
 	return &l
 }
 
-// List Signup Forms.
 var (
 	listSignupFormsListsResponseFieldLinks       = big.NewInt(1 << 0)
 	listSignupFormsListsResponseFieldListID      = big.NewInt(1 << 1)
@@ -26540,6 +26957,7 @@ var (
 	listSignupFormsListsResponseFieldTotalItems  = big.NewInt(1 << 3)
 )
 
+// List Signup Forms.
 type ListSignupFormsListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListSignupFormsListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -26593,10 +27011,12 @@ func (l *ListSignupFormsListsResponse) GetExtraProperties() map[string]interface
 }
 
 func (l *ListSignupFormsListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -26669,7 +27089,6 @@ func (l *ListSignupFormsListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listSignupFormsListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listSignupFormsListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -26678,6 +27097,7 @@ var (
 	listSignupFormsListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListSignupFormsListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -26740,10 +27160,12 @@ func (l *ListSignupFormsListsResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (l *ListSignupFormsListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -26861,12 +27283,12 @@ func (l ListSignupFormsListsResponseLinksItemMethod) Ptr() *ListSignupFormsLists
 	return &l
 }
 
-// A list of tags matching the input query.
 var (
 	listTagSearchListsResponseFieldTags       = big.NewInt(1 << 0)
 	listTagSearchListsResponseFieldTotalItems = big.NewInt(1 << 1)
 )
 
+// A list of tags matching the input query.
 type ListTagSearchListsResponse struct {
 	// A list of matching tags.
 	Tags []*ListTagSearchListsResponseTagsItem `json:"tags,omitempty" url:"tags,omitempty"`
@@ -26902,10 +27324,12 @@ func (l *ListTagSearchListsResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListTagSearchListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTags sets the Tags field and marks it as non-optional;
@@ -27004,10 +27428,12 @@ func (l *ListTagSearchListsResponseTagsItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListTagSearchListsResponseTagsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -27066,7 +27492,6 @@ func (l *ListTagSearchListsResponseTagsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Manage webhooks for a specific list.
 var (
 	listWebhooksListsResponseFieldLinks      = big.NewInt(1 << 0)
 	listWebhooksListsResponseFieldListID     = big.NewInt(1 << 1)
@@ -27074,6 +27499,7 @@ var (
 	listWebhooksListsResponseFieldWebhooks   = big.NewInt(1 << 3)
 )
 
+// Manage webhooks for a specific list.
 type ListWebhooksListsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListWebhooksListsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -27127,10 +27553,12 @@ func (l *ListWebhooksListsResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListWebhooksListsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -27203,7 +27631,6 @@ func (l *ListWebhooksListsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listWebhooksListsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listWebhooksListsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -27212,6 +27639,7 @@ var (
 	listWebhooksListsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListWebhooksListsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -27274,10 +27702,12 @@ func (l *ListWebhooksListsResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (l *ListWebhooksListsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -27424,7 +27854,6 @@ func (u UpdateInterestCategoryListsRequestType) Ptr() *UpdateInterestCategoryLis
 	return &u
 }
 
-// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 var (
 	updateListsRequestCampaignDefaultsFieldFromEmail = big.NewInt(1 << 0)
 	updateListsRequestCampaignDefaultsFieldFromName  = big.NewInt(1 << 1)
@@ -27432,6 +27861,7 @@ var (
 	updateListsRequestCampaignDefaultsFieldSubject   = big.NewInt(1 << 3)
 )
 
+// [Default values for campaigns](https://mailchimp.com/help/edit-your-emails-subject-preview-text-from-name-or-from-email-address/) created for this list.
 type UpdateListsRequestCampaignDefaults struct {
 	// The default from email for campaigns sent to this list.
 	FromEmail *string `json:"from_email,omitempty" url:"from_email,omitempty"`
@@ -27485,10 +27915,12 @@ func (u *UpdateListsRequestCampaignDefaults) GetExtraProperties() map[string]int
 }
 
 func (u *UpdateListsRequestCampaignDefaults) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFromEmail sets the FromEmail field and marks it as non-optional;
@@ -27561,7 +27993,6 @@ func (u *UpdateListsRequestCampaignDefaults) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 var (
 	updateListsRequestContactFieldAddress1 = big.NewInt(1 << 0)
 	updateListsRequestContactFieldAddress2 = big.NewInt(1 << 1)
@@ -27573,6 +28004,7 @@ var (
 	updateListsRequestContactFieldZip      = big.NewInt(1 << 7)
 )
 
+// [Contact information displayed in campaign footers](https://mailchimp.com/help/about-campaign-footers/) to comply with international spam laws.
 type UpdateListsRequestContact struct {
 	// The street address for the list contact.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -27662,10 +28094,12 @@ func (u *UpdateListsRequestContact) GetExtraProperties() map[string]interface{} 
 }
 
 func (u *UpdateListsRequestContact) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -27766,12 +28200,12 @@ func (u *UpdateListsRequestContact) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// Subscriber location information.
 var (
 	updateMemberListsRequestLocationFieldLatitude  = big.NewInt(1 << 0)
 	updateMemberListsRequestLocationFieldLongitude = big.NewInt(1 << 1)
 )
 
+// Subscriber location information.
 type UpdateMemberListsRequestLocation struct {
 	Latitude  *UpdateMemberListsRequestLocationLatitude  `json:"latitude,omitempty" url:"latitude,omitempty"`
 	Longitude *UpdateMemberListsRequestLocationLongitude `json:"longitude,omitempty" url:"longitude,omitempty"`
@@ -27805,10 +28239,12 @@ func (u *UpdateMemberListsRequestLocation) GetExtraProperties() map[string]inter
 }
 
 func (u *UpdateMemberListsRequestLocation) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetLatitude sets the Latitude field and marks it as non-optional;
@@ -27991,12 +28427,12 @@ func (u *UpdateMemberListsRequestLocationLongitude) Accept(visitor UpdateMemberL
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// A single marketing permission a subscriber has either opted-in to or opted-out of.
 var (
 	updateMemberListsRequestMarketingPermissionsItemFieldEnabled               = big.NewInt(1 << 0)
 	updateMemberListsRequestMarketingPermissionsItemFieldMarketingPermissionID = big.NewInt(1 << 1)
 )
 
+// A single marketing permission a subscriber has either opted-in to or opted-out of.
 type UpdateMemberListsRequestMarketingPermissionsItem struct {
 	// If the subscriber has opted-in to the marketing permission.
 	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
@@ -28032,10 +28468,12 @@ func (u *UpdateMemberListsRequestMarketingPermissionsItem) GetExtraProperties() 
 }
 
 func (u *UpdateMemberListsRequestMarketingPermissionsItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetEnabled sets the Enabled field and marks it as non-optional;
@@ -28125,11 +28563,13 @@ func (u *UpdateMemberListsRequestMergeFieldsValue) GetDouble() float64 {
 }
 
 func (u *UpdateMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueUpdateMemberListsRequestMergeFieldsValueAddr1 := new(UpdateMemberListsRequestMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueUpdateMemberListsRequestMergeFieldsValueAddr1); err == nil {
-		u.typ = "UpdateMemberListsRequestMergeFieldsValueAddr1"
-		u.UpdateMemberListsRequestMergeFieldsValueAddr1 = valueUpdateMemberListsRequestMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueUpdateMemberListsRequestMergeFieldsValueAddr1 := new(UpdateMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueUpdateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			u.typ = "UpdateMemberListsRequestMergeFieldsValueAddr1"
+			u.UpdateMemberListsRequestMergeFieldsValueAddr1 = valueUpdateMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -28141,6 +28581,20 @@ func (u *UpdateMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		u.typ = "Double"
 		u.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueUpdateMemberListsRequestMergeFieldsValueAddr1 := new(UpdateMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueUpdateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			u.typ = "UpdateMemberListsRequestMergeFieldsValueAddr1"
+			u.UpdateMemberListsRequestMergeFieldsValueAddr1 = valueUpdateMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueUpdateMemberListsRequestMergeFieldsValueAddr1 := new(UpdateMemberListsRequestMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueUpdateMemberListsRequestMergeFieldsValueAddr1); err == nil {
+		u.typ = "UpdateMemberListsRequestMergeFieldsValueAddr1"
+		u.UpdateMemberListsRequestMergeFieldsValueAddr1 = valueUpdateMemberListsRequestMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
@@ -28252,10 +28706,12 @@ func (u *UpdateMemberListsRequestMergeFieldsValueAddr1) GetExtraProperties() map
 }
 
 func (u *UpdateMemberListsRequestMergeFieldsValueAddr1) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -28536,7 +28992,6 @@ func (u UpdateMemberListsRequestTimestampSignupOne) Ptr() *UpdateMemberListsRequ
 	return &u
 }
 
-// Extra options for some merge field types.
 var (
 	updateMergeFieldListsRequestOptionsFieldChoices        = big.NewInt(1 << 0)
 	updateMergeFieldListsRequestOptionsFieldDateFormat     = big.NewInt(1 << 1)
@@ -28544,6 +28999,7 @@ var (
 	updateMergeFieldListsRequestOptionsFieldPhoneFormat    = big.NewInt(1 << 3)
 )
 
+// Extra options for some merge field types.
 type UpdateMergeFieldListsRequestOptions struct {
 	// In a radio or dropdown non-group field, the available options for members to pick from.
 	Choices []string `json:"choices,omitempty" url:"choices,omitempty"`
@@ -28597,10 +29053,12 @@ func (u *UpdateMergeFieldListsRequestOptions) GetExtraProperties() map[string]in
 }
 
 func (u *UpdateMergeFieldListsRequestOptions) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetChoices sets the Choices field and marks it as non-optional;
@@ -28673,12 +29131,12 @@ func (u *UpdateMergeFieldListsRequestOptions) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The [conditions of the segment](https://mailchimp.com/help/save-and-manage-segments/). Static and fuzzy segments don't have conditions.
 var (
 	updateSegmentListsRequestOptionsFieldConditions = big.NewInt(1 << 0)
 	updateSegmentListsRequestOptionsFieldMatch      = big.NewInt(1 << 1)
 )
 
+// The [conditions of the segment](https://mailchimp.com/help/save-and-manage-segments/). Static and fuzzy segments don't have conditions.
 type UpdateSegmentListsRequestOptions struct {
 	Conditions *SegmentType `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// Match type.
@@ -28713,10 +29171,12 @@ func (u *UpdateSegmentListsRequestOptions) GetExtraProperties() map[string]inter
 }
 
 func (u *UpdateSegmentListsRequestOptions) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetConditions sets the Conditions field and marks it as non-optional;
@@ -28798,12 +29258,12 @@ func (u UpdateSegmentListsRequestOptionsMatch) Ptr() *UpdateSegmentListsRequestO
 	return &u
 }
 
-// Subscriber location information.
 var (
 	upsertMemberListsRequestLocationFieldLatitude  = big.NewInt(1 << 0)
 	upsertMemberListsRequestLocationFieldLongitude = big.NewInt(1 << 1)
 )
 
+// Subscriber location information.
 type UpsertMemberListsRequestLocation struct {
 	Latitude  *UpsertMemberListsRequestLocationLatitude  `json:"latitude,omitempty" url:"latitude,omitempty"`
 	Longitude *UpsertMemberListsRequestLocationLongitude `json:"longitude,omitempty" url:"longitude,omitempty"`
@@ -28837,10 +29297,12 @@ func (u *UpsertMemberListsRequestLocation) GetExtraProperties() map[string]inter
 }
 
 func (u *UpsertMemberListsRequestLocation) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetLatitude sets the Latitude field and marks it as non-optional;
@@ -29023,12 +29485,12 @@ func (u *UpsertMemberListsRequestLocationLongitude) Accept(visitor UpsertMemberL
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// A single marketing permission a subscriber has either opted-in to or opted-out of.
 var (
 	upsertMemberListsRequestMarketingPermissionsItemFieldEnabled               = big.NewInt(1 << 0)
 	upsertMemberListsRequestMarketingPermissionsItemFieldMarketingPermissionID = big.NewInt(1 << 1)
 )
 
+// A single marketing permission a subscriber has either opted-in to or opted-out of.
 type UpsertMemberListsRequestMarketingPermissionsItem struct {
 	// If the subscriber has opted-in to the marketing permission.
 	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
@@ -29064,10 +29526,12 @@ func (u *UpsertMemberListsRequestMarketingPermissionsItem) GetExtraProperties() 
 }
 
 func (u *UpsertMemberListsRequestMarketingPermissionsItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetEnabled sets the Enabled field and marks it as non-optional;
@@ -29157,11 +29621,13 @@ func (u *UpsertMemberListsRequestMergeFieldsValue) GetDouble() float64 {
 }
 
 func (u *UpsertMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueUpsertMemberListsRequestMergeFieldsValueAddr1 := new(UpsertMemberListsRequestMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueUpsertMemberListsRequestMergeFieldsValueAddr1); err == nil {
-		u.typ = "UpsertMemberListsRequestMergeFieldsValueAddr1"
-		u.UpsertMemberListsRequestMergeFieldsValueAddr1 = valueUpsertMemberListsRequestMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueUpsertMemberListsRequestMergeFieldsValueAddr1 := new(UpsertMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueUpsertMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			u.typ = "UpsertMemberListsRequestMergeFieldsValueAddr1"
+			u.UpsertMemberListsRequestMergeFieldsValueAddr1 = valueUpsertMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -29173,6 +29639,20 @@ func (u *UpsertMemberListsRequestMergeFieldsValue) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		u.typ = "Double"
 		u.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueUpsertMemberListsRequestMergeFieldsValueAddr1 := new(UpsertMemberListsRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueUpsertMemberListsRequestMergeFieldsValueAddr1); err == nil {
+			u.typ = "UpsertMemberListsRequestMergeFieldsValueAddr1"
+			u.UpsertMemberListsRequestMergeFieldsValueAddr1 = valueUpsertMemberListsRequestMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueUpsertMemberListsRequestMergeFieldsValueAddr1 := new(UpsertMemberListsRequestMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueUpsertMemberListsRequestMergeFieldsValueAddr1); err == nil {
+		u.typ = "UpsertMemberListsRequestMergeFieldsValueAddr1"
+		u.UpsertMemberListsRequestMergeFieldsValueAddr1 = valueUpsertMemberListsRequestMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
@@ -29284,10 +29764,12 @@ func (u *UpsertMemberListsRequestMergeFieldsValueAddr1) GetExtraProperties() map
 }
 
 func (u *UpsertMemberListsRequestMergeFieldsValueAddr1) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -29643,10 +30125,12 @@ type UpdateListsRequest struct {
 }
 
 func (u *UpdateListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -29772,10 +30256,12 @@ type UpdateInterestCategoryListsRequest struct {
 }
 
 func (u *UpdateInterestCategoryListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -29859,10 +30345,12 @@ type UpdateInterestCategoryInterestListsRequest struct {
 }
 
 func (u *UpdateInterestCategoryInterestListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -29977,10 +30465,12 @@ type UpdateMemberListsRequest struct {
 }
 
 func (u *UpdateMemberListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30138,10 +30628,12 @@ type UpdateMemberNoteListsRequest struct {
 }
 
 func (u *UpdateMemberNoteListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30233,10 +30725,12 @@ type UpdateMergeFieldListsRequest struct {
 }
 
 func (u *UpdateMergeFieldListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30355,10 +30849,12 @@ type UpdateSegmentListsRequest struct {
 }
 
 func (u *UpdateSegmentListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30442,10 +30938,12 @@ type UpdateSurveyListsRequest struct {
 }
 
 func (u *UpdateSurveyListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30521,10 +31019,12 @@ type UpdateWebhookListsRequest struct {
 }
 
 func (u *UpdateWebhookListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -30616,10 +31116,12 @@ type UpsertMemberListsRequest struct {
 }
 
 func (u *UpsertMemberListsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;

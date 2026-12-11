@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -59,10 +75,12 @@ type CreateStoreEcommerceRequest struct {
 }
 
 func (c *CreateStoreEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress sets the Address field and marks it as non-optional;
@@ -211,10 +229,12 @@ type CreateStoreCartEcommerceRequest struct {
 }
 
 func (c *CreateStoreCartEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -331,10 +351,12 @@ type CreateStoreCartLineEcommerceRequest struct {
 }
 
 func (c *CreateStoreCartLineEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -446,10 +468,12 @@ type CreateStoreCustomerEcommerceRequest struct {
 }
 
 func (c *CreateStoreCustomerEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -626,10 +650,12 @@ type CreateStoreOrderEcommerceRequest struct {
 }
 
 func (c *CreateStoreOrderEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -869,10 +895,12 @@ type CreateStoreOrderLineEcommerceRequest struct {
 }
 
 func (c *CreateStoreOrderLineEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -973,10 +1001,12 @@ type CreateStoreProductEcommerceRequest struct {
 }
 
 func (c *CreateStoreProductEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1024,10 +1054,12 @@ type CreateStoreProductImageEcommerceRequest struct {
 }
 
 func (c *CreateStoreProductImageEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1128,10 +1160,12 @@ type CreateStoreProductVariantEcommerceRequest struct {
 }
 
 func (c *CreateStoreProductVariantEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1275,10 +1309,12 @@ type CreateStorePromoRuleEcommerceRequest struct {
 }
 
 func (c *CreateStorePromoRuleEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1423,10 +1459,12 @@ type CreateStorePromoRulePromoCodeEcommerceRequest struct {
 }
 
 func (c *CreateStorePromoRulePromoCodeEcommerceRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1526,10 +1564,12 @@ type DeleteStoreEcommerceRequest struct {
 }
 
 func (d *DeleteStoreEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1555,10 +1595,12 @@ type DeleteStoreCartEcommerceRequest struct {
 }
 
 func (d *DeleteStoreCartEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1594,10 +1636,12 @@ type DeleteStoreCartLineEcommerceRequest struct {
 }
 
 func (d *DeleteStoreCartLineEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1637,10 +1681,12 @@ type DeleteStoreCustomerEcommerceRequest struct {
 }
 
 func (d *DeleteStoreCustomerEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1673,10 +1719,12 @@ type DeleteStoreOrderEcommerceRequest struct {
 }
 
 func (d *DeleteStoreOrderEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1712,10 +1760,12 @@ type DeleteStoreOrderLineEcommerceRequest struct {
 }
 
 func (d *DeleteStoreOrderLineEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1755,10 +1805,12 @@ type DeleteStoreProductEcommerceRequest struct {
 }
 
 func (d *DeleteStoreProductEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1794,10 +1846,12 @@ type DeleteStoreProductImageEcommerceRequest struct {
 }
 
 func (d *DeleteStoreProductImageEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1840,10 +1894,12 @@ type DeleteStoreProductVariantEcommerceRequest struct {
 }
 
 func (d *DeleteStoreProductVariantEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1883,10 +1939,12 @@ type DeleteStorePromoRuleEcommerceRequest struct {
 }
 
 func (d *DeleteStorePromoRuleEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1922,10 +1980,12 @@ type DeleteStorePromoRulePromoCodeEcommerceRequest struct {
 }
 
 func (d *DeleteStorePromoRulePromoCodeEcommerceRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -1968,10 +2028,12 @@ type GetStoreEcommerceRequest struct {
 }
 
 func (g *GetStoreEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2017,10 +2079,12 @@ type GetStoreCartEcommerceRequest struct {
 }
 
 func (g *GetStoreCartEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2076,10 +2140,12 @@ type GetStoreCartLineEcommerceRequest struct {
 }
 
 func (g *GetStoreCartLineEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2139,10 +2205,12 @@ type GetStoreCustomerEcommerceRequest struct {
 }
 
 func (g *GetStoreCustomerEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2195,10 +2263,12 @@ type GetStoreOrderEcommerceRequest struct {
 }
 
 func (g *GetStoreOrderEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2254,10 +2324,12 @@ type GetStoreOrderLineEcommerceRequest struct {
 }
 
 func (g *GetStoreOrderLineEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2317,10 +2389,12 @@ type GetStoreProductEcommerceRequest struct {
 }
 
 func (g *GetStoreProductEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2376,10 +2450,12 @@ type GetStoreProductImageEcommerceRequest struct {
 }
 
 func (g *GetStoreProductImageEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2442,10 +2518,12 @@ type GetStoreProductVariantEcommerceRequest struct {
 }
 
 func (g *GetStoreProductVariantEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2505,10 +2583,12 @@ type GetStorePromoRuleEcommerceRequest struct {
 }
 
 func (g *GetStorePromoRuleEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2564,10 +2644,12 @@ type GetStorePromoRulePromoCodeEcommerceRequest struct {
 }
 
 func (g *GetStorePromoRulePromoCodeEcommerceRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2639,10 +2721,12 @@ type ListOrdersEcommerceRequest struct {
 }
 
 func (l *ListOrdersEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -2729,10 +2813,12 @@ type ListStoreCartLinesEcommerceRequest struct {
 }
 
 func (l *ListStoreCartLinesEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2802,10 +2888,12 @@ type ListStoreCartsEcommerceRequest struct {
 }
 
 func (l *ListStoreCartsEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2871,10 +2959,12 @@ type ListStoreCustomersEcommerceRequest struct {
 }
 
 func (l *ListStoreCustomersEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -2947,10 +3037,12 @@ type ListStoreOrderLinesEcommerceRequest struct {
 }
 
 func (l *ListStoreOrderLinesEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3032,10 +3124,12 @@ type ListStoreOrdersEcommerceRequest struct {
 }
 
 func (l *ListStoreOrdersEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3129,10 +3223,12 @@ type ListStoreProductImagesEcommerceRequest struct {
 }
 
 func (l *ListStoreProductImagesEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3205,10 +3301,12 @@ type ListStoreProductVariantsEcommerceRequest struct {
 }
 
 func (l *ListStoreProductVariantsEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3278,10 +3376,12 @@ type ListStoreProductsEcommerceRequest struct {
 }
 
 func (l *ListStoreProductsEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3347,10 +3447,12 @@ type ListStorePromoRulePromoCodesEcommerceRequest struct {
 }
 
 func (l *ListStorePromoRulePromoCodesEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3420,10 +3522,12 @@ type ListStorePromoRulesEcommerceRequest struct {
 }
 
 func (l *ListStorePromoRulesEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -3483,10 +3587,12 @@ type ListStoresEcommerceRequest struct {
 }
 
 func (l *ListStoresEcommerceRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -3517,7 +3623,6 @@ func (l *ListStoresEcommerceRequest) SetOffset(offset *int) {
 	l.require(listStoresEcommerceRequestFieldOffset)
 }
 
-// Information about a specific cart.
 var (
 	eCommerceCartFieldLinks        = big.NewInt(1 << 0)
 	eCommerceCartFieldCampaignID   = big.NewInt(1 << 1)
@@ -3532,6 +3637,7 @@ var (
 	eCommerceCartFieldUpdatedAt    = big.NewInt(1 << 10)
 )
 
+// Information about a specific cart.
 type ECommerceCart struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceCartLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -3647,10 +3753,12 @@ func (e *ECommerceCart) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceCart) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -3784,7 +3892,6 @@ func (e *ECommerceCart) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Information about a specific cart line item.
 var (
 	eCommerceCartLineItemFieldLinks               = big.NewInt(1 << 0)
 	eCommerceCartLineItemFieldID                  = big.NewInt(1 << 1)
@@ -3796,6 +3903,7 @@ var (
 	eCommerceCartLineItemFieldQuantity            = big.NewInt(1 << 7)
 )
 
+// Information about a specific cart line item.
 type ECommerceCartLineItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceCartLineItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -3885,10 +3993,12 @@ func (e *ECommerceCartLineItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceCartLineItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -3989,7 +4099,6 @@ func (e *ECommerceCartLineItem) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceCartLineItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceCartLineItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -3998,6 +4107,7 @@ var (
 	eCommerceCartLineItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceCartLineItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4060,10 +4170,12 @@ func (e *ECommerceCartLineItemLinksItem) GetExtraProperties() map[string]interfa
 }
 
 func (e *ECommerceCartLineItemLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -4181,7 +4293,6 @@ func (e ECommerceCartLineItemLinksItemMethod) Ptr() *ECommerceCartLineItemLinksI
 	return &e
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceCartLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceCartLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -4190,6 +4301,7 @@ var (
 	eCommerceCartLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceCartLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4252,10 +4364,12 @@ func (e *ECommerceCartLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceCartLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -4373,7 +4487,6 @@ func (e ECommerceCartLinksItemMethod) Ptr() *ECommerceCartLinksItemMethod {
 	return &e
 }
 
-// Information about a specific customer.
 var (
 	eCommerceCustomerFieldLinks          = big.NewInt(1 << 0)
 	eCommerceCustomerFieldAddress        = big.NewInt(1 << 1)
@@ -4390,6 +4503,7 @@ var (
 	eCommerceCustomerFieldUpdatedAt      = big.NewInt(1 << 12)
 )
 
+// Information about a specific customer.
 type ECommerceCustomer struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceCustomerLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -4523,10 +4637,12 @@ func (e *ECommerceCustomer) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceCustomer) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -4674,7 +4790,6 @@ func (e *ECommerceCustomer) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The customer's address.
 var (
 	eCommerceCustomerAddressFieldAddress1     = big.NewInt(1 << 0)
 	eCommerceCustomerAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -4686,6 +4801,7 @@ var (
 	eCommerceCustomerAddressFieldProvinceCode = big.NewInt(1 << 7)
 )
 
+// The customer's address.
 type ECommerceCustomerAddress struct {
 	// The mailing address of the customer.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -4775,10 +4891,12 @@ func (e *ECommerceCustomerAddress) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceCustomerAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -4879,7 +4997,6 @@ func (e *ECommerceCustomerAddress) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceCustomerLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceCustomerLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -4888,6 +5005,7 @@ var (
 	eCommerceCustomerLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceCustomerLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4950,10 +5068,12 @@ func (e *ECommerceCustomerLinksItem) GetExtraProperties() map[string]interface{}
 }
 
 func (e *ECommerceCustomerLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -5133,7 +5253,6 @@ func (e *ECommerceCustomerTotalSpent) Accept(visitor ECommerceCustomerTotalSpent
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// Information about a specific order.
 var (
 	eCommerceOrderFieldLinks              = big.NewInt(1 << 0)
 	eCommerceOrderFieldBillingAddress     = big.NewInt(1 << 1)
@@ -5164,6 +5283,7 @@ var (
 	eCommerceOrderFieldUpdatedAtForeign   = big.NewInt(1 << 26)
 )
 
+// Information about a specific order.
 type ECommerceOrder struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceOrderLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -5420,10 +5540,12 @@ func (e *ECommerceOrder) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceOrder) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -5673,7 +5795,6 @@ func (e *ECommerceOrder) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The billing address for the order.
 var (
 	eCommerceOrderBillingAddressFieldAddress1     = big.NewInt(1 << 0)
 	eCommerceOrderBillingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -5690,6 +5811,7 @@ var (
 	eCommerceOrderBillingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The billing address for the order.
 type ECommerceOrderBillingAddress struct {
 	// The billing address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -5824,10 +5946,12 @@ func (e *ECommerceOrderBillingAddress) GetExtraProperties() map[string]interface
 }
 
 func (e *ECommerceOrderBillingAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -5963,7 +6087,6 @@ func (e *ECommerceOrderBillingAddress) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Information about a specific order line.
 var (
 	eCommerceOrderLineItemFieldLinks               = big.NewInt(1 << 0)
 	eCommerceOrderLineItemFieldDiscount            = big.NewInt(1 << 1)
@@ -5977,6 +6100,7 @@ var (
 	eCommerceOrderLineItemFieldQuantity            = big.NewInt(1 << 9)
 )
 
+// Information about a specific order line.
 type ECommerceOrderLineItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceOrderLineItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -6083,10 +6207,12 @@ func (e *ECommerceOrderLineItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceOrderLineItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -6201,7 +6327,6 @@ func (e *ECommerceOrderLineItem) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceOrderLineItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceOrderLineItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -6210,6 +6335,7 @@ var (
 	eCommerceOrderLineItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceOrderLineItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -6272,10 +6398,12 @@ func (e *ECommerceOrderLineItemLinksItem) GetExtraProperties() map[string]interf
 }
 
 func (e *ECommerceOrderLineItemLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -6455,7 +6583,6 @@ func (e *ECommerceOrderLineItemPrice) Accept(visitor ECommerceOrderLineItemPrice
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceOrderLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceOrderLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -6464,6 +6591,7 @@ var (
 	eCommerceOrderLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceOrderLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -6526,10 +6654,12 @@ func (e *ECommerceOrderLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceOrderLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -6709,7 +6839,6 @@ func (e *ECommerceOrderOrderTotal) Accept(visitor ECommerceOrderOrderTotalVisito
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// The outreach associated with this order. For example, an email campaign or Facebook ad.
 var (
 	eCommerceOrderOutreachFieldID            = big.NewInt(1 << 0)
 	eCommerceOrderOutreachFieldName          = big.NewInt(1 << 1)
@@ -6717,6 +6846,7 @@ var (
 	eCommerceOrderOutreachFieldType          = big.NewInt(1 << 3)
 )
 
+// The outreach associated with this order. For example, an email campaign or Facebook ad.
 type ECommerceOrderOutreach struct {
 	// A unique identifier for the outreach. Can be an email campaign ID.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -6770,10 +6900,12 @@ func (e *ECommerceOrderOutreach) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceOrderOutreach) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -6904,10 +7036,12 @@ func (e *ECommerceOrderPromosItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceOrderPromosItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAmountDiscounted sets the AmountDiscounted field and marks it as non-optional;
@@ -6996,7 +7130,6 @@ func (e ECommerceOrderPromosItemType) Ptr() *ECommerceOrderPromosItemType {
 	return &e
 }
 
-// The shipping address for the order.
 var (
 	eCommerceOrderShippingAddressFieldAddress1     = big.NewInt(1 << 0)
 	eCommerceOrderShippingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -7013,6 +7146,7 @@ var (
 	eCommerceOrderShippingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The shipping address for the order.
 type ECommerceOrderShippingAddress struct {
 	// The shipping address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -7147,10 +7281,12 @@ func (e *ECommerceOrderShippingAddress) GetExtraProperties() map[string]interfac
 }
 
 func (e *ECommerceOrderShippingAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -7430,7 +7566,6 @@ func (e ECommerceOrderTrackingCode) Ptr() *ECommerceOrderTrackingCode {
 	return &e
 }
 
-// Information about a specific product.
 var (
 	eCommerceProductFieldLinks              = big.NewInt(1 << 0)
 	eCommerceProductFieldCurrencyCode       = big.NewInt(1 << 1)
@@ -7447,6 +7582,7 @@ var (
 	eCommerceProductFieldVendor             = big.NewInt(1 << 12)
 )
 
+// Information about a specific product.
 type ECommerceProduct struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceProductLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -7581,10 +7717,12 @@ func (e *ECommerceProduct) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceProduct) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -7728,7 +7866,6 @@ func (e *ECommerceProduct) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Information about a specific product image.
 var (
 	eCommerceProductImagesItemFieldLinks      = big.NewInt(1 << 0)
 	eCommerceProductImagesItemFieldID         = big.NewInt(1 << 1)
@@ -7736,6 +7873,7 @@ var (
 	eCommerceProductImagesItemFieldVariantIDs = big.NewInt(1 << 3)
 )
 
+// Information about a specific product image.
 type ECommerceProductImagesItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceProductImagesItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -7789,10 +7927,12 @@ func (e *ECommerceProductImagesItem) GetExtraProperties() map[string]interface{}
 }
 
 func (e *ECommerceProductImagesItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -7865,7 +8005,6 @@ func (e *ECommerceProductImagesItem) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceProductImagesItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceProductImagesItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -7874,6 +8013,7 @@ var (
 	eCommerceProductImagesItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceProductImagesItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -7936,10 +8076,12 @@ func (e *ECommerceProductImagesItemLinksItem) GetExtraProperties() map[string]in
 }
 
 func (e *ECommerceProductImagesItemLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -8057,7 +8199,6 @@ func (e ECommerceProductImagesItemLinksItemMethod) Ptr() *ECommerceProductImages
 	return &e
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceProductLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceProductLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -8066,6 +8207,7 @@ var (
 	eCommerceProductLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceProductLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -8128,10 +8270,12 @@ func (e *ECommerceProductLinksItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (e *ECommerceProductLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -8249,7 +8393,6 @@ func (e ECommerceProductLinksItemMethod) Ptr() *ECommerceProductLinksItemMethod 
 	return &e
 }
 
-// Information about a specific product variant.
 var (
 	eCommerceProductVariantFieldLinks             = big.NewInt(1 << 0)
 	eCommerceProductVariantFieldBackorders        = big.NewInt(1 << 1)
@@ -8265,6 +8408,7 @@ var (
 	eCommerceProductVariantFieldVisibility        = big.NewInt(1 << 11)
 )
 
+// Information about a specific product variant.
 type ECommerceProductVariant struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceProductVariantLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -8390,10 +8534,12 @@ func (e *ECommerceProductVariant) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceProductVariant) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -8534,7 +8680,6 @@ func (e *ECommerceProductVariant) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceProductVariantLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceProductVariantLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -8543,6 +8688,7 @@ var (
 	eCommerceProductVariantLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceProductVariantLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -8605,10 +8751,12 @@ func (e *ECommerceProductVariantLinksItem) GetExtraProperties() map[string]inter
 }
 
 func (e *ECommerceProductVariantLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -8726,7 +8874,6 @@ func (e ECommerceProductVariantLinksItemMethod) Ptr() *ECommerceProductVariantLi
 	return &e
 }
 
-// Information about an Ecommerce Store's specific Promo Code
 var (
 	eCommercePromoCodeFieldLinks            = big.NewInt(1 << 0)
 	eCommercePromoCodeFieldCode             = big.NewInt(1 << 1)
@@ -8738,6 +8885,7 @@ var (
 	eCommercePromoCodeFieldUsageCount       = big.NewInt(1 << 7)
 )
 
+// Information about an Ecommerce Store's specific Promo Code
 type ECommercePromoCode struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommercePromoCodeLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -8827,10 +8975,12 @@ func (e *ECommercePromoCode) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommercePromoCode) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -8943,7 +9093,6 @@ func (e *ECommercePromoCode) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommercePromoCodeLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommercePromoCodeLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -8952,6 +9101,7 @@ var (
 	eCommercePromoCodeLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommercePromoCodeLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -9014,10 +9164,12 @@ func (e *ECommercePromoCodeLinksItem) GetExtraProperties() map[string]interface{
 }
 
 func (e *ECommercePromoCodeLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -9135,7 +9287,6 @@ func (e ECommercePromoCodeLinksItemMethod) Ptr() *ECommercePromoCodeLinksItemMet
 	return &e
 }
 
-// Information about an Ecommerce Store's specific Promo Rule
 var (
 	eCommercePromoRuleFieldLinks            = big.NewInt(1 << 0)
 	eCommercePromoRuleFieldAmount           = big.NewInt(1 << 1)
@@ -9151,6 +9302,7 @@ var (
 	eCommercePromoRuleFieldUpdatedAtForeign = big.NewInt(1 << 11)
 )
 
+// Information about an Ecommerce Store's specific Promo Rule
 type ECommercePromoRule struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommercePromoRuleLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -9276,10 +9428,12 @@ func (e *ECommercePromoRule) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommercePromoRule) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -9424,7 +9578,6 @@ func (e *ECommercePromoRule) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommercePromoRuleLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommercePromoRuleLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -9433,6 +9586,7 @@ var (
 	eCommercePromoRuleLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommercePromoRuleLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -9495,10 +9649,12 @@ func (e *ECommercePromoRuleLinksItem) GetExtraProperties() map[string]interface{
 }
 
 func (e *ECommercePromoRuleLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -9665,7 +9821,6 @@ func (e ECommercePromoRuleType) Ptr() *ECommercePromoRuleType {
 	return &e
 }
 
-// An individual store in an account.
 var (
 	eCommerceStoreFieldLinks         = big.NewInt(1 << 0)
 	eCommerceStoreFieldAddress       = big.NewInt(1 << 1)
@@ -9688,6 +9843,7 @@ var (
 	eCommerceStoreFieldUpdatedAt     = big.NewInt(1 << 18)
 )
 
+// An individual store in an account.
 type ECommerceStore struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ECommerceStoreLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -9876,10 +10032,12 @@ func (e *ECommerceStore) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceStore) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -10069,7 +10227,6 @@ func (e *ECommerceStore) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The store address.
 var (
 	eCommerceStoreAddressFieldAddress1     = big.NewInt(1 << 0)
 	eCommerceStoreAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -10083,6 +10240,7 @@ var (
 	eCommerceStoreAddressFieldProvinceCode = big.NewInt(1 << 9)
 )
 
+// The store address.
 type ECommerceStoreAddress struct {
 	// The store's mailing address.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -10190,10 +10348,12 @@ func (e *ECommerceStoreAddress) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceStoreAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -10308,12 +10468,12 @@ func (e *ECommerceStoreAddress) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Details for the automations attached to this store.
 var (
 	eCommerceStoreAutomationsFieldAbandonedBrowse = big.NewInt(1 << 0)
 	eCommerceStoreAutomationsFieldAbandonedCart   = big.NewInt(1 << 1)
 )
 
+// Details for the automations attached to this store.
 type ECommerceStoreAutomations struct {
 	// abandonedBrowse automation details. abandonedBrowse is also known as Product Retargeting Email or Retarget Site Visitors on the web.
 	AbandonedBrowse *ECommerceStoreAutomationsAbandonedBrowse `json:"abandoned_browse,omitempty" url:"abandoned_browse,omitempty"`
@@ -10349,10 +10509,12 @@ func (e *ECommerceStoreAutomations) GetExtraProperties() map[string]interface{} 
 }
 
 func (e *ECommerceStoreAutomations) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAbandonedBrowse sets the AbandonedBrowse field and marks it as non-optional;
@@ -10411,13 +10573,13 @@ func (e *ECommerceStoreAutomations) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// abandonedBrowse automation details. abandonedBrowse is also known as Product Retargeting Email or Retarget Site Visitors on the web.
 var (
 	eCommerceStoreAutomationsAbandonedBrowseFieldID          = big.NewInt(1 << 0)
 	eCommerceStoreAutomationsAbandonedBrowseFieldIsSupported = big.NewInt(1 << 1)
 	eCommerceStoreAutomationsAbandonedBrowseFieldStatus      = big.NewInt(1 << 2)
 )
 
+// abandonedBrowse automation details. abandonedBrowse is also known as Product Retargeting Email or Retarget Site Visitors on the web.
 type ECommerceStoreAutomationsAbandonedBrowse struct {
 	// Unique ID of automation parent campaign.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -10462,10 +10624,12 @@ func (e *ECommerceStoreAutomationsAbandonedBrowse) GetExtraProperties() map[stri
 }
 
 func (e *ECommerceStoreAutomationsAbandonedBrowse) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -10557,13 +10721,13 @@ func (e ECommerceStoreAutomationsAbandonedBrowseStatus) Ptr() *ECommerceStoreAut
 	return &e
 }
 
-// abandonedCart automation details.
 var (
 	eCommerceStoreAutomationsAbandonedCartFieldID          = big.NewInt(1 << 0)
 	eCommerceStoreAutomationsAbandonedCartFieldIsSupported = big.NewInt(1 << 1)
 	eCommerceStoreAutomationsAbandonedCartFieldStatus      = big.NewInt(1 << 2)
 )
 
+// abandonedCart automation details.
 type ECommerceStoreAutomationsAbandonedCart struct {
 	// Unique ID of automation parent campaign.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -10608,10 +10772,12 @@ func (e *ECommerceStoreAutomationsAbandonedCart) GetExtraProperties() map[string
 }
 
 func (e *ECommerceStoreAutomationsAbandonedCart) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -10703,12 +10869,12 @@ func (e ECommerceStoreAutomationsAbandonedCartStatus) Ptr() *ECommerceStoreAutom
 	return &e
 }
 
-// The Connected Site associated with the store.
 var (
 	eCommerceStoreConnectedSiteFieldSiteForeignID = big.NewInt(1 << 0)
 	eCommerceStoreConnectedSiteFieldSiteScript    = big.NewInt(1 << 1)
 )
 
+// The Connected Site associated with the store.
 type ECommerceStoreConnectedSite struct {
 	// The unique identifier for the connected site.
 	SiteForeignID *string `json:"site_foreign_id,omitempty" url:"site_foreign_id,omitempty"`
@@ -10744,10 +10910,12 @@ func (e *ECommerceStoreConnectedSite) GetExtraProperties() map[string]interface{
 }
 
 func (e *ECommerceStoreConnectedSite) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetSiteForeignID sets the SiteForeignID field and marks it as non-optional;
@@ -10806,12 +10974,12 @@ func (e *ECommerceStoreConnectedSite) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The script used to connect your site with Mailchimp.
 var (
 	eCommerceStoreConnectedSiteSiteScriptFieldFragment = big.NewInt(1 << 0)
 	eCommerceStoreConnectedSiteSiteScriptFieldURL      = big.NewInt(1 << 1)
 )
 
+// The script used to connect your site with Mailchimp.
 type ECommerceStoreConnectedSiteSiteScript struct {
 	// A pre-built script that you can copy-and-paste into your site to integrate it with Mailchimp.
 	Fragment *string `json:"fragment,omitempty" url:"fragment,omitempty"`
@@ -10847,10 +11015,12 @@ func (e *ECommerceStoreConnectedSiteSiteScript) GetExtraProperties() map[string]
 }
 
 func (e *ECommerceStoreConnectedSiteSiteScript) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetFragment sets the Fragment field and marks it as non-optional;
@@ -10909,7 +11079,6 @@ func (e *ECommerceStoreConnectedSiteSiteScript) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	eCommerceStoreLinksItemFieldHref         = big.NewInt(1 << 0)
 	eCommerceStoreLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -10918,6 +11087,7 @@ var (
 	eCommerceStoreLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ECommerceStoreLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -10980,10 +11150,12 @@ func (e *ECommerceStoreLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *ECommerceStoreLinksItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -11101,7 +11273,6 @@ func (e ECommerceStoreLinksItemMethod) Ptr() *ECommerceStoreLinksItemMethod {
 	return &e
 }
 
-// Information about a specific customer. Orders for existing customers should include only the `id` parameter in the `customer` object body.
 var (
 	ecommerceStoresCartsPatchFieldID          = big.NewInt(1 << 0)
 	ecommerceStoresCartsPatchFieldAddress     = big.NewInt(1 << 1)
@@ -11112,6 +11283,7 @@ var (
 	ecommerceStoresCartsPatchFieldTotalSpent  = big.NewInt(1 << 6)
 )
 
+// Information about a specific customer. Orders for existing customers should include only the `id` parameter in the `customer` object body.
 type EcommerceStoresCartsPatch struct {
 	// A unique identifier for the customer. Limited to 50 characters.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -11191,10 +11363,12 @@ func (e *EcommerceStoresCartsPatch) GetExtraProperties() map[string]interface{} 
 }
 
 func (e *EcommerceStoresCartsPatch) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -11288,7 +11462,6 @@ func (e *EcommerceStoresCartsPatch) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The customer's address.
 var (
 	ecommerceStoresCartsPatchAddressFieldAddress1     = big.NewInt(1 << 0)
 	ecommerceStoresCartsPatchAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -11300,6 +11473,7 @@ var (
 	ecommerceStoresCartsPatchAddressFieldProvinceCode = big.NewInt(1 << 7)
 )
 
+// The customer's address.
 type EcommerceStoresCartsPatchAddress struct {
 	// The mailing address of the customer.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -11389,10 +11563,12 @@ func (e *EcommerceStoresCartsPatchAddress) GetExtraProperties() map[string]inter
 }
 
 func (e *EcommerceStoresCartsPatchAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -11555,7 +11731,6 @@ func (e *EcommerceStoresCartsPatchTotalSpent) Accept(visitor EcommerceStoresCart
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// Information about a specific customer. For existing customers include only the `id` parameter in the `customer` object body.
 var (
 	ecommerceStoresCartsPostFieldAddress      = big.NewInt(1 << 0)
 	ecommerceStoresCartsPostFieldCompany      = big.NewInt(1 << 1)
@@ -11566,6 +11741,7 @@ var (
 	ecommerceStoresCartsPostFieldOptInStatus  = big.NewInt(1 << 6)
 )
 
+// Information about a specific customer. For existing customers include only the `id` parameter in the `customer` object body.
 type EcommerceStoresCartsPost struct {
 	// The customer's address.
 	Address *EcommerceStoresCartsPostAddress `json:"address,omitempty" url:"address,omitempty"`
@@ -11646,10 +11822,12 @@ func (e *EcommerceStoresCartsPost) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *EcommerceStoresCartsPost) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress sets the Address field and marks it as non-optional;
@@ -11743,7 +11921,6 @@ func (e *EcommerceStoresCartsPost) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// The customer's address.
 var (
 	ecommerceStoresCartsPostAddressFieldAddress1     = big.NewInt(1 << 0)
 	ecommerceStoresCartsPostAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -11755,6 +11932,7 @@ var (
 	ecommerceStoresCartsPostAddressFieldProvinceCode = big.NewInt(1 << 7)
 )
 
+// The customer's address.
 type EcommerceStoresCartsPostAddress struct {
 	// The mailing address of the customer.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -11844,10 +12022,12 @@ func (e *EcommerceStoresCartsPostAddress) GetExtraProperties() map[string]interf
 }
 
 func (e *EcommerceStoresCartsPostAddress) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -11948,7 +12128,6 @@ func (e *EcommerceStoresCartsPostAddress) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// Information about a specific product.
 var (
 	ecommerceStoresOrdersPostFieldDescription        = big.NewInt(1 << 0)
 	ecommerceStoresOrdersPostFieldHandle             = big.NewInt(1 << 1)
@@ -11963,6 +12142,7 @@ var (
 	ecommerceStoresOrdersPostFieldVendor             = big.NewInt(1 << 10)
 )
 
+// Information about a specific product.
 type EcommerceStoresOrdersPost struct {
 	// The description of a product.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
@@ -12079,10 +12259,12 @@ func (e *EcommerceStoresOrdersPost) GetExtraProperties() map[string]interface{} 
 }
 
 func (e *EcommerceStoresOrdersPost) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -12267,13 +12449,13 @@ func (e *EcommerceStoresOrdersPostID) Accept(visitor EcommerceStoresOrdersPostID
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// Information about a specific product image.
 var (
 	ecommerceStoresOrdersPostImagesItemFieldID         = big.NewInt(1 << 0)
 	ecommerceStoresOrdersPostImagesItemFieldURL        = big.NewInt(1 << 1)
 	ecommerceStoresOrdersPostImagesItemFieldVariantIDs = big.NewInt(1 << 2)
 )
 
+// Information about a specific product image.
 type EcommerceStoresOrdersPostImagesItem struct {
 	// A unique identifier for the product image.
 	ID string `json:"id" url:"id"`
@@ -12318,10 +12500,12 @@ func (e *EcommerceStoresOrdersPostImagesItem) GetExtraProperties() map[string]in
 }
 
 func (e *EcommerceStoresOrdersPostImagesItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -12449,7 +12633,6 @@ func (e *EcommerceStoresOrdersPostImagesItemVariantIDsItem) Accept(visitor Ecomm
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
-// Information about a specific product variant.
 var (
 	ecommerceStoresOrdersPostVariantsItemFieldBackorders        = big.NewInt(1 << 0)
 	ecommerceStoresOrdersPostVariantsItemFieldID                = big.NewInt(1 << 1)
@@ -12462,6 +12645,7 @@ var (
 	ecommerceStoresOrdersPostVariantsItemFieldVisibility        = big.NewInt(1 << 8)
 )
 
+// Information about a specific product variant.
 type EcommerceStoresOrdersPostVariantsItem struct {
 	// The backorders of a product variant.
 	Backorders *string `json:"backorders,omitempty" url:"backorders,omitempty"`
@@ -12559,10 +12743,12 @@ func (e *EcommerceStoresOrdersPostVariantsItem) GetExtraProperties() map[string]
 }
 
 func (e *EcommerceStoresOrdersPostVariantsItem) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetBackorders sets the Backorders field and marks it as non-optional;
@@ -12858,7 +13044,6 @@ func (c *CreateStoreCartEcommerceRequestID) Accept(visitor CreateStoreCartEcomme
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// Information about a specific cart line item.
 var (
 	createStoreCartEcommerceRequestLinesItemFieldID               = big.NewInt(1 << 0)
 	createStoreCartEcommerceRequestLinesItemFieldPrice            = big.NewInt(1 << 1)
@@ -12867,6 +13052,7 @@ var (
 	createStoreCartEcommerceRequestLinesItemFieldQuantity         = big.NewInt(1 << 4)
 )
 
+// Information about a specific cart line item.
 type CreateStoreCartEcommerceRequestLinesItem struct {
 	// A unique identifier for the cart line item.
 	ID    string                                         `json:"id" url:"id"`
@@ -12928,10 +13114,12 @@ func (c *CreateStoreCartEcommerceRequestLinesItem) GetExtraProperties() map[stri
 }
 
 func (c *CreateStoreCartEcommerceRequestLinesItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -13259,7 +13447,6 @@ func (c *CreateStoreCartLineEcommerceRequestPrice) Accept(visitor CreateStoreCar
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// The customer's address.
 var (
 	createStoreCustomerEcommerceRequestAddressFieldAddress1     = big.NewInt(1 << 0)
 	createStoreCustomerEcommerceRequestAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -13271,6 +13458,7 @@ var (
 	createStoreCustomerEcommerceRequestAddressFieldProvinceCode = big.NewInt(1 << 7)
 )
 
+// The customer's address.
 type CreateStoreCustomerEcommerceRequestAddress struct {
 	// The mailing address of the customer.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -13360,10 +13548,12 @@ func (c *CreateStoreCustomerEcommerceRequestAddress) GetExtraProperties() map[st
 }
 
 func (c *CreateStoreCustomerEcommerceRequestAddress) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -13526,7 +13716,6 @@ func (c *CreateStoreCustomerEcommerceRequestTotalSpent) Accept(visitor CreateSto
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// The store address.
 var (
 	createStoreEcommerceRequestAddressFieldAddress1     = big.NewInt(1 << 0)
 	createStoreEcommerceRequestAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -13540,6 +13729,7 @@ var (
 	createStoreEcommerceRequestAddressFieldProvinceCode = big.NewInt(1 << 9)
 )
 
+// The store address.
 type CreateStoreEcommerceRequestAddress struct {
 	// The store's mailing address.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -13647,10 +13837,12 @@ func (c *CreateStoreEcommerceRequestAddress) GetExtraProperties() map[string]int
 }
 
 func (c *CreateStoreEcommerceRequestAddress) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -13891,7 +14083,6 @@ func (c *CreateStoreEcommerceRequestAddressLongitude) Accept(visitor CreateStore
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// The billing address for the order.
 var (
 	createStoreOrderEcommerceRequestBillingAddressFieldAddress1     = big.NewInt(1 << 0)
 	createStoreOrderEcommerceRequestBillingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -13908,6 +14099,7 @@ var (
 	createStoreOrderEcommerceRequestBillingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The billing address for the order.
 type CreateStoreOrderEcommerceRequestBillingAddress struct {
 	// The billing address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -14042,10 +14234,12 @@ func (c *CreateStoreOrderEcommerceRequestBillingAddress) GetExtraProperties() ma
 }
 
 func (c *CreateStoreOrderEcommerceRequestBillingAddress) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -14432,7 +14626,6 @@ func (c *CreateStoreOrderEcommerceRequestDiscountTotal) Accept(visitor CreateSto
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// Information about a specific order line.
 var (
 	createStoreOrderEcommerceRequestLinesItemFieldDiscount         = big.NewInt(1 << 0)
 	createStoreOrderEcommerceRequestLinesItemFieldID               = big.NewInt(1 << 1)
@@ -14443,6 +14636,7 @@ var (
 	createStoreOrderEcommerceRequestLinesItemFieldQuantity         = big.NewInt(1 << 6)
 )
 
+// Information about a specific order line.
 type CreateStoreOrderEcommerceRequestLinesItem struct {
 	Discount *CreateStoreOrderEcommerceRequestLinesItemDiscount `json:"discount,omitempty" url:"discount,omitempty"`
 	// A unique identifier for the order line item.
@@ -14520,10 +14714,12 @@ func (c *CreateStoreOrderEcommerceRequestLinesItem) GetExtraProperties() map[str
 }
 
 func (c *CreateStoreOrderEcommerceRequestLinesItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetDiscount sets the Discount field and marks it as non-optional;
@@ -14803,11 +14999,11 @@ func (c *CreateStoreOrderEcommerceRequestOrderTotal) Accept(visitor CreateStoreO
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// The outreach associated with this order. For example, an email campaign or Facebook ad.
 var (
 	createStoreOrderEcommerceRequestOutreachFieldID = big.NewInt(1 << 0)
 )
 
+// The outreach associated with this order. For example, an email campaign or Facebook ad.
 type CreateStoreOrderEcommerceRequestOutreach struct {
 	// A unique identifier for the outreach. Can be an email campaign ID.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -14834,10 +15030,12 @@ func (c *CreateStoreOrderEcommerceRequestOutreach) GetExtraProperties() map[stri
 }
 
 func (c *CreateStoreOrderEcommerceRequestOutreach) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -14938,10 +15136,12 @@ func (c *CreateStoreOrderEcommerceRequestPromosItem) GetExtraProperties() map[st
 }
 
 func (c *CreateStoreOrderEcommerceRequestPromosItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAmountDiscounted sets the AmountDiscounted field and marks it as non-optional;
@@ -15092,7 +15292,6 @@ func (c CreateStoreOrderEcommerceRequestPromosItemType) Ptr() *CreateStoreOrderE
 	return &c
 }
 
-// The shipping address for the order.
 var (
 	createStoreOrderEcommerceRequestShippingAddressFieldAddress1     = big.NewInt(1 << 0)
 	createStoreOrderEcommerceRequestShippingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -15109,6 +15308,7 @@ var (
 	createStoreOrderEcommerceRequestShippingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The shipping address for the order.
 type CreateStoreOrderEcommerceRequestShippingAddress struct {
 	// The shipping address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -15243,10 +15443,12 @@ func (c *CreateStoreOrderEcommerceRequestShippingAddress) GetExtraProperties() m
 }
 
 func (c *CreateStoreOrderEcommerceRequestShippingAddress) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -15838,7 +16040,6 @@ func (c *CreateStoreProductImageEcommerceRequestVariantIDsItem) Accept(visitor C
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-// Information about a specific product image.
 var (
 	createStoreProductImageEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	createStoreProductImageEcommerceResponseFieldID         = big.NewInt(1 << 1)
@@ -15846,6 +16047,7 @@ var (
 	createStoreProductImageEcommerceResponseFieldVariantIDs = big.NewInt(1 << 3)
 )
 
+// Information about a specific product image.
 type CreateStoreProductImageEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CreateStoreProductImageEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -15899,10 +16101,12 @@ func (c *CreateStoreProductImageEcommerceResponse) GetExtraProperties() map[stri
 }
 
 func (c *CreateStoreProductImageEcommerceResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -15975,7 +16179,6 @@ func (c *CreateStoreProductImageEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	createStoreProductImageEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	createStoreProductImageEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -15984,6 +16187,7 @@ var (
 	createStoreProductImageEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CreateStoreProductImageEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -16046,10 +16250,12 @@ func (c *CreateStoreProductImageEcommerceResponseLinksItem) GetExtraProperties()
 }
 
 func (c *CreateStoreProductImageEcommerceResponseLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -16743,7 +16949,6 @@ func (c CreateStorePromoRuleEcommerceRequestType) Ptr() *CreateStorePromoRuleEco
 	return &c
 }
 
-// Information about a specific product image.
 var (
 	getStoreProductImageEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	getStoreProductImageEcommerceResponseFieldID         = big.NewInt(1 << 1)
@@ -16751,6 +16956,7 @@ var (
 	getStoreProductImageEcommerceResponseFieldVariantIDs = big.NewInt(1 << 3)
 )
 
+// Information about a specific product image.
 type GetStoreProductImageEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GetStoreProductImageEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -16804,10 +17010,12 @@ func (g *GetStoreProductImageEcommerceResponse) GetExtraProperties() map[string]
 }
 
 func (g *GetStoreProductImageEcommerceResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -16880,7 +17088,6 @@ func (g *GetStoreProductImageEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getStoreProductImageEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getStoreProductImageEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -16889,6 +17096,7 @@ var (
 	getStoreProductImageEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetStoreProductImageEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -16951,10 +17159,12 @@ func (g *GetStoreProductImageEcommerceResponseLinksItem) GetExtraProperties() ma
 }
 
 func (g *GetStoreProductImageEcommerceResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -17072,11 +17282,11 @@ func (g GetStoreProductImageEcommerceResponseLinksItemMethod) Ptr() *GetStorePro
 	return &g
 }
 
-// This resource serves as a namespace for e-commerce-related resources.
 var (
 	listEcommerceResponseFieldLinks = big.NewInt(1 << 0)
 )
 
+// This resource serves as a namespace for e-commerce-related resources.
 type ListEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -17103,10 +17313,12 @@ func (l *ListEcommerceResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -17158,7 +17370,6 @@ func (l *ListEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -17167,6 +17378,7 @@ var (
 	listEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -17229,10 +17441,12 @@ func (l *ListEcommerceResponseLinksItem) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -17350,13 +17564,13 @@ func (l ListEcommerceResponseLinksItemMethod) Ptr() *ListEcommerceResponseLinksI
 	return &l
 }
 
-// A collection of orders in an account.
 var (
 	listOrdersEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listOrdersEcommerceResponseFieldOrders     = big.NewInt(1 << 1)
 	listOrdersEcommerceResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A collection of orders in an account.
 type ListOrdersEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListOrdersEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -17401,10 +17615,12 @@ func (l *ListOrdersEcommerceResponse) GetExtraProperties() map[string]interface{
 }
 
 func (l *ListOrdersEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -17470,7 +17686,6 @@ func (l *ListOrdersEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listOrdersEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listOrdersEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -17479,6 +17694,7 @@ var (
 	listOrdersEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListOrdersEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -17541,10 +17757,12 @@ func (l *ListOrdersEcommerceResponseLinksItem) GetExtraProperties() map[string]i
 }
 
 func (l *ListOrdersEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -17662,7 +17880,6 @@ func (l ListOrdersEcommerceResponseLinksItemMethod) Ptr() *ListOrdersEcommerceRe
 	return &l
 }
 
-// A collection of a cart's line items.
 var (
 	listStoreCartLinesEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreCartLinesEcommerceResponseFieldCartID     = big.NewInt(1 << 1)
@@ -17671,6 +17888,7 @@ var (
 	listStoreCartLinesEcommerceResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// A collection of a cart's line items.
 type ListStoreCartLinesEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreCartLinesEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -17733,10 +17951,12 @@ func (l *ListStoreCartLinesEcommerceResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListStoreCartLinesEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -17816,7 +18036,6 @@ func (l *ListStoreCartLinesEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreCartLinesEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreCartLinesEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -17825,6 +18044,7 @@ var (
 	listStoreCartLinesEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreCartLinesEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -17887,10 +18107,12 @@ func (l *ListStoreCartLinesEcommerceResponseLinksItem) GetExtraProperties() map[
 }
 
 func (l *ListStoreCartLinesEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -18008,7 +18230,6 @@ func (l ListStoreCartLinesEcommerceResponseLinksItemMethod) Ptr() *ListStoreCart
 	return &l
 }
 
-// A collection of a store's carts.
 var (
 	listStoreCartsEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreCartsEcommerceResponseFieldCarts      = big.NewInt(1 << 1)
@@ -18016,6 +18237,7 @@ var (
 	listStoreCartsEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of a store's carts.
 type ListStoreCartsEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreCartsEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -18069,10 +18291,12 @@ func (l *ListStoreCartsEcommerceResponse) GetExtraProperties() map[string]interf
 }
 
 func (l *ListStoreCartsEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -18145,7 +18369,6 @@ func (l *ListStoreCartsEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreCartsEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreCartsEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -18154,6 +18377,7 @@ var (
 	listStoreCartsEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreCartsEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -18216,10 +18440,12 @@ func (l *ListStoreCartsEcommerceResponseLinksItem) GetExtraProperties() map[stri
 }
 
 func (l *ListStoreCartsEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -18337,7 +18563,6 @@ func (l ListStoreCartsEcommerceResponseLinksItemMethod) Ptr() *ListStoreCartsEco
 	return &l
 }
 
-// A collection of the store's customers.
 var (
 	listStoreCustomersEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreCustomersEcommerceResponseFieldCustomers  = big.NewInt(1 << 1)
@@ -18345,6 +18570,7 @@ var (
 	listStoreCustomersEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of the store's customers.
 type ListStoreCustomersEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreCustomersEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -18398,10 +18624,12 @@ func (l *ListStoreCustomersEcommerceResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListStoreCustomersEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -18474,7 +18702,6 @@ func (l *ListStoreCustomersEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreCustomersEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreCustomersEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -18483,6 +18710,7 @@ var (
 	listStoreCustomersEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreCustomersEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -18545,10 +18773,12 @@ func (l *ListStoreCustomersEcommerceResponseLinksItem) GetExtraProperties() map[
 }
 
 func (l *ListStoreCustomersEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -18666,7 +18896,6 @@ func (l ListStoreCustomersEcommerceResponseLinksItemMethod) Ptr() *ListStoreCust
 	return &l
 }
 
-// A collection of an order's line items.
 var (
 	listStoreOrderLinesEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreOrderLinesEcommerceResponseFieldLines      = big.NewInt(1 << 1)
@@ -18675,6 +18904,7 @@ var (
 	listStoreOrderLinesEcommerceResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// A collection of an order's line items.
 type ListStoreOrderLinesEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreOrderLinesEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -18737,10 +18967,12 @@ func (l *ListStoreOrderLinesEcommerceResponse) GetExtraProperties() map[string]i
 }
 
 func (l *ListStoreOrderLinesEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -18820,7 +19052,6 @@ func (l *ListStoreOrderLinesEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreOrderLinesEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreOrderLinesEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -18829,6 +19060,7 @@ var (
 	listStoreOrderLinesEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreOrderLinesEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -18891,10 +19123,12 @@ func (l *ListStoreOrderLinesEcommerceResponseLinksItem) GetExtraProperties() map
 }
 
 func (l *ListStoreOrderLinesEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19012,23 +19246,23 @@ func (l ListStoreOrderLinesEcommerceResponseLinksItemMethod) Ptr() *ListStoreOrd
 	return &l
 }
 
-// A collection of orders in a store.
 var (
-	listStoreOrdersEcommerceResponseFieldStoreID    = big.NewInt(1 << 0)
+	listStoreOrdersEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreOrdersEcommerceResponseFieldOrders     = big.NewInt(1 << 1)
-	listStoreOrdersEcommerceResponseFieldTotalItems = big.NewInt(1 << 2)
-	listStoreOrdersEcommerceResponseFieldLinks      = big.NewInt(1 << 3)
+	listStoreOrdersEcommerceResponseFieldStoreID    = big.NewInt(1 << 2)
+	listStoreOrdersEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of orders in a store.
 type ListStoreOrdersEcommerceResponse struct {
-	// The store id.
-	StoreID *string `json:"store_id,omitempty" url:"store_id,omitempty"`
-	// An array of objects, each representing an order in a store.
-	Orders []*ECommerceOrder `json:"orders,omitempty" url:"orders,omitempty"`
-	// The total number of items matching the query regardless of pagination.
-	TotalItems *int `json:"total_items,omitempty" url:"total_items,omitempty"`
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreOrdersEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
+	// An array of objects, each representing an order in a store.
+	Orders []*ECommerceOrder `json:"orders,omitempty" url:"orders,omitempty"`
+	// The unique identifier for the store.
+	StoreID *string `json:"store_id,omitempty" url:"store_id,omitempty"`
+	// The total number of items matching the query regardless of pagination.
+	TotalItems *int `json:"total_items,omitempty" url:"total_items,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -19037,11 +19271,11 @@ type ListStoreOrdersEcommerceResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (l *ListStoreOrdersEcommerceResponse) GetStoreID() *string {
+func (l *ListStoreOrdersEcommerceResponse) GetLinks() []*ListStoreOrdersEcommerceResponseLinksItem {
 	if l == nil {
 		return nil
 	}
-	return l.StoreID
+	return l.Links
 }
 
 func (l *ListStoreOrdersEcommerceResponse) GetOrders() []*ECommerceOrder {
@@ -19051,18 +19285,18 @@ func (l *ListStoreOrdersEcommerceResponse) GetOrders() []*ECommerceOrder {
 	return l.Orders
 }
 
+func (l *ListStoreOrdersEcommerceResponse) GetStoreID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StoreID
+}
+
 func (l *ListStoreOrdersEcommerceResponse) GetTotalItems() *int {
 	if l == nil {
 		return nil
 	}
 	return l.TotalItems
-}
-
-func (l *ListStoreOrdersEcommerceResponse) GetLinks() []*ListStoreOrdersEcommerceResponseLinksItem {
-	if l == nil {
-		return nil
-	}
-	return l.Links
 }
 
 func (l *ListStoreOrdersEcommerceResponse) GetExtraProperties() map[string]interface{} {
@@ -19073,17 +19307,19 @@ func (l *ListStoreOrdersEcommerceResponse) GetExtraProperties() map[string]inter
 }
 
 func (l *ListStoreOrdersEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
-// SetStoreID sets the StoreID field and marks it as non-optional;
+// SetLinks sets the Links field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStoreOrdersEcommerceResponse) SetStoreID(storeID *string) {
-	l.StoreID = storeID
-	l.require(listStoreOrdersEcommerceResponseFieldStoreID)
+func (l *ListStoreOrdersEcommerceResponse) SetLinks(links []*ListStoreOrdersEcommerceResponseLinksItem) {
+	l.Links = links
+	l.require(listStoreOrdersEcommerceResponseFieldLinks)
 }
 
 // SetOrders sets the Orders field and marks it as non-optional;
@@ -19093,18 +19329,18 @@ func (l *ListStoreOrdersEcommerceResponse) SetOrders(orders []*ECommerceOrder) {
 	l.require(listStoreOrdersEcommerceResponseFieldOrders)
 }
 
+// SetStoreID sets the StoreID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListStoreOrdersEcommerceResponse) SetStoreID(storeID *string) {
+	l.StoreID = storeID
+	l.require(listStoreOrdersEcommerceResponseFieldStoreID)
+}
+
 // SetTotalItems sets the TotalItems field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListStoreOrdersEcommerceResponse) SetTotalItems(totalItems *int) {
 	l.TotalItems = totalItems
 	l.require(listStoreOrdersEcommerceResponseFieldTotalItems)
-}
-
-// SetLinks sets the Links field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListStoreOrdersEcommerceResponse) SetLinks(links []*ListStoreOrdersEcommerceResponseLinksItem) {
-	l.Links = links
-	l.require(listStoreOrdersEcommerceResponseFieldLinks)
 }
 
 func (l *ListStoreOrdersEcommerceResponse) UnmarshalJSON(data []byte) error {
@@ -19149,7 +19385,6 @@ func (l *ListStoreOrdersEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreOrdersEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreOrdersEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -19158,6 +19393,7 @@ var (
 	listStoreOrdersEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreOrdersEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -19220,10 +19456,12 @@ func (l *ListStoreOrdersEcommerceResponseLinksItem) GetExtraProperties() map[str
 }
 
 func (l *ListStoreOrdersEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19341,7 +19579,6 @@ func (l ListStoreOrdersEcommerceResponseLinksItemMethod) Ptr() *ListStoreOrdersE
 	return &l
 }
 
-// A collection of a product's images.
 var (
 	listStoreProductImagesEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreProductImagesEcommerceResponseFieldImages     = big.NewInt(1 << 1)
@@ -19350,6 +19587,7 @@ var (
 	listStoreProductImagesEcommerceResponseFieldTotalItems = big.NewInt(1 << 4)
 )
 
+// A collection of a product's images.
 type ListStoreProductImagesEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreProductImagesEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -19412,10 +19650,12 @@ func (l *ListStoreProductImagesEcommerceResponse) GetExtraProperties() map[strin
 }
 
 func (l *ListStoreProductImagesEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -19495,7 +19735,6 @@ func (l *ListStoreProductImagesEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Information about a specific product image.
 var (
 	listStoreProductImagesEcommerceResponseImagesItemFieldLinks      = big.NewInt(1 << 0)
 	listStoreProductImagesEcommerceResponseImagesItemFieldID         = big.NewInt(1 << 1)
@@ -19503,6 +19742,7 @@ var (
 	listStoreProductImagesEcommerceResponseImagesItemFieldVariantIDs = big.NewInt(1 << 3)
 )
 
+// Information about a specific product image.
 type ListStoreProductImagesEcommerceResponseImagesItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreProductImagesEcommerceResponseImagesItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -19556,10 +19796,12 @@ func (l *ListStoreProductImagesEcommerceResponseImagesItem) GetExtraProperties()
 }
 
 func (l *ListStoreProductImagesEcommerceResponseImagesItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -19632,7 +19874,6 @@ func (l *ListStoreProductImagesEcommerceResponseImagesItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreProductImagesEcommerceResponseImagesItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreProductImagesEcommerceResponseImagesItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -19641,6 +19882,7 @@ var (
 	listStoreProductImagesEcommerceResponseImagesItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreProductImagesEcommerceResponseImagesItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -19703,10 +19945,12 @@ func (l *ListStoreProductImagesEcommerceResponseImagesItemLinksItem) GetExtraPro
 }
 
 func (l *ListStoreProductImagesEcommerceResponseImagesItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -19824,7 +20068,6 @@ func (l ListStoreProductImagesEcommerceResponseImagesItemLinksItemMethod) Ptr() 
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreProductImagesEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreProductImagesEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -19833,6 +20076,7 @@ var (
 	listStoreProductImagesEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreProductImagesEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -19895,10 +20139,12 @@ func (l *ListStoreProductImagesEcommerceResponseLinksItem) GetExtraProperties() 
 }
 
 func (l *ListStoreProductImagesEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -20016,7 +20262,6 @@ func (l ListStoreProductImagesEcommerceResponseLinksItemMethod) Ptr() *ListStore
 	return &l
 }
 
-// A collection of a product's variants.
 var (
 	listStoreProductVariantsEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreProductVariantsEcommerceResponseFieldProductID  = big.NewInt(1 << 1)
@@ -20025,6 +20270,7 @@ var (
 	listStoreProductVariantsEcommerceResponseFieldVariants   = big.NewInt(1 << 4)
 )
 
+// A collection of a product's variants.
 type ListStoreProductVariantsEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreProductVariantsEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -20087,10 +20333,12 @@ func (l *ListStoreProductVariantsEcommerceResponse) GetExtraProperties() map[str
 }
 
 func (l *ListStoreProductVariantsEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -20170,7 +20418,6 @@ func (l *ListStoreProductVariantsEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreProductVariantsEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreProductVariantsEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20179,6 +20426,7 @@ var (
 	listStoreProductVariantsEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreProductVariantsEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20241,10 +20489,12 @@ func (l *ListStoreProductVariantsEcommerceResponseLinksItem) GetExtraProperties(
 }
 
 func (l *ListStoreProductVariantsEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -20362,7 +20612,6 @@ func (l ListStoreProductVariantsEcommerceResponseLinksItemMethod) Ptr() *ListSto
 	return &l
 }
 
-// A collection of a store's products.
 var (
 	listStoreProductsEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoreProductsEcommerceResponseFieldProducts   = big.NewInt(1 << 1)
@@ -20370,6 +20619,7 @@ var (
 	listStoreProductsEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of a store's products.
 type ListStoreProductsEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoreProductsEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -20423,10 +20673,12 @@ func (l *ListStoreProductsEcommerceResponse) GetExtraProperties() map[string]int
 }
 
 func (l *ListStoreProductsEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -20499,7 +20751,6 @@ func (l *ListStoreProductsEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoreProductsEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoreProductsEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20508,6 +20759,7 @@ var (
 	listStoreProductsEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoreProductsEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20570,10 +20822,12 @@ func (l *ListStoreProductsEcommerceResponseLinksItem) GetExtraProperties() map[s
 }
 
 func (l *ListStoreProductsEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -20691,7 +20945,6 @@ func (l ListStoreProductsEcommerceResponseLinksItemMethod) Ptr() *ListStoreProdu
 	return &l
 }
 
-// A collection of the store's promo codes.
 var (
 	listStorePromoRulePromoCodesEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStorePromoRulePromoCodesEcommerceResponseFieldPromoCodes = big.NewInt(1 << 1)
@@ -20699,6 +20952,7 @@ var (
 	listStorePromoRulePromoCodesEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of the store's promo codes.
 type ListStorePromoRulePromoCodesEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStorePromoRulePromoCodesEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -20752,10 +21006,12 @@ func (l *ListStorePromoRulePromoCodesEcommerceResponse) GetExtraProperties() map
 }
 
 func (l *ListStorePromoRulePromoCodesEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -20828,7 +21084,6 @@ func (l *ListStorePromoRulePromoCodesEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStorePromoRulePromoCodesEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStorePromoRulePromoCodesEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -20837,6 +21092,7 @@ var (
 	listStorePromoRulePromoCodesEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStorePromoRulePromoCodesEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -20899,10 +21155,12 @@ func (l *ListStorePromoRulePromoCodesEcommerceResponseLinksItem) GetExtraPropert
 }
 
 func (l *ListStorePromoRulePromoCodesEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21020,7 +21278,6 @@ func (l ListStorePromoRulePromoCodesEcommerceResponseLinksItemMethod) Ptr() *Lis
 	return &l
 }
 
-// A collection of the store's promo rules.
 var (
 	listStorePromoRulesEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStorePromoRulesEcommerceResponseFieldPromoRules = big.NewInt(1 << 1)
@@ -21028,6 +21285,7 @@ var (
 	listStorePromoRulesEcommerceResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A collection of the store's promo rules.
 type ListStorePromoRulesEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStorePromoRulesEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -21081,10 +21339,12 @@ func (l *ListStorePromoRulesEcommerceResponse) GetExtraProperties() map[string]i
 }
 
 func (l *ListStorePromoRulesEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -21157,7 +21417,6 @@ func (l *ListStorePromoRulesEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStorePromoRulesEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStorePromoRulesEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -21166,6 +21425,7 @@ var (
 	listStorePromoRulesEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStorePromoRulesEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -21228,10 +21488,12 @@ func (l *ListStorePromoRulesEcommerceResponseLinksItem) GetExtraProperties() map
 }
 
 func (l *ListStorePromoRulesEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21349,13 +21611,13 @@ func (l ListStorePromoRulesEcommerceResponseLinksItemMethod) Ptr() *ListStorePro
 	return &l
 }
 
-// A collection of stores in the account.
 var (
 	listStoresEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	listStoresEcommerceResponseFieldStores     = big.NewInt(1 << 1)
 	listStoresEcommerceResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// A collection of stores in the account.
 type ListStoresEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListStoresEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -21400,10 +21662,12 @@ func (l *ListStoresEcommerceResponse) GetExtraProperties() map[string]interface{
 }
 
 func (l *ListStoresEcommerceResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -21469,7 +21733,6 @@ func (l *ListStoresEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listStoresEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listStoresEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -21478,6 +21741,7 @@ var (
 	listStoresEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListStoresEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -21540,10 +21804,12 @@ func (l *ListStoresEcommerceResponseLinksItem) GetExtraProperties() map[string]i
 }
 
 func (l *ListStoresEcommerceResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -21724,7 +21990,6 @@ func (u *UpdateStoreCartEcommerceRequestID) Accept(visitor UpdateStoreCartEcomme
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific cart line item.
 var (
 	updateStoreCartEcommerceRequestLinesItemFieldPrice            = big.NewInt(1 << 0)
 	updateStoreCartEcommerceRequestLinesItemFieldProductID        = big.NewInt(1 << 1)
@@ -21732,6 +21997,7 @@ var (
 	updateStoreCartEcommerceRequestLinesItemFieldQuantity         = big.NewInt(1 << 3)
 )
 
+// Information about a specific cart line item.
 type UpdateStoreCartEcommerceRequestLinesItem struct {
 	Price *UpdateStoreCartEcommerceRequestLinesItemPrice `json:"price,omitempty" url:"price,omitempty"`
 	// A unique identifier for the product associated with the cart line item.
@@ -21784,10 +22050,12 @@ func (u *UpdateStoreCartEcommerceRequestLinesItem) GetExtraProperties() map[stri
 }
 
 func (u *UpdateStoreCartEcommerceRequestLinesItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetPrice sets the Price field and marks it as non-optional;
@@ -22108,7 +22376,6 @@ func (u *UpdateStoreCartLineEcommerceRequestPrice) Accept(visitor UpdateStoreCar
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// The store address.
 var (
 	updateStoreEcommerceRequestAddressFieldAddress1     = big.NewInt(1 << 0)
 	updateStoreEcommerceRequestAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -22122,6 +22389,7 @@ var (
 	updateStoreEcommerceRequestAddressFieldProvinceCode = big.NewInt(1 << 9)
 )
 
+// The store address.
 type UpdateStoreEcommerceRequestAddress struct {
 	// The store's mailing address.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -22229,10 +22497,12 @@ func (u *UpdateStoreEcommerceRequestAddress) GetExtraProperties() map[string]int
 }
 
 func (u *UpdateStoreEcommerceRequestAddress) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -22473,7 +22743,6 @@ func (u *UpdateStoreEcommerceRequestAddressLongitude) Accept(visitor UpdateStore
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// The billing address for the order.
 var (
 	updateStoreOrderEcommerceRequestBillingAddressFieldAddress1     = big.NewInt(1 << 0)
 	updateStoreOrderEcommerceRequestBillingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -22490,6 +22759,7 @@ var (
 	updateStoreOrderEcommerceRequestBillingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The billing address for the order.
 type UpdateStoreOrderEcommerceRequestBillingAddress struct {
 	// The billing address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -22624,10 +22894,12 @@ func (u *UpdateStoreOrderEcommerceRequestBillingAddress) GetExtraProperties() ma
 }
 
 func (u *UpdateStoreOrderEcommerceRequestBillingAddress) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -23014,7 +23286,6 @@ func (u *UpdateStoreOrderEcommerceRequestDiscountTotal) Accept(visitor UpdateSto
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific order line.
 var (
 	updateStoreOrderEcommerceRequestLinesItemFieldDiscount         = big.NewInt(1 << 0)
 	updateStoreOrderEcommerceRequestLinesItemFieldID               = big.NewInt(1 << 1)
@@ -23024,6 +23295,7 @@ var (
 	updateStoreOrderEcommerceRequestLinesItemFieldQuantity         = big.NewInt(1 << 5)
 )
 
+// Information about a specific order line.
 type UpdateStoreOrderEcommerceRequestLinesItem struct {
 	Discount *UpdateStoreOrderEcommerceRequestLinesItemDiscount `json:"discount,omitempty" url:"discount,omitempty"`
 	// A unique identifier for the order line item.
@@ -23093,10 +23365,12 @@ func (u *UpdateStoreOrderEcommerceRequestLinesItem) GetExtraProperties() map[str
 }
 
 func (u *UpdateStoreOrderEcommerceRequestLinesItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetDiscount sets the Discount field and marks it as non-optional;
@@ -23369,11 +23643,11 @@ func (u *UpdateStoreOrderEcommerceRequestOrderTotal) Accept(visitor UpdateStoreO
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// The outreach associated with this order. For example, an email campaign or Facebook ad.
 var (
 	updateStoreOrderEcommerceRequestOutreachFieldID = big.NewInt(1 << 0)
 )
 
+// The outreach associated with this order. For example, an email campaign or Facebook ad.
 type UpdateStoreOrderEcommerceRequestOutreach struct {
 	// A unique identifier for the outreach. Can be an email campaign ID.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -23400,10 +23674,12 @@ func (u *UpdateStoreOrderEcommerceRequestOutreach) GetExtraProperties() map[stri
 }
 
 func (u *UpdateStoreOrderEcommerceRequestOutreach) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -23504,10 +23780,12 @@ func (u *UpdateStoreOrderEcommerceRequestPromosItem) GetExtraProperties() map[st
 }
 
 func (u *UpdateStoreOrderEcommerceRequestPromosItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAmountDiscounted sets the AmountDiscounted field and marks it as non-optional;
@@ -23658,7 +23936,6 @@ func (u UpdateStoreOrderEcommerceRequestPromosItemType) Ptr() *UpdateStoreOrderE
 	return &u
 }
 
-// The shipping address for the order.
 var (
 	updateStoreOrderEcommerceRequestShippingAddressFieldAddress1     = big.NewInt(1 << 0)
 	updateStoreOrderEcommerceRequestShippingAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -23675,6 +23952,7 @@ var (
 	updateStoreOrderEcommerceRequestShippingAddressFieldProvinceCode = big.NewInt(1 << 12)
 )
 
+// The shipping address for the order.
 type UpdateStoreOrderEcommerceRequestShippingAddress struct {
 	// The shipping address for the order.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -23809,10 +24087,12 @@ func (u *UpdateStoreOrderEcommerceRequestShippingAddress) GetExtraProperties() m
 }
 
 func (u *UpdateStoreOrderEcommerceRequestShippingAddress) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -24405,13 +24685,13 @@ func (u *UpdateStoreProductEcommerceRequestID) Accept(visitor UpdateStoreProduct
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific product image.
 var (
 	updateStoreProductEcommerceRequestImagesItemFieldID         = big.NewInt(1 << 0)
 	updateStoreProductEcommerceRequestImagesItemFieldURL        = big.NewInt(1 << 1)
 	updateStoreProductEcommerceRequestImagesItemFieldVariantIDs = big.NewInt(1 << 2)
 )
 
+// Information about a specific product image.
 type UpdateStoreProductEcommerceRequestImagesItem struct {
 	// A unique identifier for the product image.
 	ID *string `json:"id,omitempty" url:"id,omitempty"`
@@ -24456,10 +24736,12 @@ func (u *UpdateStoreProductEcommerceRequestImagesItem) GetExtraProperties() map[
 }
 
 func (u *UpdateStoreProductEcommerceRequestImagesItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -24587,7 +24869,6 @@ func (u *UpdateStoreProductEcommerceRequestImagesItemVariantIDsItem) Accept(visi
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific product variant.
 var (
 	updateStoreProductEcommerceRequestVariantsItemFieldBackorders        = big.NewInt(1 << 0)
 	updateStoreProductEcommerceRequestVariantsItemFieldImageURL          = big.NewInt(1 << 1)
@@ -24599,6 +24880,7 @@ var (
 	updateStoreProductEcommerceRequestVariantsItemFieldVisibility        = big.NewInt(1 << 7)
 )
 
+// Information about a specific product variant.
 type UpdateStoreProductEcommerceRequestVariantsItem struct {
 	// The backorders of a product variant.
 	Backorders *string `json:"backorders,omitempty" url:"backorders,omitempty"`
@@ -24687,10 +24969,12 @@ func (u *UpdateStoreProductEcommerceRequestVariantsItem) GetExtraProperties() ma
 }
 
 func (u *UpdateStoreProductEcommerceRequestVariantsItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetBackorders sets the Backorders field and marks it as non-optional;
@@ -24915,7 +25199,6 @@ func (u *UpdateStoreProductImageEcommerceRequestVariantIDsItem) Accept(visitor U
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific product image.
 var (
 	updateStoreProductImageEcommerceResponseFieldLinks      = big.NewInt(1 << 0)
 	updateStoreProductImageEcommerceResponseFieldID         = big.NewInt(1 << 1)
@@ -24923,6 +25206,7 @@ var (
 	updateStoreProductImageEcommerceResponseFieldVariantIDs = big.NewInt(1 << 3)
 )
 
+// Information about a specific product image.
 type UpdateStoreProductImageEcommerceResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*UpdateStoreProductImageEcommerceResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -24976,10 +25260,12 @@ func (u *UpdateStoreProductImageEcommerceResponse) GetExtraProperties() map[stri
 }
 
 func (u *UpdateStoreProductImageEcommerceResponse) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -25052,7 +25338,6 @@ func (u *UpdateStoreProductImageEcommerceResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	updateStoreProductImageEcommerceResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	updateStoreProductImageEcommerceResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -25061,6 +25346,7 @@ var (
 	updateStoreProductImageEcommerceResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type UpdateStoreProductImageEcommerceResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -25123,10 +25409,12 @@ func (u *UpdateStoreProductImageEcommerceResponseLinksItem) GetExtraProperties()
 }
 
 func (u *UpdateStoreProductImageEcommerceResponseLinksItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -25757,7 +26045,6 @@ func (u UpdateStorePromoRuleEcommerceRequestType) Ptr() *UpdateStorePromoRuleEco
 	return &u
 }
 
-// The customer's address.
 var (
 	upsertStoreCustomerEcommerceRequestAddressFieldAddress1     = big.NewInt(1 << 0)
 	upsertStoreCustomerEcommerceRequestAddressFieldAddress2     = big.NewInt(1 << 1)
@@ -25769,6 +26056,7 @@ var (
 	upsertStoreCustomerEcommerceRequestAddressFieldProvinceCode = big.NewInt(1 << 7)
 )
 
+// The customer's address.
 type UpsertStoreCustomerEcommerceRequestAddress struct {
 	// The mailing address of the customer.
 	Address1 *string `json:"address1,omitempty" url:"address1,omitempty"`
@@ -25858,10 +26146,12 @@ func (u *UpsertStoreCustomerEcommerceRequestAddress) GetExtraProperties() map[st
 }
 
 func (u *UpsertStoreCustomerEcommerceRequestAddress) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAddress1 sets the Address1 field and marks it as non-optional;
@@ -26087,13 +26377,13 @@ func (u *UpsertStoreProductEcommerceRequestID) Accept(visitor UpsertStoreProduct
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific product image.
 var (
 	upsertStoreProductEcommerceRequestImagesItemFieldID         = big.NewInt(1 << 0)
 	upsertStoreProductEcommerceRequestImagesItemFieldURL        = big.NewInt(1 << 1)
 	upsertStoreProductEcommerceRequestImagesItemFieldVariantIDs = big.NewInt(1 << 2)
 )
 
+// Information about a specific product image.
 type UpsertStoreProductEcommerceRequestImagesItem struct {
 	// A unique identifier for the product image.
 	ID string `json:"id" url:"id"`
@@ -26138,10 +26428,12 @@ func (u *UpsertStoreProductEcommerceRequestImagesItem) GetExtraProperties() map[
 }
 
 func (u *UpsertStoreProductEcommerceRequestImagesItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -26269,7 +26561,6 @@ func (u *UpsertStoreProductEcommerceRequestImagesItemVariantIDsItem) Accept(visi
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// Information about a specific product variant.
 var (
 	upsertStoreProductEcommerceRequestVariantsItemFieldBackorders        = big.NewInt(1 << 0)
 	upsertStoreProductEcommerceRequestVariantsItemFieldID                = big.NewInt(1 << 1)
@@ -26282,6 +26573,7 @@ var (
 	upsertStoreProductEcommerceRequestVariantsItemFieldVisibility        = big.NewInt(1 << 8)
 )
 
+// Information about a specific product variant.
 type UpsertStoreProductEcommerceRequestVariantsItem struct {
 	// The backorders of a product variant.
 	Backorders *string `json:"backorders,omitempty" url:"backorders,omitempty"`
@@ -26379,10 +26671,12 @@ func (u *UpsertStoreProductEcommerceRequestVariantsItem) GetExtraProperties() ma
 }
 
 func (u *UpsertStoreProductEcommerceRequestVariantsItem) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetBackorders sets the Backorders field and marks it as non-optional;
@@ -26723,10 +27017,12 @@ type UpdateStoreEcommerceRequest struct {
 }
 
 func (u *UpdateStoreEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -26871,10 +27167,12 @@ type UpdateStoreCartEcommerceRequest struct {
 }
 
 func (u *UpdateStoreCartEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -26998,10 +27296,12 @@ type UpdateStoreCartLineEcommerceRequest struct {
 }
 
 func (u *UpdateStoreCartLineEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27091,10 +27391,12 @@ type UpdateStoreCustomerEcommerceRequest struct {
 }
 
 func (u *UpdateStoreCustomerEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27210,10 +27512,12 @@ type UpdateStoreOrderEcommerceRequest struct {
 }
 
 func (u *UpdateStoreOrderEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27461,10 +27765,12 @@ type UpdateStoreOrderLineEcommerceRequest struct {
 }
 
 func (u *UpdateStoreOrderLineEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27600,10 +27906,12 @@ type UpdateStoreProductEcommerceRequest struct {
 }
 
 func (u *UpdateStoreProductEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27746,10 +28054,12 @@ type UpdateStoreProductImageEcommerceRequest struct {
 }
 
 func (u *UpdateStoreProductImageEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -27857,10 +28167,12 @@ type UpdateStoreProductVariantEcommerceRequest struct {
 }
 
 func (u *UpdateStoreProductVariantEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -28007,10 +28319,12 @@ type UpdateStorePromoRuleEcommerceRequest struct {
 }
 
 func (u *UpdateStorePromoRuleEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -28165,10 +28479,12 @@ type UpdateStorePromoRulePromoCodeEcommerceRequest struct {
 }
 
 func (u *UpdateStorePromoRulePromoCodeEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -28304,10 +28620,12 @@ type UpsertStoreCustomerEcommerceRequest struct {
 }
 
 func (u *UpsertStoreCustomerEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -28457,10 +28775,12 @@ type UpsertStoreProductEcommerceRequest struct {
 }
 
 func (u *UpsertStoreProductEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;
@@ -28620,10 +28940,12 @@ type UpsertStoreProductVariantEcommerceRequest struct {
 }
 
 func (u *UpsertStoreProductVariantEcommerceRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetStoreID sets the StoreID field and marks it as non-optional;

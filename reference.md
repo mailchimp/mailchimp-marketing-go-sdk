@@ -28,7 +28,7 @@ Get links to all other resources available in the API.
 
 ```go
 request := &mailchimpmarketinggosdk.ListRootRequest{}
-client.Root.List(
+_, err := client.Root.List(
     context.TODO(),
     request,
 )
@@ -95,7 +95,7 @@ Get a list of account exports for a given account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListAccountExportsRequest{}
-client.AccountExports.List(
+_, err := client.AccountExports.List(
     context.TODO(),
     request,
 )
@@ -182,7 +182,7 @@ request := &mailchimpmarketinggosdk.CreateAccountExportsRequest{
         mailchimpmarketinggosdk.CreateAccountExportsRequestIncludeStagesItemGalleryFiles,
     },
 }
-client.AccountExports.Create(
+_, err := client.AccountExports.Create(
     context.TODO(),
     request,
 )
@@ -200,7 +200,7 @@ client.AccountExports.Create(
 <dl>
 <dd>
 
-**includeStages:** `[]*mailchimpmarketinggosdk.CreateAccountExportsRequestIncludeStagesItem` — The stages of an account export to include.
+**includeStages:** `[]mailchimpmarketinggosdk.CreateAccountExportsRequestIncludeStagesItem` — The stages of an account export to include.
     
 </dd>
 </dl>
@@ -250,7 +250,7 @@ Get information about a specific account export.
 request := &mailchimpmarketinggosdk.GetAccountExportsRequest{
     ExportID: "export_id",
 }
-client.AccountExports.Get(
+_, err := client.AccountExports.Get(
     context.TODO(),
     request,
 )
@@ -324,7 +324,7 @@ Get information about the activity feed endpoint's resources.
 <dd>
 
 ```go
-client.ActivityFeed.List(
+_, err := client.ActivityFeed.List(
     context.TODO(),
 )
 ```
@@ -366,7 +366,7 @@ Return the Chimp Chatter for this account ordered by most recent.
 
 ```go
 request := &mailchimpmarketinggosdk.ListChimpChatterActivityFeedRequest{}
-client.ActivityFeed.ListChimpChatter(
+_, err := client.ActivityFeed.ListChimpChatter(
     context.TODO(),
     request,
 )
@@ -435,7 +435,7 @@ Get a list of omni-channel contacts for a given audience.
 request := &mailchimpmarketinggosdk.GetAudienceContactListRequest{
     AudienceID: "audience_id",
 }
-client.Audiences.GetAudienceContactList(
+_, err := client.Audiences.GetAudienceContactList(
     context.TODO(),
     request,
 )
@@ -575,7 +575,7 @@ Create a new omni-channel contact for an audience.
 request := &mailchimpmarketinggosdk.CreateAudienceContactRequest{
     AudienceID: "audience_id",
 }
-client.Audiences.CreateAudienceContact(
+_, err := client.Audiences.CreateAudienceContact(
     context.TODO(),
     request,
 )
@@ -609,7 +609,7 @@ client.Audiences.CreateAudienceContact(
 <dl>
 <dd>
 
-**dataMode:** `*mailchimpmarketinggosdk.CreateAudienceContactRequestDataMode` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**dataMode:** `*mailchimpmarketinggosdk.CreateAudienceContactRequestDataMode` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -700,7 +700,7 @@ request := &mailchimpmarketinggosdk.GetAudienceContactRequest{
     AudienceID: "audience_id",
     ContactID: "contact_id",
 }
-client.Audiences.GetAudienceContact(
+_, err := client.Audiences.GetAudienceContact(
     context.TODO(),
     request,
 )
@@ -754,6 +754,75 @@ client.Audiences.GetAudienceContact(
 </dl>
 </details>
 
+<details><summary><code>client.Audiences.DeleteAudienceContact(AudienceID, ContactID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.DeleteAudienceContactRequest{
+    AudienceID: "audience_id",
+    ContactID: "contact_id",
+}
+err := client.Audiences.DeleteAudienceContact(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceID:** `string` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactID:** `string` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Audiences.PatchAudienceContact(AudienceID, ContactID, request) -> *mailchimpmarketinggosdk.AudiencesContact</code></summary>
 <dl>
 <dd>
@@ -785,7 +854,7 @@ request := &mailchimpmarketinggosdk.PatchAudienceContactRequest{
     AudienceID: "audience_id",
     ContactID: "contact_id",
 }
-client.Audiences.PatchAudienceContact(
+_, err := client.Audiences.PatchAudienceContact(
     context.TODO(),
     request,
 )
@@ -827,7 +896,7 @@ client.Audiences.PatchAudienceContact(
 <dl>
 <dd>
 
-**dataMode:** `*mailchimpmarketinggosdk.PatchAudienceContactRequestDataMode` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**dataMode:** `*mailchimpmarketinggosdk.PatchAudienceContactRequestDataMode` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -910,7 +979,7 @@ request := &mailchimpmarketinggosdk.PostAudiencesContactsActionsArchiveRequest{
     AudienceID: "audience_id",
     ContactID: "contact_id",
 }
-client.Audiences.PostAudiencesContactsActionsArchive(
+err := client.Audiences.PostAudiencesContactsActionsArchive(
     context.TODO(),
     request,
 )
@@ -979,7 +1048,7 @@ request := &mailchimpmarketinggosdk.PostAudiencesContactsActionsForgetRequest{
     AudienceID: "audience_id",
     ContactID: "contact_id",
 }
-client.Audiences.PostAudiencesContactsActionsForget(
+err := client.Audiences.PostAudiencesContactsActionsForget(
     context.TODO(),
     request,
 )
@@ -1006,6 +1075,726 @@ client.Audiences.PostAudiencesContactsActionsForget(
 <dd>
 
 **contactID:** `string` — The unique id for the contact.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.Segments.GetSegmentList() -> *mailchimpmarketinggosdk.GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.GetSegmentListRequest{
+    ListID: "list_id",
+}
+_, err := client.Segments.GetSegmentList(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**fields:** `*string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `*string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `*int` — The number of segments to return. The default is 10. Use a whole number from 1 to 1000. If you use a different value, the API returns a 400 error. The API does not change the value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — To get the next page of segments, set `cursor` to the `next_cursor` value from the previous response. Do not make or change a cursor value. If you do, pagination can stop without notice. To get the first page, do not include `cursor`. If a response does not contain `next_cursor`, there are no more pages. If segments are created or deleted while you get the pages, the response can skip or repeat a segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listID:** `string` — The unique ID of the list to get segments from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortField:** `*mailchimpmarketinggosdk.GetSegmentListRequestSortField` — The field to sort the segments by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortDir:** `*mailchimpmarketinggosdk.GetSegmentListRequestSortDir` — The sort direction. The default is DESC. Use ASC or DESC. The value is not case-sensitive. If you use a different value, the API returns a 400 error.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.CreateSegment(request) -> *mailchimpmarketinggosdk.CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.CreateSegmentRequest{
+    Definition: &mailchimpmarketinggosdk.SegmentDefinition{
+        Conditions: []map[string]any{
+            map[string]any{
+                "field": "merge0",
+                "op": "contains",
+                "value": []any{
+                    "yahoo.com",
+                },
+            },
+        },
+        Contacts: &mailchimpmarketinggosdk.SegmentDefinitionContacts{
+            Email: &mailchimpmarketinggosdk.SegmentDefinitionContactsEmail{
+                Marketing: []*mailchimpmarketinggosdk.SegmentDefinitionContactsEmailMarketingItem{
+                    &mailchimpmarketinggosdk.SegmentDefinitionContactsEmailMarketingItem{
+                        Sendable: true,
+                    },
+                },
+            },
+        },
+        Match: mailchimpmarketinggosdk.SegmentDefinitionMatchAll,
+        SchemaVersion: mailchimpmarketinggosdk.Int(
+            2,
+        ),
+    },
+    ListID: "a1b2c3d4e5",
+    Name: "Example Segment",
+}
+_, err := client.Segments.CreateSegment(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**definition:** `*mailchimpmarketinggosdk.SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listID:** `string` — The unique ID of the list that contains the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.GetSegment(SegmentID) -> *mailchimpmarketinggosdk.GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.GetSegmentRequest{
+    SegmentID: "segment_id",
+}
+_, err := client.Segments.GetSegment(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `*string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `*string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.DeleteSegment(SegmentID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.DeleteSegmentRequest{
+    SegmentID: "segment_id",
+}
+err := client.Segments.DeleteSegment(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.UpdateSegment(SegmentID, request) -> *mailchimpmarketinggosdk.UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.UpdateSegmentRequest{
+    SegmentID: "segment_id",
+}
+_, err := client.Segments.UpdateSegment(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**definition:** `*mailchimpmarketinggosdk.SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — The name of the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.CreateSegmentSnapshot(SegmentID) -> *mailchimpmarketinggosdk.CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.CreateSegmentSnapshotRequest{
+    SegmentID: "segment_id",
+}
+_, err := client.Segments.CreateSegmentSnapshot(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.GetSegmentSnapshot(SegmentID, SnapshotID) -> *mailchimpmarketinggosdk.GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.GetSegmentSnapshotRequest{
+    SegmentID: "segment_id",
+    SnapshotID: "snapshot_id",
+}
+_, err := client.Segments.GetSegmentSnapshot(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotID:** `string` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.GetSegmentSnapshotContactIDList(SegmentID, SnapshotID) -> *mailchimpmarketinggosdk.GetSegmentSnapshotContactIDListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.GetSegmentSnapshotContactIDListRequest{
+    SegmentID: "segment_id",
+    SnapshotID: "snapshot_id",
+}
+_, err := client.Segments.GetSegmentSnapshotContactIDList(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotID:** `string` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `*string` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `*string` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `*int` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — The number of members to return in one page. The default is 1000. The maximum is 100000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Segments.GetSegmentCount(SegmentID) -> *mailchimpmarketinggosdk.GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.GetSegmentCountRequest{
+    SegmentID: "segment_id",
+}
+_, err := client.Segments.GetSegmentCount(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentID:** `string` — The unique id for the segment.
     
 </dd>
 </dl>
@@ -1046,7 +1835,7 @@ Get a list of an account's registered, connected applications.
 
 ```go
 request := &mailchimpmarketinggosdk.ListAuthorizedAppsRequest{}
-client.AuthorizedApps.List(
+_, err := client.AuthorizedApps.List(
     context.TODO(),
     request,
 )
@@ -1130,7 +1919,7 @@ Get information about a specific authorized application.
 request := &mailchimpmarketinggosdk.GetAuthorizedAppsRequest{
     AppID: "app_id",
 }
-client.AuthorizedApps.Get(
+_, err := client.AuthorizedApps.Get(
     context.TODO(),
     request,
 )
@@ -1205,7 +1994,7 @@ Get a summary of an account's classic automations.
 
 ```go
 request := &mailchimpmarketinggosdk.ListAutomationsRequest{}
-client.Automations.List(
+_, err := client.Automations.List(
     context.TODO(),
     request,
 )
@@ -1332,7 +2121,7 @@ request := &mailchimpmarketinggosdk.CreateAutomationsRequest{
         WorkflowType: mailchimpmarketinggosdk.CreateAutomationsRequestTriggerSettingsWorkflowTypeAbandonedBrowse,
     },
 }
-client.Automations.Create(
+_, err := client.Automations.Create(
     context.TODO(),
     request,
 )
@@ -1408,7 +2197,7 @@ Get a summary of an individual classic automation workflow's settings and conten
 request := &mailchimpmarketinggosdk.GetAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.Get(
+_, err := client.Automations.Get(
     context.TODO(),
     request,
 )
@@ -1484,7 +2273,7 @@ Archiving will permanently end your automation and keep the report data. You’l
 request := &mailchimpmarketinggosdk.CreateActionArchiveAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.CreateActionArchive(
+err := client.Automations.CreateActionArchive(
     context.TODO(),
     request,
 )
@@ -1544,7 +2333,7 @@ Pause all emails in a specific classic automation workflow.
 request := &mailchimpmarketinggosdk.CreateActionPauseAllEmailAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.CreateActionPauseAllEmail(
+err := client.Automations.CreateActionPauseAllEmail(
     context.TODO(),
     request,
 )
@@ -1604,7 +2393,7 @@ Start all emails in a classic automation workflow.
 request := &mailchimpmarketinggosdk.CreateActionStartAllEmailAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.CreateActionStartAllEmail(
+err := client.Automations.CreateActionStartAllEmail(
     context.TODO(),
     request,
 )
@@ -1664,7 +2453,7 @@ Get a summary of the emails in a classic automation workflow.
 request := &mailchimpmarketinggosdk.ListEmailsAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.ListEmails(
+_, err := client.Automations.ListEmails(
     context.TODO(),
     request,
 )
@@ -1725,7 +2514,7 @@ request := &mailchimpmarketinggosdk.GetEmailAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.GetEmail(
+_, err := client.Automations.GetEmail(
     context.TODO(),
     request,
 )
@@ -1794,7 +2583,7 @@ request := &mailchimpmarketinggosdk.DeleteEmailAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.DeleteEmail(
+err := client.Automations.DeleteEmail(
     context.TODO(),
     request,
 )
@@ -1863,7 +2652,7 @@ request := &mailchimpmarketinggosdk.UpdateEmailAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.UpdateEmail(
+_, err := client.Automations.UpdateEmail(
     context.TODO(),
     request,
 )
@@ -1948,7 +2737,7 @@ request := &mailchimpmarketinggosdk.CreateEmailActionPauseAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.CreateEmailActionPause(
+err := client.Automations.CreateEmailActionPause(
     context.TODO(),
     request,
 )
@@ -2017,7 +2806,7 @@ request := &mailchimpmarketinggosdk.CreateEmailActionStartAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.CreateEmailActionStart(
+err := client.Automations.CreateEmailActionStart(
     context.TODO(),
     request,
 )
@@ -2086,7 +2875,7 @@ request := &mailchimpmarketinggosdk.ListEmailQueueAutomationsRequest{
     WorkflowID: "workflow_id",
     WorkflowEmailID: "workflow_email_id",
 }
-client.Automations.ListEmailQueue(
+_, err := client.Automations.ListEmailQueue(
     context.TODO(),
     request,
 )
@@ -2156,7 +2945,7 @@ request := &mailchimpmarketinggosdk.CreateEmailQueueAutomationsRequest{
     WorkflowEmailID: "workflow_email_id",
     EmailAddress: "email_address",
 }
-client.Automations.CreateEmailQueue(
+_, err := client.Automations.CreateEmailQueue(
     context.TODO(),
     request,
 )
@@ -2234,7 +3023,7 @@ request := &mailchimpmarketinggosdk.GetEmailQueueAutomationsRequest{
     WorkflowEmailID: "workflow_email_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Automations.GetEmailQueue(
+_, err := client.Automations.GetEmailQueue(
     context.TODO(),
     request,
 )
@@ -2310,7 +3099,7 @@ Get information about subscribers who were removed from a classic automation wor
 request := &mailchimpmarketinggosdk.ListRemovedSubscribersAutomationsRequest{
     WorkflowID: "workflow_id",
 }
-client.Automations.ListRemovedSubscribers(
+_, err := client.Automations.ListRemovedSubscribers(
     context.TODO(),
     request,
 )
@@ -2371,7 +3160,7 @@ request := &mailchimpmarketinggosdk.CreateRemovedSubscriberAutomationsRequest{
     WorkflowID: "workflow_id",
     EmailAddress: "email_address",
 }
-client.Automations.CreateRemovedSubscriber(
+_, err := client.Automations.CreateRemovedSubscriber(
     context.TODO(),
     request,
 )
@@ -2440,7 +3229,7 @@ request := &mailchimpmarketinggosdk.GetRemovedSubscriberAutomationsRequest{
     WorkflowID: "workflow_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Automations.GetRemovedSubscriber(
+_, err := client.Automations.GetRemovedSubscriber(
     context.TODO(),
     request,
 )
@@ -2507,7 +3296,7 @@ Get all webhooks that have been configured for batches.
 
 ```go
 request := &mailchimpmarketinggosdk.ListBatchWebhooksRequest{}
-client.BatchWebhooks.List(
+_, err := client.BatchWebhooks.List(
     context.TODO(),
     request,
 )
@@ -2591,7 +3380,7 @@ Configure a webhook that will fire whenever any batch request completes processi
 request := &mailchimpmarketinggosdk.CreateBatchWebhooksRequest{
     URL: "http://yourdomain.com/webhook",
 }
-client.BatchWebhooks.Create(
+_, err := client.BatchWebhooks.Create(
     context.TODO(),
     request,
 )
@@ -2659,7 +3448,7 @@ Get information about a specific batch webhook.
 request := &mailchimpmarketinggosdk.GetBatchWebhooksRequest{
     BatchWebhookID: "batch_webhook_id",
 }
-client.BatchWebhooks.Get(
+_, err := client.BatchWebhooks.Get(
     context.TODO(),
     request,
 )
@@ -2735,7 +3524,7 @@ Remove a batch webhook. Webhooks will no longer be sent to the given URL.
 request := &mailchimpmarketinggosdk.DeleteBatchWebhooksRequest{
     BatchWebhookID: "batch_webhook_id",
 }
-client.BatchWebhooks.Delete(
+err := client.BatchWebhooks.Delete(
     context.TODO(),
     request,
 )
@@ -2795,7 +3584,7 @@ Update a webhook that will fire whenever any batch request completes processing.
 request := &mailchimpmarketinggosdk.UpdateBatchWebhooksRequest{
     BatchWebhookID: "batch_webhook_id",
 }
-client.BatchWebhooks.Update(
+_, err := client.BatchWebhooks.Update(
     context.TODO(),
     request,
 )
@@ -2870,7 +3659,7 @@ Get a summary of batch requests that have been made.
 
 ```go
 request := &mailchimpmarketinggosdk.ListBatchesRequest{}
-client.Batches.List(
+_, err := client.Batches.List(
     context.TODO(),
     request,
 )
@@ -2959,7 +3748,7 @@ request := &mailchimpmarketinggosdk.CreateBatchesRequest{
         },
     },
 }
-client.Batches.Create(
+_, err := client.Batches.Create(
     context.TODO(),
     request,
 )
@@ -3019,7 +3808,7 @@ Get the status of a batch request.
 request := &mailchimpmarketinggosdk.GetBatchesRequest{
     BatchID: "batch_id",
 }
-client.Batches.Get(
+_, err := client.Batches.Get(
     context.TODO(),
     request,
 )
@@ -3095,7 +3884,7 @@ Stops a batch request from running. Since only one batch request is run at a tim
 request := &mailchimpmarketinggosdk.DeleteBatchesRequest{
     BatchID: "batch_id",
 }
-client.Batches.Delete(
+err := client.Batches.Delete(
     context.TODO(),
     request,
 )
@@ -3154,7 +3943,7 @@ Get all folders used to organize campaigns.
 
 ```go
 request := &mailchimpmarketinggosdk.ListCampaignFoldersRequest{}
-client.CampaignFolders.List(
+_, err := client.CampaignFolders.List(
     context.TODO(),
     request,
 )
@@ -3238,7 +4027,7 @@ Create a new campaign folder.
 request := &mailchimpmarketinggosdk.CreateCampaignFoldersRequest{
     Name: "name",
 }
-client.CampaignFolders.Create(
+_, err := client.CampaignFolders.Create(
     context.TODO(),
     request,
 )
@@ -3298,7 +4087,7 @@ Get information about a specific folder used to organize campaigns.
 request := &mailchimpmarketinggosdk.GetCampaignFoldersRequest{
     FolderID: "folder_id",
 }
-client.CampaignFolders.Get(
+_, err := client.CampaignFolders.Get(
     context.TODO(),
     request,
 )
@@ -3374,7 +4163,7 @@ Delete a specific campaign folder, and mark all the campaigns in the folder as '
 request := &mailchimpmarketinggosdk.DeleteCampaignFoldersRequest{
     FolderID: "folder_id",
 }
-client.CampaignFolders.Delete(
+err := client.CampaignFolders.Delete(
     context.TODO(),
     request,
 )
@@ -3435,7 +4224,7 @@ request := &mailchimpmarketinggosdk.UpdateCampaignFoldersRequest{
     FolderID: "folder_id",
     Name: "name",
 }
-client.CampaignFolders.Update(
+_, err := client.CampaignFolders.Update(
     context.TODO(),
     request,
 )
@@ -3502,7 +4291,7 @@ Get all campaigns in an account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListCampaignsRequest{}
-client.Campaigns.List(
+_, err := client.Campaigns.List(
     context.TODO(),
     request,
 )
@@ -3690,7 +4479,7 @@ Create a new Mailchimp campaign.
 request := &mailchimpmarketinggosdk.CreateCampaignsRequest{
     Type: mailchimpmarketinggosdk.CreateCampaignsRequestTypeRegular,
 }
-client.Campaigns.Create(
+_, err := client.Campaigns.Create(
     context.TODO(),
     request,
 )
@@ -3756,7 +4545,7 @@ client.Campaigns.Create(
 <dl>
 <dd>
 
-**type_:** `*mailchimpmarketinggosdk.CreateCampaignsRequestType` — There are four types of [campaigns](https://mailchimp.com/help/getting-started-with-campaigns/) you can create in Mailchimp. A/B Split campaigns have been deprecated and variate campaigns should be used instead.
+**type_:** `mailchimpmarketinggosdk.CreateCampaignsRequestType` — There are four types of [campaigns](https://mailchimp.com/help/getting-started-with-campaigns/) you can create in Mailchimp. A/B Split campaigns have been deprecated and variate campaigns should be used instead.
     
 </dd>
 </dl>
@@ -3806,7 +4595,7 @@ Get information about a specific campaign.
 request := &mailchimpmarketinggosdk.GetCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.Get(
+_, err := client.Campaigns.Get(
     context.TODO(),
     request,
 )
@@ -3898,7 +4687,7 @@ Remove a campaign from your Mailchimp account.
 request := &mailchimpmarketinggosdk.DeleteCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.Delete(
+err := client.Campaigns.Delete(
     context.TODO(),
     request,
 )
@@ -3958,7 +4747,7 @@ Update some or all of the settings for a specific campaign.
 request := &mailchimpmarketinggosdk.UpdateCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.Update(
+_, err := client.Campaigns.Update(
     context.TODO(),
     request,
 )
@@ -4066,7 +4855,7 @@ Cancel a Regular or Plain-Text Campaign after you send, before all of your recip
 request := &mailchimpmarketinggosdk.CreateActionCancelSendCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionCancelSend(
+err := client.Campaigns.CreateActionCancelSend(
     context.TODO(),
     request,
 )
@@ -4126,7 +4915,7 @@ Remove the guesswork for resending a campaign to certain segments. You can use t
 request := &mailchimpmarketinggosdk.CreateActionCreateResendCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionCreateResend(
+_, err := client.Campaigns.CreateActionCreateResend(
     context.TODO(),
     request,
 )
@@ -4194,7 +4983,7 @@ Pause an RSS-Driven campaign.
 request := &mailchimpmarketinggosdk.CreateActionPauseCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionPause(
+err := client.Campaigns.CreateActionPause(
     context.TODO(),
     request,
 )
@@ -4254,7 +5043,7 @@ Replicate a campaign in saved or send status.
 request := &mailchimpmarketinggosdk.CreateActionReplicateCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionReplicate(
+_, err := client.Campaigns.CreateActionReplicate(
     context.TODO(),
     request,
 )
@@ -4314,7 +5103,7 @@ Resume an RSS-Driven campaign.
 request := &mailchimpmarketinggosdk.CreateActionResumeCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionResume(
+err := client.Campaigns.CreateActionResume(
     context.TODO(),
     request,
 )
@@ -4377,7 +5166,7 @@ request := &mailchimpmarketinggosdk.CreateActionScheduleCampaignsRequest{
         "2024-01-15T09:30:00Z",
     ),
 }
-client.Campaigns.CreateActionSchedule(
+err := client.Campaigns.CreateActionSchedule(
     context.TODO(),
     request,
 )
@@ -4461,7 +5250,7 @@ Send a Mailchimp campaign. For RSS Campaigns, the campaign will send according t
 request := &mailchimpmarketinggosdk.CreateActionSendCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionSend(
+err := client.Campaigns.CreateActionSend(
     context.TODO(),
     request,
 )
@@ -4525,7 +5314,7 @@ request := &mailchimpmarketinggosdk.CreateActionTestCampaignsRequest{
         "test_emails",
     },
 }
-client.Campaigns.CreateActionTest(
+err := client.Campaigns.CreateActionTest(
     context.TODO(),
     request,
 )
@@ -4551,7 +5340,7 @@ client.Campaigns.CreateActionTest(
 <dl>
 <dd>
 
-**sendType:** `*mailchimpmarketinggosdk.CreateActionTestCampaignsRequestSendType` — Choose the type of test email to send.
+**sendType:** `mailchimpmarketinggosdk.CreateActionTestCampaignsRequestSendType` — Choose the type of test email to send.
     
 </dd>
 </dl>
@@ -4601,7 +5390,7 @@ Unschedule a scheduled campaign that hasn't started sending.
 request := &mailchimpmarketinggosdk.CreateActionUnscheduleCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.CreateActionUnschedule(
+err := client.Campaigns.CreateActionUnschedule(
     context.TODO(),
     request,
 )
@@ -4661,7 +5450,7 @@ Get the the HTML and plain-text content for a campaign.
 request := &mailchimpmarketinggosdk.GetContentCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.GetContent(
+_, err := client.Campaigns.GetContent(
     context.TODO(),
     request,
 )
@@ -4738,7 +5527,7 @@ request := &mailchimpmarketinggosdk.UpsertContentCampaignsRequest{
     CampaignID: "campaign_id",
     Body: &mailchimpmarketinggosdk.CampaignContent{},
 }
-client.Campaigns.UpsertContent(
+_, err := client.Campaigns.UpsertContent(
     context.TODO(),
     request,
 )
@@ -4806,7 +5595,7 @@ Get team feedback while you're working together on a Mailchimp campaign.
 request := &mailchimpmarketinggosdk.ListFeedbackCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.ListFeedback(
+_, err := client.Campaigns.ListFeedback(
     context.TODO(),
     request,
 )
@@ -4883,7 +5672,7 @@ request := &mailchimpmarketinggosdk.CreateFeedbackCampaignsRequest{
     CampaignID: "campaign_id",
     Message: "message",
 }
-client.Campaigns.CreateFeedback(
+_, err := client.Campaigns.CreateFeedback(
     context.TODO(),
     request,
 )
@@ -4968,7 +5757,7 @@ request := &mailchimpmarketinggosdk.GetFeedbackCampaignsRequest{
     CampaignID: "campaign_id",
     FeedbackID: "feedback_id",
 }
-client.Campaigns.GetFeedback(
+_, err := client.Campaigns.GetFeedback(
     context.TODO(),
     request,
 )
@@ -5053,7 +5842,7 @@ request := &mailchimpmarketinggosdk.DeleteFeedbackCampaignsRequest{
     CampaignID: "campaign_id",
     FeedbackID: "feedback_id",
 }
-client.Campaigns.DeleteFeedback(
+err := client.Campaigns.DeleteFeedback(
     context.TODO(),
     request,
 )
@@ -5122,7 +5911,7 @@ request := &mailchimpmarketinggosdk.UpdateFeedbackCampaignsRequest{
     CampaignID: "campaign_id",
     FeedbackID: "feedback_id",
 }
-client.Campaigns.UpdateFeedback(
+_, err := client.Campaigns.UpdateFeedback(
     context.TODO(),
     request,
 )
@@ -5214,7 +6003,7 @@ Review the send checklist for a campaign, and resolve any issues before sending.
 request := &mailchimpmarketinggosdk.ListSendChecklistCampaignsRequest{
     CampaignID: "campaign_id",
 }
-client.Campaigns.ListSendChecklist(
+_, err := client.Campaigns.ListSendChecklist(
     context.TODO(),
     request,
 )
@@ -5260,7 +6049,7 @@ client.Campaigns.ListSendChecklist(
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>client.ConnectedSites.List() -> *mailchimpmarketinggosdk.ListConnectedSitesResponse</code></summary>
 <dl>
 <dd>
@@ -5289,7 +6078,7 @@ Get all connected sites in an account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListConnectedSitesRequest{}
-client.ConnectedSites.List(
+_, err := client.ConnectedSites.List(
     context.TODO(),
     request,
 )
@@ -5374,7 +6163,7 @@ request := &mailchimpmarketinggosdk.CreateConnectedSitesRequest{
     Domain: "example.com",
     ForeignID: "MC001",
 }
-client.ConnectedSites.Create(
+_, err := client.ConnectedSites.Create(
     context.TODO(),
     request,
 )
@@ -5401,6 +6190,14 @@ client.ConnectedSites.Create(
 <dd>
 
 **foreignID:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listID:** `*string` — The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
     
 </dd>
 </dl>
@@ -5442,7 +6239,7 @@ Get information about a specific connected site.
 request := &mailchimpmarketinggosdk.GetConnectedSitesRequest{
     ConnectedSiteID: "connected_site_id",
 }
-client.ConnectedSites.Get(
+_, err := client.ConnectedSites.Get(
     context.TODO(),
     request,
 )
@@ -5518,7 +6315,7 @@ Remove a connected site from your Mailchimp account.
 request := &mailchimpmarketinggosdk.DeleteConnectedSitesRequest{
     ConnectedSiteID: "connected_site_id",
 }
-client.ConnectedSites.Delete(
+err := client.ConnectedSites.Delete(
     context.TODO(),
     request,
 )
@@ -5537,6 +6334,75 @@ client.ConnectedSites.Delete(
 <dd>
 
 **connectedSiteID:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ConnectedSites.PatchConnectedSitesID(ConnectedSiteID, request) -> *mailchimpmarketinggosdk.ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.PatchConnectedSitesIDRequest{
+    ConnectedSiteID: "connected_site_id",
+    ListID: "1a2df69511",
+}
+_, err := client.ConnectedSites.PatchConnectedSitesID(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteID:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listID:** `string` — The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
     
 </dd>
 </dl>
@@ -5578,7 +6444,127 @@ Verify that the connected sites script has been installed, either via the script
 request := &mailchimpmarketinggosdk.CreateActionVerifyScriptInstallationConnectedSitesRequest{
     ConnectedSiteID: "connected_site_id",
 }
-client.ConnectedSites.CreateActionVerifyScriptInstallation(
+err := client.ConnectedSites.CreateActionVerifyScriptInstallation(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteID:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ConnectedSites.PostConnectedSitesIDActionsEnablePixel(ConnectedSiteID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.PostConnectedSitesIDActionsEnablePixelRequest{
+    ConnectedSiteID: "connected_site_id",
+}
+err := client.ConnectedSites.PostConnectedSitesIDActionsEnablePixel(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteID:** `string` — The unique identifier for the site.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ConnectedSites.PostConnectedSitesIDActionsDisablePixel(ConnectedSiteID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &mailchimpmarketinggosdk.PostConnectedSitesIDActionsDisablePixelRequest{
+    ConnectedSiteID: "connected_site_id",
+}
+err := client.ConnectedSites.PostConnectedSitesIDActionsDisablePixel(
     context.TODO(),
     request,
 )
@@ -5637,7 +6623,7 @@ Get a list of conversations for the account. Conversations has been deprecated i
 
 ```go
 request := &mailchimpmarketinggosdk.ListConversationsRequest{}
-client.Conversations.List(
+_, err := client.Conversations.List(
     context.TODO(),
     request,
 )
@@ -5745,7 +6731,7 @@ Get details about an individual conversation. Conversations has been deprecated 
 request := &mailchimpmarketinggosdk.GetConversationsRequest{
     ConversationID: "conversation_id",
 }
-client.Conversations.Get(
+_, err := client.Conversations.Get(
     context.TODO(),
     request,
 )
@@ -5821,7 +6807,7 @@ Get messages from a specific conversation. Conversations has been deprecated in 
 request := &mailchimpmarketinggosdk.ListMessagesConversationsRequest{
     ConversationID: "conversation_id",
 }
-client.Conversations.ListMessages(
+_, err := client.Conversations.ListMessages(
     context.TODO(),
     request,
 )
@@ -5922,7 +6908,7 @@ request := &mailchimpmarketinggosdk.GetMessageConversationsRequest{
     ConversationID: "conversation_id",
     MessageID: "message_id",
 }
-client.Conversations.GetMessage(
+_, err := client.Conversations.GetMessage(
     context.TODO(),
     request,
 )
@@ -6009,7 +6995,7 @@ request := &mailchimpmarketinggosdk.CreateJourneyStepActionTriggerCustomerJourne
     StepID: 1,
     EmailAddress: "email_address",
 }
-client.CustomerJourneys.CreateJourneyStepActionTrigger(
+err := client.CustomerJourneys.CreateJourneyStepActionTrigger(
     context.TODO(),
     request,
 )
@@ -6083,7 +7069,7 @@ Get information about the e-commerce endpoint's resources.
 <dd>
 
 ```go
-client.Ecommerce.List(
+_, err := client.Ecommerce.List(
     context.TODO(),
 )
 ```
@@ -6125,7 +7111,7 @@ Get information about an account's orders.
 
 ```go
 request := &mailchimpmarketinggosdk.ListOrdersEcommerceRequest{}
-client.Ecommerce.ListOrders(
+_, err := client.Ecommerce.ListOrders(
     context.TODO(),
     request,
 )
@@ -6239,7 +7225,7 @@ Get information about all stores in the account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListStoresEcommerceRequest{}
-client.Ecommerce.ListStores(
+_, err := client.Ecommerce.ListStores(
     context.TODO(),
     request,
 )
@@ -6326,7 +7312,7 @@ request := &mailchimpmarketinggosdk.CreateStoreEcommerceRequest{
     ListID: "1a2df69511",
     Name: "Freddie's Cat Hat Emporium",
 }
-client.Ecommerce.CreateStore(
+_, err := client.Ecommerce.CreateStore(
     context.TODO(),
     request,
 )
@@ -6482,7 +7468,7 @@ Get information about a specific store.
 request := &mailchimpmarketinggosdk.GetStoreEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.GetStore(
+_, err := client.Ecommerce.GetStore(
     context.TODO(),
     request,
 )
@@ -6558,7 +7544,7 @@ Delete a store. Deleting a store will also delete any associated subresources, i
 request := &mailchimpmarketinggosdk.DeleteStoreEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.DeleteStore(
+err := client.Ecommerce.DeleteStore(
     context.TODO(),
     request,
 )
@@ -6618,7 +7604,7 @@ Update a store.
 request := &mailchimpmarketinggosdk.UpdateStoreEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.UpdateStore(
+_, err := client.Ecommerce.UpdateStore(
     context.TODO(),
     request,
 )
@@ -6766,7 +7752,7 @@ Get information about a store's carts.
 request := &mailchimpmarketinggosdk.ListStoreCartsEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.ListStoreCarts(
+_, err := client.Ecommerce.ListStoreCarts(
     context.TODO(),
     request,
 )
@@ -6879,7 +7865,7 @@ request := &mailchimpmarketinggosdk.CreateStoreCartEcommerceRequest{
         Double: 1.1,
     },
 }
-client.Ecommerce.CreateStoreCart(
+_, err := client.Ecommerce.CreateStoreCart(
     context.TODO(),
     request,
 )
@@ -7004,7 +7990,7 @@ request := &mailchimpmarketinggosdk.GetStoreCartEcommerceRequest{
     StoreID: "store_id",
     CartID: "cart_id",
 }
-client.Ecommerce.GetStoreCart(
+_, err := client.Ecommerce.GetStoreCart(
     context.TODO(),
     request,
 )
@@ -7089,7 +8075,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreCartEcommerceRequest{
     StoreID: "store_id",
     CartID: "cart_id",
 }
-client.Ecommerce.DeleteStoreCart(
+err := client.Ecommerce.DeleteStoreCart(
     context.TODO(),
     request,
 )
@@ -7158,7 +8144,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreCartEcommerceRequest{
     StoreID: "store_id",
     CartID: "cart_id",
 }
-client.Ecommerce.UpdateStoreCart(
+_, err := client.Ecommerce.UpdateStoreCart(
     context.TODO(),
     request,
 )
@@ -7291,7 +8277,7 @@ request := &mailchimpmarketinggosdk.ListStoreCartLinesEcommerceRequest{
     StoreID: "store_id",
     CartID: "cart_id",
 }
-client.Ecommerce.ListStoreCartLines(
+_, err := client.Ecommerce.ListStoreCartLines(
     context.TODO(),
     request,
 )
@@ -7399,7 +8385,7 @@ request := &mailchimpmarketinggosdk.CreateStoreCartLineEcommerceRequest{
     ProductVariantID: "product_variant_id",
     Quantity: 1,
 }
-client.Ecommerce.CreateStoreCartLine(
+_, err := client.Ecommerce.CreateStoreCartLine(
     context.TODO(),
     request,
 )
@@ -7509,7 +8495,7 @@ request := &mailchimpmarketinggosdk.GetStoreCartLineEcommerceRequest{
     CartID: "cart_id",
     LineID: "line_id",
 }
-client.Ecommerce.GetStoreCartLine(
+_, err := client.Ecommerce.GetStoreCartLine(
     context.TODO(),
     request,
 )
@@ -7603,7 +8589,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreCartLineEcommerceRequest{
     CartID: "cart_id",
     LineID: "line_id",
 }
-client.Ecommerce.DeleteStoreCartLine(
+err := client.Ecommerce.DeleteStoreCartLine(
     context.TODO(),
     request,
 )
@@ -7681,7 +8667,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreCartLineEcommerceRequest{
     CartID: "cart_id",
     LineID: "line_id",
 }
-client.Ecommerce.UpdateStoreCartLine(
+_, err := client.Ecommerce.UpdateStoreCartLine(
     context.TODO(),
     request,
 )
@@ -7789,7 +8775,7 @@ Get information about a store's customers.
 request := &mailchimpmarketinggosdk.ListStoreCustomersEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.ListStoreCustomers(
+_, err := client.Ecommerce.ListStoreCustomers(
     context.TODO(),
     request,
 )
@@ -7891,7 +8877,7 @@ request := &mailchimpmarketinggosdk.CreateStoreCustomerEcommerceRequest{
     ID: "id",
     OptInStatus: true,
 }
-client.Ecommerce.CreateStoreCustomer(
+_, err := client.Ecommerce.CreateStoreCustomer(
     context.TODO(),
     request,
 )
@@ -8024,7 +9010,7 @@ request := &mailchimpmarketinggosdk.GetStoreCustomerEcommerceRequest{
     StoreID: "store_id",
     CustomerID: "customer_id",
 }
-client.Ecommerce.GetStoreCustomer(
+_, err := client.Ecommerce.GetStoreCustomer(
     context.TODO(),
     request,
 )
@@ -8109,7 +9095,7 @@ request := &mailchimpmarketinggosdk.UpsertStoreCustomerEcommerceRequest{
     StoreID: "store_id",
     CustomerID: "customer_id",
 }
-client.Ecommerce.UpsertStoreCustomer(
+_, err := client.Ecommerce.UpsertStoreCustomer(
     context.TODO(),
     request,
 )
@@ -8250,7 +9236,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreCustomerEcommerceRequest{
     StoreID: "store_id",
     CustomerID: "customer_id",
 }
-client.Ecommerce.DeleteStoreCustomer(
+err := client.Ecommerce.DeleteStoreCustomer(
     context.TODO(),
     request,
 )
@@ -8320,7 +9306,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreCustomerEcommerceRequest{
     CustomerID: "customer_id",
     Body: &mailchimpmarketinggosdk.EcommerceStoresCartsPatch{},
 }
-client.Ecommerce.UpdateStoreCustomer(
+_, err := client.Ecommerce.UpdateStoreCustomer(
     context.TODO(),
     request,
 )
@@ -8396,7 +9382,7 @@ Get information about a store's orders.
 request := &mailchimpmarketinggosdk.ListStoreOrdersEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.ListStoreOrders(
+_, err := client.Ecommerce.ListStoreOrders(
     context.TODO(),
     request,
 )
@@ -8539,7 +9525,7 @@ request := &mailchimpmarketinggosdk.CreateStoreOrderEcommerceRequest{
         Double: 1.1,
     },
 }
-client.Ecommerce.CreateStoreOrder(
+_, err := client.Ecommerce.CreateStoreOrder(
     context.TODO(),
     request,
 )
@@ -8800,7 +9786,7 @@ request := &mailchimpmarketinggosdk.GetStoreOrderEcommerceRequest{
     StoreID: "store_id",
     OrderID: "order_id",
 }
-client.Ecommerce.GetStoreOrder(
+_, err := client.Ecommerce.GetStoreOrder(
     context.TODO(),
     request,
 )
@@ -8885,7 +9871,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreOrderEcommerceRequest{
     StoreID: "store_id",
     OrderID: "order_id",
 }
-client.Ecommerce.DeleteStoreOrder(
+err := client.Ecommerce.DeleteStoreOrder(
     context.TODO(),
     request,
 )
@@ -8954,7 +9940,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreOrderEcommerceRequest{
     StoreID: "store_id",
     OrderID: "order_id",
 }
-client.Ecommerce.UpdateStoreOrder(
+_, err := client.Ecommerce.UpdateStoreOrder(
     context.TODO(),
     request,
 )
@@ -9223,7 +10209,7 @@ request := &mailchimpmarketinggosdk.ListStoreOrderLinesEcommerceRequest{
     StoreID: "store_id",
     OrderID: "order_id",
 }
-client.Ecommerce.ListStoreOrderLines(
+_, err := client.Ecommerce.ListStoreOrderLines(
     context.TODO(),
     request,
 )
@@ -9331,7 +10317,7 @@ request := &mailchimpmarketinggosdk.CreateStoreOrderLineEcommerceRequest{
     ProductVariantID: "product_variant_id",
     Quantity: 1,
 }
-client.Ecommerce.CreateStoreOrderLine(
+_, err := client.Ecommerce.CreateStoreOrderLine(
     context.TODO(),
     request,
 )
@@ -9457,7 +10443,7 @@ request := &mailchimpmarketinggosdk.GetStoreOrderLineEcommerceRequest{
     OrderID: "order_id",
     LineID: "line_id",
 }
-client.Ecommerce.GetStoreOrderLine(
+_, err := client.Ecommerce.GetStoreOrderLine(
     context.TODO(),
     request,
 )
@@ -9551,7 +10537,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreOrderLineEcommerceRequest{
     OrderID: "order_id",
     LineID: "line_id",
 }
-client.Ecommerce.DeleteStoreOrderLine(
+err := client.Ecommerce.DeleteStoreOrderLine(
     context.TODO(),
     request,
 )
@@ -9629,7 +10615,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreOrderLineEcommerceRequest{
     OrderID: "order_id",
     LineID: "line_id",
 }
-client.Ecommerce.UpdateStoreOrderLine(
+_, err := client.Ecommerce.UpdateStoreOrderLine(
     context.TODO(),
     request,
 )
@@ -9753,7 +10739,7 @@ Get information about a store's products.
 request := &mailchimpmarketinggosdk.ListStoreProductsEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.ListStoreProducts(
+_, err := client.Ecommerce.ListStoreProducts(
     context.TODO(),
     request,
 )
@@ -9859,7 +10845,7 @@ request := &mailchimpmarketinggosdk.CreateStoreProductEcommerceRequest{
         },
     },
 }
-client.Ecommerce.CreateStoreProduct(
+_, err := client.Ecommerce.CreateStoreProduct(
     context.TODO(),
     request,
 )
@@ -9928,7 +10914,7 @@ request := &mailchimpmarketinggosdk.GetStoreProductEcommerceRequest{
     StoreID: "store_id",
     ProductID: "product_id",
 }
-client.Ecommerce.GetStoreProduct(
+_, err := client.Ecommerce.GetStoreProduct(
     context.TODO(),
     request,
 )
@@ -10016,7 +11002,7 @@ request := &mailchimpmarketinggosdk.UpsertStoreProductEcommerceRequest{
         String: "id",
     },
 }
-client.Ecommerce.UpsertStoreProduct(
+_, err := client.Ecommerce.UpsertStoreProduct(
     context.TODO(),
     request,
 )
@@ -10173,7 +11159,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreProductEcommerceRequest{
     StoreID: "store_id",
     ProductID: "product_id",
 }
-client.Ecommerce.DeleteStoreProduct(
+err := client.Ecommerce.DeleteStoreProduct(
     context.TODO(),
     request,
 )
@@ -10242,7 +11228,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreProductEcommerceRequest{
     StoreID: "store_id",
     ProductID: "product_id",
 }
-client.Ecommerce.UpdateStoreProduct(
+_, err := client.Ecommerce.UpdateStoreProduct(
     context.TODO(),
     request,
 )
@@ -10399,7 +11385,7 @@ request := &mailchimpmarketinggosdk.ListStoreProductImagesEcommerceRequest{
     StoreID: "store_id",
     ProductID: "product_id",
 }
-client.Ecommerce.ListStoreProductImages(
+_, err := client.Ecommerce.ListStoreProductImages(
     context.TODO(),
     request,
 )
@@ -10502,7 +11488,7 @@ request := &mailchimpmarketinggosdk.CreateStoreProductImageEcommerceRequest{
     ID: "id",
     URL: "url",
 }
-client.Ecommerce.CreateStoreProductImage(
+_, err := client.Ecommerce.CreateStoreProductImage(
     context.TODO(),
     request,
 )
@@ -10596,7 +11582,7 @@ request := &mailchimpmarketinggosdk.GetStoreProductImageEcommerceRequest{
     ProductID: "product_id",
     ImageID: "image_id",
 }
-client.Ecommerce.GetStoreProductImage(
+_, err := client.Ecommerce.GetStoreProductImage(
     context.TODO(),
     request,
 )
@@ -10690,7 +11676,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreProductImageEcommerceRequest{
     ProductID: "product_id",
     ImageID: "image_id",
 }
-client.Ecommerce.DeleteStoreProductImage(
+err := client.Ecommerce.DeleteStoreProductImage(
     context.TODO(),
     request,
 )
@@ -10768,7 +11754,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreProductImageEcommerceRequest{
     ProductID: "product_id",
     ImageID: "image_id",
 }
-client.Ecommerce.UpdateStoreProductImage(
+_, err := client.Ecommerce.UpdateStoreProductImage(
     context.TODO(),
     request,
 )
@@ -10869,7 +11855,7 @@ request := &mailchimpmarketinggosdk.ListStoreProductVariantsEcommerceRequest{
     StoreID: "store_id",
     ProductID: "product_id",
 }
-client.Ecommerce.ListStoreProductVariants(
+_, err := client.Ecommerce.ListStoreProductVariants(
     context.TODO(),
     request,
 )
@@ -10974,7 +11960,7 @@ request := &mailchimpmarketinggosdk.CreateStoreProductVariantEcommerceRequest{
     },
     Title: "Cat Hat",
 }
-client.Ecommerce.CreateStoreProductVariant(
+_, err := client.Ecommerce.CreateStoreProductVariant(
     context.TODO(),
     request,
 )
@@ -11116,7 +12102,7 @@ request := &mailchimpmarketinggosdk.GetStoreProductVariantEcommerceRequest{
     ProductID: "product_id",
     VariantID: "variant_id",
 }
-client.Ecommerce.GetStoreProductVariant(
+_, err := client.Ecommerce.GetStoreProductVariant(
     context.TODO(),
     request,
 )
@@ -11210,7 +12196,7 @@ request := &mailchimpmarketinggosdk.UpsertStoreProductVariantEcommerceRequest{
     ProductID: "product_id",
     VariantID: "variant_id",
 }
-client.Ecommerce.UpsertStoreProductVariant(
+_, err := client.Ecommerce.UpsertStoreProductVariant(
     context.TODO(),
     request,
 )
@@ -11360,7 +12346,7 @@ request := &mailchimpmarketinggosdk.DeleteStoreProductVariantEcommerceRequest{
     ProductID: "product_id",
     VariantID: "variant_id",
 }
-client.Ecommerce.DeleteStoreProductVariant(
+err := client.Ecommerce.DeleteStoreProductVariant(
     context.TODO(),
     request,
 )
@@ -11438,7 +12424,7 @@ request := &mailchimpmarketinggosdk.UpdateStoreProductVariantEcommerceRequest{
     ProductID: "product_id",
     VariantID: "variant_id",
 }
-client.Ecommerce.UpdateStoreProductVariant(
+_, err := client.Ecommerce.UpdateStoreProductVariant(
     context.TODO(),
     request,
 )
@@ -11578,7 +12564,7 @@ Get information about a store's promo rules.
 request := &mailchimpmarketinggosdk.ListStorePromoRulesEcommerceRequest{
     StoreID: "store_id",
 }
-client.Ecommerce.ListStorePromoRules(
+_, err := client.Ecommerce.ListStorePromoRules(
     context.TODO(),
     request,
 )
@@ -11677,7 +12663,7 @@ request := &mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequest{
     Target: mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestTargetPerItem,
     Type: mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestTypeFixed,
 }
-client.Ecommerce.CreateStorePromoRule(
+_, err := client.Ecommerce.CreateStorePromoRule(
     context.TODO(),
     request,
 )
@@ -11759,7 +12745,7 @@ client.Ecommerce.CreateStorePromoRule(
 <dl>
 <dd>
 
-**target:** `*mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestTarget` — The target that the discount applies to.
+**target:** `mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestTarget` — The target that the discount applies to.
     
 </dd>
 </dl>
@@ -11775,7 +12761,7 @@ client.Ecommerce.CreateStorePromoRule(
 <dl>
 <dd>
 
-**type_:** `*mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestType` — Type of discount. For free shipping set type to fixed.
+**type_:** `mailchimpmarketinggosdk.CreateStorePromoRuleEcommerceRequestType` — Type of discount. For free shipping set type to fixed.
     
 </dd>
 </dl>
@@ -11826,7 +12812,7 @@ request := &mailchimpmarketinggosdk.GetStorePromoRuleEcommerceRequest{
     StoreID: "store_id",
     PromoRuleID: "promo_rule_id",
 }
-client.Ecommerce.GetStorePromoRule(
+_, err := client.Ecommerce.GetStorePromoRule(
     context.TODO(),
     request,
 )
@@ -11911,7 +12897,7 @@ request := &mailchimpmarketinggosdk.DeleteStorePromoRuleEcommerceRequest{
     StoreID: "store_id",
     PromoRuleID: "promo_rule_id",
 }
-client.Ecommerce.DeleteStorePromoRule(
+err := client.Ecommerce.DeleteStorePromoRule(
     context.TODO(),
     request,
 )
@@ -11980,7 +12966,7 @@ request := &mailchimpmarketinggosdk.UpdateStorePromoRuleEcommerceRequest{
     StoreID: "store_id",
     PromoRuleID: "promo_rule_id",
 }
-client.Ecommerce.UpdateStorePromoRule(
+_, err := client.Ecommerce.UpdateStorePromoRule(
     context.TODO(),
     request,
 )
@@ -12137,7 +13123,7 @@ request := &mailchimpmarketinggosdk.ListStorePromoRulePromoCodesEcommerceRequest
     StoreID: "store_id",
     PromoRuleID: "promo_rule_id",
 }
-client.Ecommerce.ListStorePromoRulePromoCodes(
+_, err := client.Ecommerce.ListStorePromoRulePromoCodes(
     context.TODO(),
     request,
 )
@@ -12241,7 +13227,7 @@ request := &mailchimpmarketinggosdk.CreateStorePromoRulePromoCodeEcommerceReques
     ID: "id",
     RedemptionURL: "A url that applies promo code directly at checkout or a url that points to sale page or store url",
 }
-client.Ecommerce.CreateStorePromoRulePromoCode(
+_, err := client.Ecommerce.CreateStorePromoRulePromoCode(
     context.TODO(),
     request,
 )
@@ -12367,7 +13353,7 @@ request := &mailchimpmarketinggosdk.GetStorePromoRulePromoCodeEcommerceRequest{
     PromoRuleID: "promo_rule_id",
     PromoCodeID: "promo_code_id",
 }
-client.Ecommerce.GetStorePromoRulePromoCode(
+_, err := client.Ecommerce.GetStorePromoRulePromoCode(
     context.TODO(),
     request,
 )
@@ -12461,7 +13447,7 @@ request := &mailchimpmarketinggosdk.DeleteStorePromoRulePromoCodeEcommerceReques
     PromoRuleID: "promo_rule_id",
     PromoCodeID: "promo_code_id",
 }
-client.Ecommerce.DeleteStorePromoRulePromoCode(
+err := client.Ecommerce.DeleteStorePromoRulePromoCode(
     context.TODO(),
     request,
 )
@@ -12539,7 +13525,7 @@ request := &mailchimpmarketinggosdk.UpdateStorePromoRulePromoCodeEcommerceReques
     PromoRuleID: "promo_rule_id",
     PromoCodeID: "promo_code_id",
 }
-client.Ecommerce.UpdateStorePromoRulePromoCode(
+_, err := client.Ecommerce.UpdateStorePromoRulePromoCode(
     context.TODO(),
     request,
 )
@@ -12670,7 +13656,7 @@ Get list of Facebook ads.
 
 ```go
 request := &mailchimpmarketinggosdk.ListFacebookAdsRequest{}
-client.FacebookAds.List(
+_, err := client.FacebookAds.List(
     context.TODO(),
     request,
 )
@@ -12770,7 +13756,7 @@ Get details of a Facebook ad.
 request := &mailchimpmarketinggosdk.GetFacebookAdsRequest{
     OutreachID: "outreach_id",
 }
-client.FacebookAds.Get(
+_, err := client.FacebookAds.Get(
     context.TODO(),
     request,
 )
@@ -12844,7 +13830,7 @@ Get information about the file-manager endpoint's resources
 <dd>
 
 ```go
-client.FileManager.List(
+_, err := client.FileManager.List(
     context.TODO(),
 )
 ```
@@ -12886,7 +13872,7 @@ Get a list of available images and files stored in the File Manager for the acco
 
 ```go
 request := &mailchimpmarketinggosdk.ListFilesFileManagerRequest{}
-client.FileManager.ListFiles(
+_, err := client.FileManager.ListFiles(
     context.TODO(),
     request,
 )
@@ -13019,7 +14005,7 @@ request := &mailchimpmarketinggosdk.CreateFileFileManagerRequest{
     FileData: "file_data",
     Name: "name",
 }
-client.FileManager.CreateFile(
+_, err := client.FileManager.CreateFile(
     context.TODO(),
     request,
 )
@@ -13095,7 +14081,7 @@ Get information about a specific file in the File Manager.
 request := &mailchimpmarketinggosdk.GetFileFileManagerRequest{
     FileID: "file_id",
 }
-client.FileManager.GetFile(
+_, err := client.FileManager.GetFile(
     context.TODO(),
     request,
 )
@@ -13171,7 +14157,7 @@ Remove a specific file from the File Manager.
 request := &mailchimpmarketinggosdk.DeleteFileFileManagerRequest{
     FileID: "file_id",
 }
-client.FileManager.DeleteFile(
+err := client.FileManager.DeleteFile(
     context.TODO(),
     request,
 )
@@ -13231,7 +14217,7 @@ Update a file in the File Manager.
 request := &mailchimpmarketinggosdk.UpdateFileFileManagerRequest{
     FileID: "file_id",
 }
-client.FileManager.UpdateFile(
+_, err := client.FileManager.UpdateFile(
     context.TODO(),
     request,
 )
@@ -13305,7 +14291,7 @@ Get a list of all folders in the File Manager.
 
 ```go
 request := &mailchimpmarketinggosdk.ListFoldersFileManagerRequest{}
-client.FileManager.ListFolders(
+_, err := client.FileManager.ListFolders(
     context.TODO(),
     request,
 )
@@ -13413,7 +14399,7 @@ Create a new folder in the File Manager.
 request := &mailchimpmarketinggosdk.CreateFolderFileManagerRequest{
     Name: "name",
 }
-client.FileManager.CreateFolder(
+_, err := client.FileManager.CreateFolder(
     context.TODO(),
     request,
 )
@@ -13473,7 +14459,7 @@ Get information about a specific folder in the File Manager.
 request := &mailchimpmarketinggosdk.GetFolderFileManagerRequest{
     FolderID: "folder_id",
 }
-client.FileManager.GetFolder(
+_, err := client.FileManager.GetFolder(
     context.TODO(),
     request,
 )
@@ -13549,7 +14535,7 @@ Delete a specific folder in the File Manager.
 request := &mailchimpmarketinggosdk.DeleteFolderFileManagerRequest{
     FolderID: "folder_id",
 }
-client.FileManager.DeleteFolder(
+err := client.FileManager.DeleteFolder(
     context.TODO(),
     request,
 )
@@ -13610,7 +14596,7 @@ request := &mailchimpmarketinggosdk.UpdateFolderFileManagerRequest{
     FolderID: "folder_id",
     Name: "name",
 }
-client.FileManager.UpdateFolder(
+_, err := client.FileManager.UpdateFolder(
     context.TODO(),
     request,
 )
@@ -13678,7 +14664,7 @@ Get a list of available images and files stored in this folder.
 request := &mailchimpmarketinggosdk.ListFolderFilesFileManagerRequest{
     FolderID: "folder_id",
 }
-client.FileManager.ListFolderFiles(
+_, err := client.FileManager.ListFolderFiles(
     context.TODO(),
     request,
 )
@@ -13817,7 +14803,7 @@ Get all landing pages.
 
 ```go
 request := &mailchimpmarketinggosdk.ListLandingPagesRequest{}
-client.LandingPages.List(
+_, err := client.LandingPages.List(
     context.TODO(),
     request,
 )
@@ -13907,7 +14893,7 @@ Create an unpublished and contentless Mailchimp landing page.
 
 ```go
 request := &mailchimpmarketinggosdk.CreateLandingPagesRequest{}
-client.LandingPages.Create(
+_, err := client.LandingPages.Create(
     context.TODO(),
     request,
 )
@@ -14031,7 +15017,7 @@ Get information about a specific page.
 request := &mailchimpmarketinggosdk.GetLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.Get(
+_, err := client.LandingPages.Get(
     context.TODO(),
     request,
 )
@@ -14107,7 +15093,7 @@ Delete a landing page.
 request := &mailchimpmarketinggosdk.DeleteLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.Delete(
+err := client.LandingPages.Delete(
     context.TODO(),
     request,
 )
@@ -14167,7 +15153,7 @@ Update a landing page.
 request := &mailchimpmarketinggosdk.UpdateLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.Update(
+_, err := client.LandingPages.Update(
     context.TODO(),
     request,
 )
@@ -14275,7 +15261,7 @@ Publish a landing page that is in draft, unpublished, or has been previously pub
 request := &mailchimpmarketinggosdk.CreateActionPublishLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.CreateActionPublish(
+err := client.LandingPages.CreateActionPublish(
     context.TODO(),
     request,
 )
@@ -14335,7 +15321,7 @@ Unpublish a landing page that is in draft or has been published.
 request := &mailchimpmarketinggosdk.CreateActionUnpublishLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.CreateActionUnpublish(
+err := client.LandingPages.CreateActionUnpublish(
     context.TODO(),
     request,
 )
@@ -14395,7 +15381,7 @@ Get the the HTML for your landing page.
 request := &mailchimpmarketinggosdk.ListContentLandingPagesRequest{
     PageID: "page_id",
 }
-client.LandingPages.ListContent(
+_, err := client.LandingPages.ListContent(
     context.TODO(),
     request,
 )
@@ -14470,7 +15456,7 @@ Get information about all lists in the account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListListsRequest{}
-client.Lists.List(
+_, err := client.Lists.List(
     context.TODO(),
     request,
 )
@@ -14640,7 +15626,7 @@ request := &mailchimpmarketinggosdk.CreateListsRequest{
     Name: "name",
     PermissionReminder: "permission_reminder",
 }
-client.Lists.Create(
+_, err := client.Lists.Create(
     context.TODO(),
     request,
 )
@@ -14772,7 +15758,7 @@ Get information about a specific list in your Mailchimp account. Results include
 request := &mailchimpmarketinggosdk.GetListsRequest{
     ListID: "list_id",
 }
-client.Lists.Get(
+_, err := client.Lists.Get(
     context.TODO(),
     request,
 )
@@ -14857,7 +15843,7 @@ request := &mailchimpmarketinggosdk.BatchSubscribeOrUnsubscribeListsRequest{
     ListID: "list_id",
     Members: []*mailchimpmarketinggosdk.BatchSubscribeOrUnsubscribeListsRequestMembersItem{},
 }
-client.Lists.BatchSubscribeOrUnsubscribe(
+_, err := client.Lists.BatchSubscribeOrUnsubscribe(
     context.TODO(),
     request,
 )
@@ -14957,7 +15943,7 @@ Delete a list from your Mailchimp account. If you delete a list, you'll lose the
 request := &mailchimpmarketinggosdk.DeleteListsRequest{
     ListID: "list_id",
 }
-client.Lists.Delete(
+err := client.Lists.Delete(
     context.TODO(),
     request,
 )
@@ -15017,7 +16003,7 @@ Update the settings for a specific list.
 request := &mailchimpmarketinggosdk.UpdateListsRequest{
     ListID: "list_id",
 }
-client.Lists.Update(
+_, err := client.Lists.Update(
     context.TODO(),
     request,
 )
@@ -15157,7 +16143,7 @@ Get all abuse reports for a specific list.
 request := &mailchimpmarketinggosdk.ListAbuseReportsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListAbuseReports(
+_, err := client.Lists.ListAbuseReports(
     context.TODO(),
     request,
 )
@@ -15250,7 +16236,7 @@ request := &mailchimpmarketinggosdk.GetAbuseReportListsRequest{
     ListID: "list_id",
     ReportID: "report_id",
 }
-client.Lists.GetAbuseReport(
+_, err := client.Lists.GetAbuseReport(
     context.TODO(),
     request,
 )
@@ -15350,7 +16336,7 @@ Get up to the previous 180 days of daily detailed aggregated activity stats for 
 request := &mailchimpmarketinggosdk.ListActivityListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListActivity(
+_, err := client.Lists.ListActivity(
     context.TODO(),
     request,
 )
@@ -15442,7 +16428,7 @@ Get a list of the top email clients based on user-agent strings.
 request := &mailchimpmarketinggosdk.ListClientsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListClients(
+_, err := client.Lists.ListClients(
     context.TODO(),
     request,
 )
@@ -15518,7 +16504,7 @@ Get a month-by-month summary of a specific list's growth activity.
 request := &mailchimpmarketinggosdk.ListGrowthHistoryListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListGrowthHistory(
+_, err := client.Lists.ListGrowthHistory(
     context.TODO(),
     request,
 )
@@ -15627,7 +16613,7 @@ request := &mailchimpmarketinggosdk.GetGrowthHistoryListsRequest{
     ListID: "list_id",
     Month: "month",
 }
-client.Lists.GetGrowthHistory(
+_, err := client.Lists.GetGrowthHistory(
     context.TODO(),
     request,
 )
@@ -15711,7 +16697,7 @@ Get information about a list's interest categories.
 request := &mailchimpmarketinggosdk.ListInterestCategoriesListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListInterestCategories(
+_, err := client.Lists.ListInterestCategories(
     context.TODO(),
     request,
 )
@@ -15829,7 +16815,7 @@ request := &mailchimpmarketinggosdk.CreateInterestCategoryListsRequest{
     Title: "title",
     Type: mailchimpmarketinggosdk.CreateInterestCategoryListsRequestTypeCheckboxes,
 }
-client.Lists.CreateInterestCategory(
+_, err := client.Lists.CreateInterestCategory(
     context.TODO(),
     request,
 )
@@ -15871,7 +16857,7 @@ client.Lists.CreateInterestCategory(
 <dl>
 <dd>
 
-**type_:** `*mailchimpmarketinggosdk.CreateInterestCategoryListsRequestType` — Determines how this category’s interests appear on signup forms.
+**type_:** `mailchimpmarketinggosdk.CreateInterestCategoryListsRequestType` — Determines how this category’s interests appear on signup forms.
     
 </dd>
 </dl>
@@ -15914,7 +16900,7 @@ request := &mailchimpmarketinggosdk.GetInterestCategoryListsRequest{
     ListID: "list_id",
     InterestCategoryID: "interest_category_id",
 }
-client.Lists.GetInterestCategory(
+_, err := client.Lists.GetInterestCategory(
     context.TODO(),
     request,
 )
@@ -15999,7 +16985,7 @@ request := &mailchimpmarketinggosdk.DeleteInterestCategoryListsRequest{
     ListID: "list_id",
     InterestCategoryID: "interest_category_id",
 }
-client.Lists.DeleteInterestCategory(
+err := client.Lists.DeleteInterestCategory(
     context.TODO(),
     request,
 )
@@ -16068,7 +17054,7 @@ request := &mailchimpmarketinggosdk.UpdateInterestCategoryListsRequest{
     ListID: "list_id",
     InterestCategoryID: "interest_category_id",
 }
-client.Lists.UpdateInterestCategory(
+_, err := client.Lists.UpdateInterestCategory(
     context.TODO(),
     request,
 )
@@ -16161,7 +17147,7 @@ request := &mailchimpmarketinggosdk.ListInterestCategoryInterestsListsRequest{
     ListID: "list_id",
     InterestCategoryID: "interest_category_id",
 }
-client.Lists.ListInterestCategoryInterests(
+_, err := client.Lists.ListInterestCategoryInterests(
     context.TODO(),
     request,
 )
@@ -16263,7 +17249,7 @@ request := &mailchimpmarketinggosdk.CreateInterestCategoryInterestListsRequest{
     InterestCategoryID: "interest_category_id",
     Name: "name",
 }
-client.Lists.CreateInterestCategoryInterest(
+_, err := client.Lists.CreateInterestCategoryInterest(
     context.TODO(),
     request,
 )
@@ -16349,7 +17335,7 @@ request := &mailchimpmarketinggosdk.GetInterestCategoryInterestListsRequest{
     InterestCategoryID: "interest_category_id",
     InterestID: "interest_id",
 }
-client.Lists.GetInterestCategoryInterest(
+_, err := client.Lists.GetInterestCategoryInterest(
     context.TODO(),
     request,
 )
@@ -16443,7 +17429,7 @@ request := &mailchimpmarketinggosdk.DeleteInterestCategoryInterestListsRequest{
     InterestCategoryID: "interest_category_id",
     InterestID: "interest_id",
 }
-client.Lists.DeleteInterestCategoryInterest(
+err := client.Lists.DeleteInterestCategoryInterest(
     context.TODO(),
     request,
 )
@@ -16521,7 +17507,7 @@ request := &mailchimpmarketinggosdk.UpdateInterestCategoryInterestListsRequest{
     InterestCategoryID: "interest_category_id",
     InterestID: "interest_id",
 }
-client.Lists.UpdateInterestCategoryInterest(
+_, err := client.Lists.UpdateInterestCategoryInterest(
     context.TODO(),
     request,
 )
@@ -16613,7 +17599,7 @@ Get the locations (countries) that the list's subscribers have been tagged to ba
 request := &mailchimpmarketinggosdk.ListLocationsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListLocations(
+_, err := client.Lists.ListLocations(
     context.TODO(),
     request,
 )
@@ -16689,7 +17675,7 @@ Get information about members in a specific Mailchimp list.
 request := &mailchimpmarketinggosdk.ListMembersListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListMembers(
+_, err := client.Lists.ListMembers(
     context.TODO(),
     request,
 )
@@ -16903,7 +17889,7 @@ request := &mailchimpmarketinggosdk.CreateMemberListsRequest{
     EmailAddress: "email_address",
     Status: mailchimpmarketinggosdk.CreateMemberListsRequestStatusSubscribed,
 }
-client.Lists.CreateMember(
+_, err := client.Lists.CreateMember(
     context.TODO(),
     request,
 )
@@ -17009,7 +17995,7 @@ client.Lists.CreateMember(
 <dl>
 <dd>
 
-**status:** `*mailchimpmarketinggosdk.CreateMemberListsRequestStatus` — Subscriber's current status.
+**status:** `mailchimpmarketinggosdk.CreateMemberListsRequestStatus` — Subscriber's current status.
     
 </dd>
 </dl>
@@ -17084,7 +18070,7 @@ request := &mailchimpmarketinggosdk.GetMemberListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.GetMember(
+_, err := client.Lists.GetMember(
     context.TODO(),
     request,
 )
@@ -17170,7 +18156,7 @@ request := &mailchimpmarketinggosdk.UpsertMemberListsRequest{
     SubscriberHash: "subscriber_hash",
     EmailAddress: "email_address",
 }
-client.Lists.UpsertMember(
+_, err := client.Lists.UpsertMember(
     context.TODO(),
     request,
 )
@@ -17367,7 +18353,7 @@ request := &mailchimpmarketinggosdk.DeleteMemberListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.DeleteMember(
+err := client.Lists.DeleteMember(
     context.TODO(),
     request,
 )
@@ -17436,7 +18422,7 @@ request := &mailchimpmarketinggosdk.UpdateMemberListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.UpdateMember(
+_, err := client.Lists.UpdateMember(
     context.TODO(),
     request,
 )
@@ -17617,7 +18603,7 @@ request := &mailchimpmarketinggosdk.CreateMemberActionDeletePermanentListsReques
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.CreateMemberActionDeletePermanent(
+err := client.Lists.CreateMemberActionDeletePermanent(
     context.TODO(),
     request,
 )
@@ -17686,7 +18672,7 @@ request := &mailchimpmarketinggosdk.ListMemberActivityListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberActivity(
+_, err := client.Lists.ListMemberActivity(
     context.TODO(),
     request,
 )
@@ -17779,7 +18765,7 @@ request := &mailchimpmarketinggosdk.ListMemberActivityFeedListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberActivityFeed(
+_, err := client.Lists.ListMemberActivityFeed(
     context.TODO(),
     request,
 )
@@ -17888,7 +18874,7 @@ request := &mailchimpmarketinggosdk.ListMemberEventsListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberEvents(
+_, err := client.Lists.ListMemberEvents(
     context.TODO(),
     request,
 )
@@ -17990,7 +18976,7 @@ request := &mailchimpmarketinggosdk.CreateMemberEventListsRequest{
     SubscriberHash: "subscriber_hash",
     Name: "name",
 }
-client.Lists.CreateMemberEvent(
+err := client.Lists.CreateMemberEvent(
     context.TODO(),
     request,
 )
@@ -18091,7 +19077,7 @@ request := &mailchimpmarketinggosdk.ListMemberGoalsListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberGoals(
+_, err := client.Lists.ListMemberGoals(
     context.TODO(),
     request,
 )
@@ -18176,7 +19162,7 @@ request := &mailchimpmarketinggosdk.ListMemberNotesListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberNotes(
+_, err := client.Lists.ListMemberNotes(
     context.TODO(),
     request,
 )
@@ -18292,8 +19278,9 @@ Add a new note for a specific subscriber.
 request := &mailchimpmarketinggosdk.CreateMemberNoteListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
+    Note: "note",
 }
-client.Lists.CreateMemberNote(
+_, err := client.Lists.CreateMemberNote(
     context.TODO(),
     request,
 )
@@ -18327,7 +19314,7 @@ client.Lists.CreateMemberNote(
 <dl>
 <dd>
 
-**note:** `*string` — The content of the note. Note length is limited to 1,000 characters.
+**note:** `string` — The content of the note. Note length is limited to 1,000 characters.
     
 </dd>
 </dl>
@@ -18371,7 +19358,7 @@ request := &mailchimpmarketinggosdk.GetMemberNoteListsRequest{
     SubscriberHash: "subscriber_hash",
     NoteID: "note_id",
 }
-client.Lists.GetMemberNote(
+_, err := client.Lists.GetMemberNote(
     context.TODO(),
     request,
 )
@@ -18465,7 +19452,7 @@ request := &mailchimpmarketinggosdk.DeleteMemberNoteListsRequest{
     SubscriberHash: "subscriber_hash",
     NoteID: "note_id",
 }
-client.Lists.DeleteMemberNote(
+err := client.Lists.DeleteMemberNote(
     context.TODO(),
     request,
 )
@@ -18543,7 +19530,7 @@ request := &mailchimpmarketinggosdk.UpdateMemberNoteListsRequest{
     SubscriberHash: "subscriber_hash",
     NoteID: "note_id",
 }
-client.Lists.UpdateMemberNote(
+_, err := client.Lists.UpdateMemberNote(
     context.TODO(),
     request,
 )
@@ -18628,7 +19615,7 @@ request := &mailchimpmarketinggosdk.ListMemberTagsListsRequest{
     ListID: "list_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.ListMemberTags(
+_, err := client.Lists.ListMemberTags(
     context.TODO(),
     request,
 )
@@ -18735,7 +19722,7 @@ request := &mailchimpmarketinggosdk.CreateMemberTagListsRequest{
         },
     },
 }
-client.Lists.CreateMemberTag(
+err := client.Lists.CreateMemberTag(
     context.TODO(),
     request,
 )
@@ -18819,7 +19806,7 @@ Get a list of all merge fields for an audience.
 request := &mailchimpmarketinggosdk.ListMergeFieldsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListMergeFields(
+_, err := client.Lists.ListMergeFields(
     context.TODO(),
     request,
 )
@@ -18929,7 +19916,7 @@ request := &mailchimpmarketinggosdk.CreateMergeFieldListsRequest{
     Name: "name",
     Type: mailchimpmarketinggosdk.CreateMergeFieldListsRequestTypeText,
 }
-client.Lists.CreateMergeField(
+_, err := client.Lists.CreateMergeField(
     context.TODO(),
     request,
 )
@@ -19019,7 +20006,7 @@ client.Lists.CreateMergeField(
 <dl>
 <dd>
 
-**type_:** `*mailchimpmarketinggosdk.CreateMergeFieldListsRequestType` — The [type](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for the merge field.
+**type_:** `mailchimpmarketinggosdk.CreateMergeFieldListsRequestType` — The [type](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for the merge field.
     
 </dd>
 </dl>
@@ -19062,7 +20049,7 @@ request := &mailchimpmarketinggosdk.GetMergeFieldListsRequest{
     ListID: "list_id",
     MergeID: "merge_id",
 }
-client.Lists.GetMergeField(
+_, err := client.Lists.GetMergeField(
     context.TODO(),
     request,
 )
@@ -19147,7 +20134,7 @@ request := &mailchimpmarketinggosdk.DeleteMergeFieldListsRequest{
     ListID: "list_id",
     MergeID: "merge_id",
 }
-client.Lists.DeleteMergeField(
+err := client.Lists.DeleteMergeField(
     context.TODO(),
     request,
 )
@@ -19216,7 +20203,7 @@ request := &mailchimpmarketinggosdk.UpdateMergeFieldListsRequest{
     ListID: "list_id",
     MergeID: "merge_id",
 }
-client.Lists.UpdateMergeField(
+_, err := client.Lists.UpdateMergeField(
     context.TODO(),
     request,
 )
@@ -19348,7 +20335,7 @@ Get information about all available segments for a specific list.
 request := &mailchimpmarketinggosdk.ListSegmentsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListSegments(
+_, err := client.Lists.ListSegments(
     context.TODO(),
     request,
 )
@@ -19513,7 +20500,7 @@ request := &mailchimpmarketinggosdk.CreateSegmentListsRequest{
     ListID: "list_id",
     Name: "name",
 }
-client.Lists.CreateSegment(
+_, err := client.Lists.CreateSegment(
     context.TODO(),
     request,
 )
@@ -19598,7 +20585,7 @@ request := &mailchimpmarketinggosdk.GetSegmentListsRequest{
     ListID: "list_id",
     SegmentID: "segment_id",
 }
-client.Lists.GetSegment(
+_, err := client.Lists.GetSegment(
     context.TODO(),
     request,
 )
@@ -19707,7 +20694,7 @@ request := &mailchimpmarketinggosdk.BatchAddOrRemoveMembersListsRequest{
     ListID: "list_id",
     SegmentID: "segment_id",
 }
-client.Lists.BatchAddOrRemoveMembers(
+_, err := client.Lists.BatchAddOrRemoveMembers(
     context.TODO(),
     request,
 )
@@ -19792,7 +20779,7 @@ request := &mailchimpmarketinggosdk.DeleteSegmentListsRequest{
     ListID: "list_id",
     SegmentID: "segment_id",
 }
-client.Lists.DeleteSegment(
+err := client.Lists.DeleteSegment(
     context.TODO(),
     request,
 )
@@ -19861,7 +20848,7 @@ request := &mailchimpmarketinggosdk.UpdateSegmentListsRequest{
     ListID: "list_id",
     SegmentID: "segment_id",
 }
-client.Lists.UpdateSegment(
+_, err := client.Lists.UpdateSegment(
     context.TODO(),
     request,
 )
@@ -19954,7 +20941,7 @@ request := &mailchimpmarketinggosdk.ListSegmentMembersListsRequest{
     ListID: "list_id",
     SegmentID: "segment_id",
 }
-client.Lists.ListSegmentMembers(
+_, err := client.Lists.ListSegmentMembers(
     context.TODO(),
     request,
 )
@@ -20080,7 +21067,7 @@ request := &mailchimpmarketinggosdk.CreateSegmentMemberListsRequest{
     SegmentID: "segment_id",
     EmailAddress: "email_address",
 }
-client.Lists.CreateSegmentMember(
+_, err := client.Lists.CreateSegmentMember(
     context.TODO(),
     request,
 )
@@ -20158,7 +21145,7 @@ request := &mailchimpmarketinggosdk.DeleteSegmentMemberListsRequest{
     SegmentID: "segment_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Lists.DeleteSegmentMember(
+err := client.Lists.DeleteSegmentMember(
     context.TODO(),
     request,
 )
@@ -20234,7 +21221,7 @@ Get signup forms for a specific list.
 request := &mailchimpmarketinggosdk.ListSignupFormsListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListSignupForms(
+_, err := client.Lists.ListSignupForms(
     context.TODO(),
     request,
 )
@@ -20294,7 +21281,7 @@ Customize a list's default signup form.
 request := &mailchimpmarketinggosdk.CreateSignupFormListsRequest{
     ListID: "list_id",
 }
-client.Lists.CreateSignupForm(
+_, err := client.Lists.CreateSignupForm(
     context.TODO(),
     request,
 )
@@ -20378,7 +21365,7 @@ Get information about all available surveys for a specific list.
 request := &mailchimpmarketinggosdk.ListSurveysListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListSurveys(
+_, err := client.Lists.ListSurveys(
     context.TODO(),
     request,
 )
@@ -20438,7 +21425,7 @@ Create a draft survey for an audience.
 request := &mailchimpmarketinggosdk.CreateSurveyListsRequest{
     ListID: "list_id",
 }
-client.Lists.CreateSurvey(
+_, err := client.Lists.CreateSurvey(
     context.TODO(),
     request,
 )
@@ -20515,7 +21502,7 @@ request := &mailchimpmarketinggosdk.GetSurveyListsRequest{
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Lists.GetSurvey(
+_, err := client.Lists.GetSurvey(
     context.TODO(),
     request,
 )
@@ -20584,7 +21571,7 @@ request := &mailchimpmarketinggosdk.DeleteSurveyListsRequest{
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Lists.DeleteSurvey(
+err := client.Lists.DeleteSurvey(
     context.TODO(),
     request,
 )
@@ -20653,7 +21640,7 @@ request := &mailchimpmarketinggosdk.UpdateSurveyListsRequest{
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Lists.UpdateSurvey(
+_, err := client.Lists.UpdateSurvey(
     context.TODO(),
     request,
 )
@@ -20746,7 +21733,7 @@ request := &mailchimpmarketinggosdk.CreateListSurveyActionReplicateListsRequest{
     ListIDPathParam: "list_id",
     SurveyID: "survey_id",
 }
-client.Lists.CreateListSurveyActionReplicate(
+_, err := client.Lists.CreateListSurveyActionReplicate(
     context.TODO(),
     request,
 )
@@ -20830,7 +21817,7 @@ Search for tags on a list by name. If no name is provided, will return all tags 
 request := &mailchimpmarketinggosdk.ListTagSearchListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListTagSearch(
+_, err := client.Lists.ListTagSearch(
     context.TODO(),
     request,
 )
@@ -20898,7 +21885,7 @@ Get information about all webhooks for a specific list.
 request := &mailchimpmarketinggosdk.ListWebhooksListsRequest{
     ListID: "list_id",
 }
-client.Lists.ListWebhooks(
+_, err := client.Lists.ListWebhooks(
     context.TODO(),
     request,
 )
@@ -20959,7 +21946,7 @@ request := &mailchimpmarketinggosdk.CreateWebhookListsRequest{
     ListID: "list_id",
     Body: &mailchimpmarketinggosdk.AddWebhook{},
 }
-client.Lists.CreateWebhook(
+_, err := client.Lists.CreateWebhook(
     context.TODO(),
     request,
 )
@@ -21028,7 +22015,7 @@ request := &mailchimpmarketinggosdk.GetWebhookListsRequest{
     ListID: "list_id",
     WebhookID: "webhook_id",
 }
-client.Lists.GetWebhook(
+_, err := client.Lists.GetWebhook(
     context.TODO(),
     request,
 )
@@ -21097,7 +22084,7 @@ request := &mailchimpmarketinggosdk.DeleteWebhookListsRequest{
     ListID: "list_id",
     WebhookID: "webhook_id",
 }
-client.Lists.DeleteWebhook(
+err := client.Lists.DeleteWebhook(
     context.TODO(),
     request,
 )
@@ -21167,7 +22154,7 @@ request := &mailchimpmarketinggosdk.UpdateWebhookListsRequest{
     WebhookID: "webhook_id",
     Body: &mailchimpmarketinggosdk.AddWebhook{},
 }
-client.Lists.UpdateWebhook(
+_, err := client.Lists.UpdateWebhook(
     context.TODO(),
     request,
 )
@@ -21245,7 +22232,7 @@ request := &mailchimpmarketinggosdk.CreateListSurveyActionCreateEmailSurveysRequ
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Surveys.CreateListSurveyActionCreateEmail(
+_, err := client.Surveys.CreateListSurveyActionCreateEmail(
     context.TODO(),
     request,
 )
@@ -21314,7 +22301,7 @@ request := &mailchimpmarketinggosdk.CreateListSurveyActionPublishSurveysRequest{
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Surveys.CreateListSurveyActionPublish(
+_, err := client.Surveys.CreateListSurveyActionPublish(
     context.TODO(),
     request,
 )
@@ -21383,7 +22370,7 @@ request := &mailchimpmarketinggosdk.CreateListSurveyActionUnpublishSurveysReques
     ListID: "list_id",
     SurveyID: "survey_id",
 }
-client.Surveys.CreateListSurveyActionUnpublish(
+_, err := client.Surveys.CreateListSurveyActionUnpublish(
     context.TODO(),
     request,
 )
@@ -21449,7 +22436,7 @@ A health check for the API that won't return any account-specific information.
 <dd>
 
 ```go
-client.Ping.List(
+_, err := client.Ping.List(
     context.TODO(),
 )
 ```
@@ -21491,7 +22478,7 @@ Get information about the reporting endpoint's resources.
 <dd>
 
 ```go
-client.Reporting.List(
+_, err := client.Reporting.List(
     context.TODO(),
 )
 ```
@@ -21533,7 +22520,7 @@ Get reports of Facebook ads.
 
 ```go
 request := &mailchimpmarketinggosdk.ListFacebookAdsReportingRequest{}
-client.Reporting.ListFacebookAds(
+_, err := client.Reporting.ListFacebookAds(
     context.TODO(),
     request,
 )
@@ -21633,7 +22620,7 @@ Get report of a Facebook ad.
 request := &mailchimpmarketinggosdk.GetFacebookAdReportingRequest{
     OutreachID: "outreach_id",
 }
-client.Reporting.GetFacebookAd(
+_, err := client.Reporting.GetFacebookAd(
     context.TODO(),
     request,
 )
@@ -21709,7 +22696,7 @@ Get breakdown of product activity for an outreach.
 request := &mailchimpmarketinggosdk.ListFacebookAdEcommerceProductActivityReportingRequest{
     OutreachID: "outreach_id",
 }
-client.Reporting.ListFacebookAdEcommerceProductActivity(
+_, err := client.Reporting.ListFacebookAdEcommerceProductActivity(
     context.TODO(),
     request,
 )
@@ -21807,7 +22794,7 @@ Get reports of landing pages.
 
 ```go
 request := &mailchimpmarketinggosdk.ListLandingPagesReportingRequest{}
-client.Reporting.ListLandingPages(
+_, err := client.Reporting.ListLandingPages(
     context.TODO(),
     request,
 )
@@ -21891,7 +22878,7 @@ Get report of a landing page.
 request := &mailchimpmarketinggosdk.GetLandingPageReportingRequest{
     OutreachID: "outreach_id",
 }
-client.Reporting.GetLandingPage(
+_, err := client.Reporting.GetLandingPage(
     context.TODO(),
     request,
 )
@@ -21965,7 +22952,7 @@ Get reports for surveys.
 
 ```go
 request := &mailchimpmarketinggosdk.ListSurveysReportingRequest{}
-client.Reporting.ListSurveys(
+_, err := client.Reporting.ListSurveys(
     context.TODO(),
     request,
 )
@@ -22049,7 +23036,7 @@ Get report for a survey.
 request := &mailchimpmarketinggosdk.GetSurveyReportingRequest{
     SurveyID: "survey_id",
 }
-client.Reporting.GetSurvey(
+_, err := client.Reporting.GetSurvey(
     context.TODO(),
     request,
 )
@@ -22125,7 +23112,7 @@ Get reports for survey questions.
 request := &mailchimpmarketinggosdk.ListSurveyQuestionsReportingRequest{
     SurveyID: "survey_id",
 }
-client.Reporting.ListSurveyQuestions(
+_, err := client.Reporting.ListSurveyQuestions(
     context.TODO(),
     request,
 )
@@ -22202,7 +23189,7 @@ request := &mailchimpmarketinggosdk.GetSurveyQuestionReportingRequest{
     SurveyID: "survey_id",
     QuestionID: "question_id",
 }
-client.Reporting.GetSurveyQuestion(
+_, err := client.Reporting.GetSurveyQuestion(
     context.TODO(),
     request,
 )
@@ -22287,7 +23274,7 @@ request := &mailchimpmarketinggosdk.ListSurveyQuestionAnswersReportingRequest{
     SurveyID: "survey_id",
     QuestionID: "question_id",
 }
-client.Reporting.ListSurveyQuestionAnswers(
+_, err := client.Reporting.ListSurveyQuestionAnswers(
     context.TODO(),
     request,
 )
@@ -22379,7 +23366,7 @@ Get responses to a survey.
 request := &mailchimpmarketinggosdk.ListSurveyResponsesReportingRequest{
     SurveyID: "survey_id",
 }
-client.Reporting.ListSurveyResponses(
+_, err := client.Reporting.ListSurveyResponses(
     context.TODO(),
     request,
 )
@@ -22480,7 +23467,7 @@ request := &mailchimpmarketinggosdk.GetSurveyResponsReportingRequest{
     SurveyID: "survey_id",
     ResponseID: "response_id",
 }
-client.Reporting.GetSurveyRespons(
+_, err := client.Reporting.GetSurveyRespons(
     context.TODO(),
     request,
 )
@@ -22547,7 +23534,7 @@ Get campaign reports.
 
 ```go
 request := &mailchimpmarketinggosdk.ListReportsRequest{}
-client.Reports.List(
+_, err := client.Reports.List(
     context.TODO(),
     request,
 )
@@ -22655,7 +23642,7 @@ Get report details for a specific sent campaign.
 request := &mailchimpmarketinggosdk.GetReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.Get(
+_, err := client.Reports.Get(
     context.TODO(),
     request,
 )
@@ -22731,7 +23718,7 @@ Get a list of abuse complaints for a specific campaign.
 request := &mailchimpmarketinggosdk.ListAbuseReportsReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListAbuseReports(
+_, err := client.Reports.ListAbuseReports(
     context.TODO(),
     request,
 )
@@ -22808,7 +23795,7 @@ request := &mailchimpmarketinggosdk.GetAbuseReportReportsRequest{
     CampaignID: "campaign_id",
     ReportID: "report_id",
 }
-client.Reports.GetAbuseReport(
+_, err := client.Reports.GetAbuseReport(
     context.TODO(),
     request,
 )
@@ -22892,7 +23879,7 @@ Get feedback based on a campaign's statistics. Advice feedback is based on campa
 request := &mailchimpmarketinggosdk.ListAdviceReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListAdvice(
+_, err := client.Reports.ListAdvice(
     context.TODO(),
     request,
 )
@@ -22968,7 +23955,7 @@ Get information about clicks on specific links in your Mailchimp campaigns.
 request := &mailchimpmarketinggosdk.ListClickDetailsReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListClickDetails(
+_, err := client.Reports.ListClickDetails(
     context.TODO(),
     request,
 )
@@ -23085,7 +24072,7 @@ request := &mailchimpmarketinggosdk.GetClickDetailReportsRequest{
     CampaignID: "campaign_id",
     LinkID: "link_id",
 }
-client.Reports.GetClickDetail(
+_, err := client.Reports.GetClickDetail(
     context.TODO(),
     request,
 )
@@ -23178,7 +24165,7 @@ request := &mailchimpmarketinggosdk.ListClickDetailMembersReportsRequest{
     CampaignID: "campaign_id",
     LinkID: "link_id",
 }
-client.Reports.ListClickDetailMembers(
+_, err := client.Reports.ListClickDetailMembers(
     context.TODO(),
     request,
 )
@@ -23280,7 +24267,7 @@ request := &mailchimpmarketinggosdk.GetClickDetailMemberReportsRequest{
     LinkID: "link_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Reports.GetClickDetailMember(
+_, err := client.Reports.GetClickDetailMember(
     context.TODO(),
     request,
 )
@@ -23372,7 +24359,7 @@ Get statistics for the top-performing email domains in a campaign.
 request := &mailchimpmarketinggosdk.ListDomainPerformanceReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListDomainPerformance(
+_, err := client.Reports.ListDomainPerformance(
     context.TODO(),
     request,
 )
@@ -23448,7 +24435,7 @@ Get breakdown of product activity for a campaign
 request := &mailchimpmarketinggosdk.ListEcommerceProductActivityReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListEcommerceProductActivity(
+_, err := client.Reports.ListEcommerceProductActivity(
     context.TODO(),
     request,
 )
@@ -23548,7 +24535,7 @@ Get a summary of social activity for the campaign, tracked by EepURL.
 request := &mailchimpmarketinggosdk.ListEepurlReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListEepurl(
+_, err := client.Reports.ListEepurl(
     context.TODO(),
     request,
 )
@@ -23624,7 +24611,7 @@ Get a list of member's subscriber activity in a specific campaign.
 request := &mailchimpmarketinggosdk.ListEmailActivityReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListEmailActivity(
+_, err := client.Reports.ListEmailActivity(
     context.TODO(),
     request,
 )
@@ -23733,7 +24720,7 @@ request := &mailchimpmarketinggosdk.GetEmailActivityReportsRequest{
     CampaignID: "campaign_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Reports.GetEmailActivity(
+_, err := client.Reports.GetEmailActivity(
     context.TODO(),
     request,
 )
@@ -23833,7 +24820,7 @@ Get top open locations for a specific campaign.
 request := &mailchimpmarketinggosdk.ListLocationsReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListLocations(
+_, err := client.Reports.ListLocations(
     context.TODO(),
     request,
 )
@@ -23928,7 +24915,7 @@ request := &mailchimpmarketinggosdk.ListOpenDetailsReportsRequest{
         "2016-04-12 12:00:00",
     ),
 }
-client.Reports.ListOpenDetails(
+_, err := client.Reports.ListOpenDetails(
     context.TODO(),
     request,
 )
@@ -24053,7 +25040,7 @@ request := &mailchimpmarketinggosdk.GetOpenDetailReportsRequest{
     CampaignID: "campaign_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Reports.GetOpenDetail(
+_, err := client.Reports.GetOpenDetail(
     context.TODO(),
     request,
 )
@@ -24145,7 +25132,7 @@ Get information about campaign recipients.
 request := &mailchimpmarketinggosdk.ListSentToReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListSentTo(
+_, err := client.Reports.ListSentTo(
     context.TODO(),
     request,
 )
@@ -24238,7 +25225,7 @@ request := &mailchimpmarketinggosdk.GetSentToReportsRequest{
     CampaignID: "campaign_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Reports.GetSentTo(
+_, err := client.Reports.GetSentTo(
     context.TODO(),
     request,
 )
@@ -24322,7 +25309,7 @@ Get a list of reports with child campaigns for a specific parent campaign.
 request := &mailchimpmarketinggosdk.ListSubReportsReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListSubReports(
+_, err := client.Reports.ListSubReports(
     context.TODO(),
     request,
 )
@@ -24398,7 +25385,7 @@ Get information about members who have unsubscribed from a specific campaign.
 request := &mailchimpmarketinggosdk.ListUnsubscribedReportsRequest{
     CampaignID: "campaign_id",
 }
-client.Reports.ListUnsubscribed(
+_, err := client.Reports.ListUnsubscribed(
     context.TODO(),
     request,
 )
@@ -24491,7 +25478,7 @@ request := &mailchimpmarketinggosdk.GetUnsubscribedReportsRequest{
     CampaignID: "campaign_id",
     SubscriberHash: "subscriber_hash",
 }
-client.Reports.GetUnsubscribed(
+_, err := client.Reports.GetUnsubscribed(
     context.TODO(),
     request,
 )
@@ -24576,7 +25563,7 @@ Search all campaigns for the specified query terms.
 request := &mailchimpmarketinggosdk.ListSearchCampaignsRequest{
     Query: "query",
 }
-client.SearchCampaigns.List(
+_, err := client.SearchCampaigns.List(
     context.TODO(),
     request,
 )
@@ -24651,7 +25638,7 @@ Get all SMS campaigns in an account.
 
 ```go
 request := &mailchimpmarketinggosdk.ListSmsCampaignsRequest{}
-client.SmsCampaigns.List(
+_, err := client.SmsCampaigns.List(
     context.TODO(),
     request,
 )
@@ -24734,8 +25721,9 @@ Create a new SMS campaign.
 ```go
 request := &mailchimpmarketinggosdk.CreateSmsCampaignsRequest{
     Name: "name",
+    ListID: 1,
 }
-client.SmsCampaigns.Create(
+_, err := client.SmsCampaigns.Create(
     context.TODO(),
     request,
 )
@@ -24761,7 +25749,7 @@ client.SmsCampaigns.Create(
 <dl>
 <dd>
 
-**listID:** `*int` — The numeric ID of the list to send the campaign to.
+**listID:** `int` — The numeric ID of the list to send the campaign to.
     
 </dd>
 </dl>
@@ -24827,7 +25815,7 @@ Get the details for a single SMS campaign.
 request := &mailchimpmarketinggosdk.GetSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.Get(
+_, err := client.SmsCampaigns.Get(
     context.TODO(),
     request,
 )
@@ -24903,7 +25891,7 @@ Remove a campaign from your Mailchimp account.
 request := &mailchimpmarketinggosdk.DeleteSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.Delete(
+err := client.SmsCampaigns.Delete(
     context.TODO(),
     request,
 )
@@ -24963,7 +25951,7 @@ Update an SMS campaign.
 request := &mailchimpmarketinggosdk.UpdateSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.Update(
+_, err := client.SmsCampaigns.Update(
     context.TODO(),
     request,
 )
@@ -25055,7 +26043,7 @@ Cancel a scheduled or sending SMS campaign.
 request := &mailchimpmarketinggosdk.CreateActionCancelSendSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.CreateActionCancelSend(
+err := client.SmsCampaigns.CreateActionCancelSend(
     context.TODO(),
     request,
 )
@@ -25118,7 +26106,7 @@ request := &mailchimpmarketinggosdk.CreateActionScheduleSmsCampaignsRequest{
         "2024-01-15T09:30:00Z",
     ),
 }
-client.SmsCampaigns.CreateActionSchedule(
+err := client.SmsCampaigns.CreateActionSchedule(
     context.TODO(),
     request,
 )
@@ -25186,7 +26174,7 @@ Send an SMS campaign.
 request := &mailchimpmarketinggosdk.CreateActionSendSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.CreateActionSend(
+err := client.SmsCampaigns.CreateActionSend(
     context.TODO(),
     request,
 )
@@ -25246,7 +26234,7 @@ Get the content for an SMS campaign.
 request := &mailchimpmarketinggosdk.GetContentSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
 }
-client.SmsCampaigns.GetContent(
+_, err := client.SmsCampaigns.GetContent(
     context.TODO(),
     request,
 )
@@ -25323,7 +26311,7 @@ request := &mailchimpmarketinggosdk.UpsertContentSmsCampaignsRequest{
     SmsCampaignID: "sms_campaign_id",
     MessageBody: "message_body",
 }
-client.SmsCampaigns.UpsertContent(
+_, err := client.SmsCampaigns.UpsertContent(
     context.TODO(),
     request,
 )
@@ -25400,7 +26388,7 @@ Search for list members. This search can be restricted to a specific list, or ca
 request := &mailchimpmarketinggosdk.ListSearchMembersRequest{
     Query: "query",
 }
-client.SearchMembers.List(
+_, err := client.SearchMembers.List(
     context.TODO(),
     request,
 )
@@ -25483,7 +26471,7 @@ Get all folders used to organize templates.
 
 ```go
 request := &mailchimpmarketinggosdk.ListTemplateFoldersRequest{}
-client.TemplateFolders.List(
+_, err := client.TemplateFolders.List(
     context.TODO(),
     request,
 )
@@ -25567,7 +26555,7 @@ Create a new template folder.
 request := &mailchimpmarketinggosdk.CreateTemplateFoldersRequest{
     Name: "name",
 }
-client.TemplateFolders.Create(
+_, err := client.TemplateFolders.Create(
     context.TODO(),
     request,
 )
@@ -25627,7 +26615,7 @@ Get information about a specific folder used to organize templates.
 request := &mailchimpmarketinggosdk.GetTemplateFoldersRequest{
     FolderID: "folder_id",
 }
-client.TemplateFolders.Get(
+_, err := client.TemplateFolders.Get(
     context.TODO(),
     request,
 )
@@ -25703,7 +26691,7 @@ Delete a specific template folder, and mark all the templates in the folder as '
 request := &mailchimpmarketinggosdk.DeleteTemplateFoldersRequest{
     FolderID: "folder_id",
 }
-client.TemplateFolders.Delete(
+err := client.TemplateFolders.Delete(
     context.TODO(),
     request,
 )
@@ -25764,7 +26752,7 @@ request := &mailchimpmarketinggosdk.UpdateTemplateFoldersRequest{
     FolderID: "folder_id",
     Name: "name",
 }
-client.TemplateFolders.Update(
+_, err := client.TemplateFolders.Update(
     context.TODO(),
     request,
 )
@@ -25831,7 +26819,7 @@ Get a list of an account's available templates.
 
 ```go
 request := &mailchimpmarketinggosdk.ListTemplatesRequest{}
-client.Templates.List(
+_, err := client.Templates.List(
     context.TODO(),
     request,
 )
@@ -25988,7 +26976,7 @@ request := &mailchimpmarketinggosdk.CreateTemplatesRequest{
     HTML: "html",
     Name: "Freddie's Jokes",
 }
-client.Templates.Create(
+_, err := client.Templates.Create(
     context.TODO(),
     request,
 )
@@ -26064,7 +27052,7 @@ Get information about a specific template.
 request := &mailchimpmarketinggosdk.GetTemplatesRequest{
     TemplateID: "template_id",
 }
-client.Templates.Get(
+_, err := client.Templates.Get(
     context.TODO(),
     request,
 )
@@ -26140,7 +27128,7 @@ Delete a specific template.
 request := &mailchimpmarketinggosdk.DeleteTemplatesRequest{
     TemplateID: "template_id",
 }
-client.Templates.Delete(
+err := client.Templates.Delete(
     context.TODO(),
     request,
 )
@@ -26200,7 +27188,7 @@ Update the name, HTML, or `folder_id` of an existing template.
 request := &mailchimpmarketinggosdk.UpdateTemplatesRequest{
     TemplateID: "template_id",
 }
-client.Templates.Update(
+_, err := client.Templates.Update(
     context.TODO(),
     request,
 )
@@ -26284,7 +27272,7 @@ Get the sections that you can edit in a template, including each section's defau
 request := &mailchimpmarketinggosdk.ListDefaultContentTemplatesRequest{
     TemplateID: "template_id",
 }
-client.Templates.ListDefaultContent(
+_, err := client.Templates.ListDefaultContent(
     context.TODO(),
     request,
 )
@@ -26358,7 +27346,7 @@ Get all of the sending domains on the account.
 <dd>
 
 ```go
-client.VerifiedDomains.List(
+_, err := client.VerifiedDomains.List(
     context.TODO(),
 )
 ```
@@ -26402,7 +27390,7 @@ Add a domain to the account.
 request := &mailchimpmarketinggosdk.CreateVerifiedDomainsRequest{
     VerificationEmail: "verification_email",
 }
-client.VerifiedDomains.Create(
+_, err := client.VerifiedDomains.Create(
     context.TODO(),
     request,
 )
@@ -26462,7 +27450,7 @@ Get the details for a single domain on the account.
 request := &mailchimpmarketinggosdk.GetVerifiedDomainsRequest{
     DomainName: "domain_name",
 }
-client.VerifiedDomains.Get(
+_, err := client.VerifiedDomains.Get(
     context.TODO(),
     request,
 )
@@ -26522,7 +27510,7 @@ Delete a verified domain from the account.
 request := &mailchimpmarketinggosdk.DeleteVerifiedDomainsRequest{
     DomainName: "domain_name",
 }
-client.VerifiedDomains.Delete(
+err := client.VerifiedDomains.Delete(
     context.TODO(),
     request,
 )
@@ -26583,7 +27571,7 @@ request := &mailchimpmarketinggosdk.CreateActionVerifyVerifiedDomainsRequest{
     DomainName: "domain_name",
     Code: "code",
 }
-client.VerifiedDomains.CreateActionVerify(
+_, err := client.VerifiedDomains.CreateActionVerify(
     context.TODO(),
     request,
 )

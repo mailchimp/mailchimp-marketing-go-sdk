@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -4942,6 +4958,14 @@ func TestSettersCreateCampaignsRequestRecipients(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSegments", func(t *testing.T) {
+		obj := &CreateCampaignsRequestRecipients{}
+		var fernTestValueSegments *CreateCampaignsRequestRecipientsSegments
+		obj.SetSegments(fernTestValueSegments)
+		assert.Equal(t, fernTestValueSegments, obj.Segments)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersCreateCampaignsRequestRecipients(t *testing.T) {
@@ -5001,6 +5025,39 @@ func TestGettersCreateCampaignsRequestRecipients(t *testing.T) {
 		_ = obj.GetSegmentOpts() // Should return zero value
 	})
 
+	t.Run("GetSegments", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipients{}
+		var expected *CreateCampaignsRequestRecipientsSegments
+		obj.Segments = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegments(), "getter should return the property value")
+	})
+
+	t.Run("GetSegments_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipients{}
+		obj.Segments = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSegments(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSegments_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCampaignsRequestRecipients
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegments() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitCreateCampaignsRequestRecipients(t *testing.T) {
@@ -5043,6 +5100,37 @@ func TestSettersMarkExplicitCreateCampaignsRequestRecipients(t *testing.T) {
 
 		// Act
 		obj.SetSegmentOpts(fernTestValueSegmentOpts)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSegments_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipients{}
+		var fernTestValueSegments *CreateCampaignsRequestRecipientsSegments
+
+		// Act
+		obj.SetSegments(fernTestValueSegments)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5268,6 +5356,159 @@ func TestSettersMarkExplicitCreateCampaignsRequestRecipientsSegmentOpts(t *testi
 
 		// Act
 		obj.SetSavedSegmentID(fernTestValueSavedSegmentID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("SetExcluded", func(t *testing.T) {
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var fernTestValueExcluded []any
+		obj.SetExcluded(fernTestValueExcluded)
+		assert.Equal(t, fernTestValueExcluded, obj.Excluded)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTargets", func(t *testing.T) {
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var fernTestValueTargets []any
+		obj.SetTargets(fernTestValueTargets)
+		assert.Equal(t, fernTestValueTargets, obj.Targets)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("GetExcluded", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var expected []any
+		obj.Excluded = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExcluded(), "getter should return the property value")
+	})
+
+	t.Run("GetExcluded_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		obj.Excluded = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetExcluded(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetExcluded_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCampaignsRequestRecipientsSegments
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExcluded() // Should return zero value
+	})
+
+	t.Run("GetTargets", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var expected []any
+		obj.Targets = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTargets(), "getter should return the property value")
+	})
+
+	t.Run("GetTargets_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		obj.Targets = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTargets(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTargets_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCampaignsRequestRecipientsSegments
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTargets() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("SetExcluded_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var fernTestValueExcluded []any
+
+		// Act
+		obj.SetExcluded(fernTestValueExcluded)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTargets_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		var fernTestValueTargets []any
+
+		// Act
+		obj.SetTargets(fernTestValueTargets)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11789,6 +12030,14 @@ func TestSettersUpdateCampaignsRequestRecipients(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSegments", func(t *testing.T) {
+		obj := &UpdateCampaignsRequestRecipients{}
+		var fernTestValueSegments *UpdateCampaignsRequestRecipientsSegments
+		obj.SetSegments(fernTestValueSegments)
+		assert.Equal(t, fernTestValueSegments, obj.Segments)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersUpdateCampaignsRequestRecipients(t *testing.T) {
@@ -11858,6 +12107,39 @@ func TestGettersUpdateCampaignsRequestRecipients(t *testing.T) {
 		_ = obj.GetSegmentOpts() // Should return zero value
 	})
 
+	t.Run("GetSegments", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipients{}
+		var expected *UpdateCampaignsRequestRecipientsSegments
+		obj.Segments = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegments(), "getter should return the property value")
+	})
+
+	t.Run("GetSegments_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipients{}
+		obj.Segments = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSegments(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSegments_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCampaignsRequestRecipients
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegments() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitUpdateCampaignsRequestRecipients(t *testing.T) {
@@ -11900,6 +12182,37 @@ func TestSettersMarkExplicitUpdateCampaignsRequestRecipients(t *testing.T) {
 
 		// Act
 		obj.SetSegmentOpts(fernTestValueSegmentOpts)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSegments_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipients{}
+		var fernTestValueSegments *UpdateCampaignsRequestRecipientsSegments
+
+		// Act
+		obj.SetSegments(fernTestValueSegments)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12267,6 +12580,159 @@ func TestGettersUpdateCampaignsRequestRecipientsSegmentOptsSavedSegmentID(t *tes
 			}
 		}()
 		_ = obj.GetString() // Should return zero value
+	})
+
+}
+
+func TestSettersUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("SetExcluded", func(t *testing.T) {
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var fernTestValueExcluded []any
+		obj.SetExcluded(fernTestValueExcluded)
+		assert.Equal(t, fernTestValueExcluded, obj.Excluded)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTargets", func(t *testing.T) {
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var fernTestValueTargets []any
+		obj.SetTargets(fernTestValueTargets)
+		assert.Equal(t, fernTestValueTargets, obj.Targets)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("GetExcluded", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var expected []any
+		obj.Excluded = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExcluded(), "getter should return the property value")
+	})
+
+	t.Run("GetExcluded_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		obj.Excluded = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetExcluded(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetExcluded_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCampaignsRequestRecipientsSegments
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExcluded() // Should return zero value
+	})
+
+	t.Run("GetTargets", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var expected []any
+		obj.Targets = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTargets(), "getter should return the property value")
+	})
+
+	t.Run("GetTargets_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		obj.Targets = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTargets(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTargets_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCampaignsRequestRecipientsSegments
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTargets() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("SetExcluded_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var fernTestValueExcluded []any
+
+		// Act
+		obj.SetExcluded(fernTestValueExcluded)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTargets_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		var fernTestValueTargets []any
+
+		// Act
+		obj.SetTargets(fernTestValueTargets)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
 }
@@ -16043,6 +16509,39 @@ func TestJSONMarshalingCreateCampaignsRequestRecipientsSegmentOpts(t *testing.T)
 	})
 }
 
+func TestJSONMarshalingCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateCampaignsRequestRecipientsSegments
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateCampaignsRequestRecipientsSegments
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateCampaignsRequestRecipientsSegments
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingCreateCampaignsRequestRssOpts(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -16637,6 +17136,39 @@ func TestJSONMarshalingUpdateCampaignsRequestRecipientsSegmentOpts(t *testing.T)
 	})
 }
 
+func TestJSONMarshalingUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled UpdateCampaignsRequestRecipientsSegments
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateCampaignsRequestRecipientsSegments
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateCampaignsRequestRecipientsSegments
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingUpdateCampaignsRequestRssOpts(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -16963,6 +17495,22 @@ func TestStringCreateCampaignsRequestRecipientsSegmentOpts(t *testing.T) {
 	})
 }
 
+func TestStringCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCampaignsRequestRecipientsSegments
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringCreateCampaignsRequestRssOpts(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -17246,6 +17794,22 @@ func TestStringUpdateCampaignsRequestRecipientsSegmentOpts(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateCampaignsRequestRecipientsSegmentOpts
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCampaignsRequestRecipientsSegments
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -18718,6 +19282,29 @@ func TestExtraPropertiesCreateCampaignsRequestRecipientsSegmentOpts(t *testing.T
 	})
 }
 
+func TestExtraPropertiesCreateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateCampaignsRequestRecipientsSegments{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCampaignsRequestRecipientsSegments
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesCreateCampaignsRequestRssOpts(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -19127,6 +19714,29 @@ func TestExtraPropertiesUpdateCampaignsRequestRecipientsSegmentOpts(t *testing.T
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateCampaignsRequestRecipientsSegmentOpts
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesUpdateCampaignsRequestRecipientsSegments(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateCampaignsRequestRecipientsSegments{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCampaignsRequestRecipientsSegments
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

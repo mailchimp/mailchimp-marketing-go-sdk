@@ -307,6 +307,45 @@
       }
     },
     {
+      "id": "c7fdeb9c-a732-48fd-bd67-77b48b68f6ce",
+      "name": "Delete a contact - default",
+      "request": {
+        "urlPathTemplate": "/3.0/audiences/{audience_id}/contacts/{contact_id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "audience_id": {
+            "equalTo": "audience_id"
+          },
+          "contact_id": {
+            "equalTo": "contact_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c7fdeb9c-a732-48fd-bd67-77b48b68f6ce",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ff9e86de-6613-4763-ab31-465afaf2a227",
       "name": "Update Contact - default",
       "request": {
@@ -412,6 +451,332 @@
         }
       },
       "uuid": "ce4fab81-6a14-4704-85b1-c5e24f9b5574",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0902dd48-b71f-4220-9ade-f21a9c495038",
+      "name": "List Segments - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "list_id": {
+            "equalTo": "list_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"next_cursor\": \"next_cursor\",\n  \"segments\": [\n    {\n      \"created_at\": \"2025-01-15T10:30:00Z\",\n      \"id\": \"0dbaba26-0003-8000-8000-000000000919\",\n      \"list_id\": \"a1b2c3d4e5\",\n      \"read_only\": true,\n      \"name\": \"Example Segment\"\n    }\n  ],\n  \"total_items\": 12\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0902dd48-b71f-4220-9ade-f21a9c495038",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "586d764e-a389-41bd-827c-6bd4eab77f27",
+      "name": "Add Segment - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created_at\": \"2025-01-15T10:30:00Z\",\n  \"definition\": {\n    \"key\": \"value\"\n  },\n  \"id\": \"0dbaba26-0003-8000-8000-000000000919\",\n  \"list_id\": \"a1b2c3d4e5\",\n  \"read_only\": true,\n  \"name\": \"Example Segment\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "586d764e-a389-41bd-827c-6bd4eab77f27",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "980e4c05-0eea-4ecd-af10-90cab470430b",
+      "name": "Get Segment - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created_at\": \"2025-01-15T10:30:00Z\",\n  \"definition\": {\n    \"key\": \"value\"\n  },\n  \"id\": \"0dbaba26-0003-8000-8000-000000000919\",\n  \"list_id\": \"a1b2c3d4e5\",\n  \"read_only\": true,\n  \"name\": \"Example Segment\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "980e4c05-0eea-4ecd-af10-90cab470430b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "35243c54-2a0d-4894-8e4d-de7a3ba4653c",
+      "name": "Delete Segment - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "35243c54-2a0d-4894-8e4d-de7a3ba4653c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "92a9e8e2-4fdd-4668-a241-7607e7cea66f",
+      "name": "Update Segment - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created_at\": \"2025-01-15T10:30:00Z\",\n  \"definition\": {\n    \"key\": \"value\"\n  },\n  \"id\": \"0dbaba26-0003-8000-8000-000000000919\",\n  \"list_id\": \"a1b2c3d4e5\",\n  \"read_only\": true,\n  \"name\": \"Example Segment\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "92a9e8e2-4fdd-4668-a241-7607e7cea66f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "48117a6b-a379-46ce-aa19-874e1329ac76",
+      "name": "Snapshot a Segment - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}/snapshots",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"b1b49562-5a44-4ebd-822c-5e215f66f679\",\n  \"status\": \"pending\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "48117a6b-a379-46ce-aa19-874e1329ac76",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "05b28771-c872-4468-8810-4365223846c2",
+      "name": "Get Segment Snapshot - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}/snapshots/{snapshot_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          },
+          "snapshot_id": {
+            "equalTo": "snapshot_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"b1b49562-5a44-4ebd-822c-5e215f66f679\",\n  \"status\": \"pending\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "05b28771-c872-4468-8810-4365223846c2",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "06d106a9-88e0-41d1-80ff-9a2509a7939d",
+      "name": "Get Snapshot Member Contact IDs - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}/snapshots/{snapshot_id}/members",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          },
+          "snapshot_id": {
+            "equalTo": "snapshot_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"members\": [\n    {\n      \"contact_id\": \"abc123def456\"\n    }\n  ],\n  \"next_cursor\": \"next_cursor\",\n  \"total_items\": 4213\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "06d106a9-88e0-41d1-80ff-9a2509a7939d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "1e8c81af-53a5-49e6-acec-875fbdb099f3",
+      "name": "Get Segment Member Count - default",
+      "request": {
+        "urlPathTemplate": "/3.0/segments/{segment_id}/count",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "segment_id": {
+            "equalTo": "segment_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"count\": 4213\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1e8c81af-53a5-49e6-acec-875fbdb099f3",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -1683,7 +2048,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1719,7 +2084,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1791,7 +2156,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1863,7 +2228,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1935,7 +2300,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2443,7 +2808,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"sites\": [\n    {\n      \"_links\": [\n        {}\n      ],\n      \"created_at\": \"2015-07-15T19:28:00Z\",\n      \"domain\": \"example.myshopify.com\",\n      \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n      \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n      \"site_script\": {\n        \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n        \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n      },\n      \"store_id\": \"MC001\",\n      \"updated_at\": \"2015-07-15T19:35:00Z\"\n    }\n  ],\n  \"total_items\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"sites\": [\n    {\n      \"_links\": [\n        {}\n      ],\n      \"created_at\": \"2015-07-15T19:28:00Z\",\n      \"domain\": \"example.myshopify.com\",\n      \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n      \"is_pixel_enabled\": false,\n      \"list_id\": \"1a2df69511\",\n      \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n      \"site_script\": {\n        \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n        \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n      },\n      \"store_id\": \"MC001\",\n      \"updated_at\": \"2015-07-15T19:35:00Z\"\n    }\n  ],\n  \"total_items\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2475,7 +2840,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"created_at\": \"2015-07-15T19:28:00Z\",\n  \"domain\": \"example.myshopify.com\",\n  \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n  \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n  \"site_script\": {\n    \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n    \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n  },\n  \"store_id\": \"MC001\",\n  \"updated_at\": \"2015-07-15T19:35:00Z\"\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"created_at\": \"2015-07-15T19:28:00Z\",\n  \"domain\": \"example.myshopify.com\",\n  \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n  \"is_pixel_enabled\": false,\n  \"list_id\": \"1a2df69511\",\n  \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n  \"site_script\": {\n    \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n    \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n  },\n  \"store_id\": \"MC001\",\n  \"updated_at\": \"2015-07-15T19:35:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2511,7 +2876,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"created_at\": \"2015-07-15T19:28:00Z\",\n  \"domain\": \"example.myshopify.com\",\n  \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n  \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n  \"site_script\": {\n    \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n    \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n  },\n  \"store_id\": \"MC001\",\n  \"updated_at\": \"2015-07-15T19:35:00Z\"\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"created_at\": \"2015-07-15T19:28:00Z\",\n  \"domain\": \"example.myshopify.com\",\n  \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n  \"is_pixel_enabled\": false,\n  \"list_id\": \"1a2df69511\",\n  \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n  \"site_script\": {\n    \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n    \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n  },\n  \"store_id\": \"MC001\",\n  \"updated_at\": \"2015-07-15T19:35:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2565,6 +2930,42 @@
       }
     },
     {
+      "id": "1598c6a3-80fd-4103-a1b7-896d32925a9b",
+      "name": "Update connected site - default",
+      "request": {
+        "urlPathTemplate": "/3.0/connected-sites/{connected_site_id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connected_site_id": {
+            "equalTo": "connected_site_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"created_at\": \"2015-07-15T19:28:00Z\",\n  \"domain\": \"example.myshopify.com\",\n  \"foreign_id\": \"a180c384d7db88b if created in-app, MC001 if created via API\",\n  \"is_pixel_enabled\": false,\n  \"list_id\": \"1a2df69511\",\n  \"platform\": \"shopify, magento, bigcommerce, woocommerce\",\n  \"site_script\": {\n    \"fragment\": \"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\\\");</script>\",\n    \"url\": \"https://chimpstatic.com/mcjs-connected/js/users/{user-hash}/{site-hash}.js\"\n  },\n  \"store_id\": \"MC001\",\n  \"updated_at\": \"2015-07-15T19:35:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1598c6a3-80fd-4103-a1b7-896d32925a9b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "1af531ed-484a-42f5-8ab4-6cf9ea7aad0e",
       "name": "Verify connected site script - default",
       "request": {
@@ -2589,6 +2990,78 @@
         }
       },
       "uuid": "1af531ed-484a-42f5-8ab4-6cf9ea7aad0e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "38bd6311-eda5-4367-8bee-34ecd259bd7c",
+      "name": "Enable pixel for connected site - default",
+      "request": {
+        "urlPathTemplate": "/3.0/connected-sites/{connected_site_id}/actions/enable-pixel",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connected_site_id": {
+            "equalTo": "connected_site_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "38bd6311-eda5-4367-8bee-34ecd259bd7c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "37dcc22a-22be-4c98-9fb6-284af53149a7",
+      "name": "Disable pixel for connected site - default",
+      "request": {
+        "urlPathTemplate": "/3.0/connected-sites/{connected_site_id}/actions/disable-pixel",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "connected_site_id": {
+            "equalTo": "connected_site_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "37dcc22a-22be-4c98-9fb6-284af53149a7",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -3657,7 +4130,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"store_id\": \"store_id\",\n  \"orders\": [\n    {\n      \"_links\": [\n        {}\n      ],\n      \"billing_address\": {\n        \"address1\": \"675 Ponce de Leon Ave NE\",\n        \"address2\": \"Suite 5000\",\n        \"city\": \"Atlanta\",\n        \"country\": \"United States\",\n        \"country_code\": \"US\",\n        \"latitude\": 45.427408,\n        \"longitude\": -75.68903,\n        \"name\": \"Freddie Chimpenheimer\",\n        \"phone\": \"8675309\",\n        \"postal_code\": \"30308\",\n        \"province\": \"Georgia\",\n        \"province_code\": \"GA\"\n      },\n      \"campaign_id\": \"839488a60b\",\n      \"cart_id\": \"cart-123\",\n      \"cancelled_at_foreign\": \"2015-07-15T19:28:00Z\",\n      \"currency_code\": \"currency_code\",\n      \"customer\": {\n        \"address\": {\n          \"address1\": \"675 Ponce de Leon Ave NE\",\n          \"address2\": \"Suite 5000\",\n          \"city\": \"Atlanta\",\n          \"country\": \"United States\",\n          \"country_code\": \"US\",\n          \"postal_code\": \"30308\",\n          \"province\": \"Georgia\",\n          \"province_code\": \"GA\"\n        },\n        \"created_at\": \"2015-07-15T19:28:00Z\",\n        \"orders_count\": 4,\n        \"updated_at\": \"2015-07-15T19:28:00Z\"\n      },\n      \"discount_total\": 1.1,\n      \"financial_status\": \"financial_status\",\n      \"fulfillment_status\": \"fulfillment_status\",\n      \"id\": \"id\",\n      \"landing_site\": \"http://www.example.com?source=abc\",\n      \"lines\": [\n        {}\n      ],\n      \"order_total\": 1.1,\n      \"order_url\": \"order_url\",\n      \"outreach\": {\n        \"id\": \"839488a60b\",\n        \"name\": \"Freddie's Jokes\",\n        \"published_time\": \"2017-06-06T13:56:12Z\",\n        \"type\": \"regular\"\n      },\n      \"processed_at_foreign\": \"2015-07-15T19:28:00Z\",\n      \"promos\": [\n        {}\n      ],\n      \"shipping_address\": {\n        \"address1\": \"675 Ponce de Leon Ave NE\",\n        \"address2\": \"Suite 5000\",\n        \"city\": \"Atlanta\",\n        \"country\": \"United States\",\n        \"country_code\": \"US\",\n        \"latitude\": 45.427408,\n        \"longitude\": -75.68903,\n        \"name\": \"Freddie Chimpenheimer\",\n        \"phone\": \"8675309\",\n        \"postal_code\": \"30308\",\n        \"province\": \"Georgia\",\n        \"province_code\": \"GA\"\n      },\n      \"shipping_total\": 1.1,\n      \"store_id\": \"store_id\",\n      \"tax_total\": 1.1,\n      \"tracking_carrier\": \"tracking_carrier\",\n      \"tracking_code\": \"prec\",\n      \"tracking_number\": \"tracking_number\",\n      \"tracking_url\": \"tracking_url\",\n      \"updated_at_foreign\": \"2015-07-15T19:28:00Z\"\n    }\n  ],\n  \"total_items\": 1,\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"orders\": [\n    {\n      \"_links\": [\n        {}\n      ],\n      \"billing_address\": {\n        \"address1\": \"675 Ponce de Leon Ave NE\",\n        \"address2\": \"Suite 5000\",\n        \"city\": \"Atlanta\",\n        \"country\": \"United States\",\n        \"country_code\": \"US\",\n        \"latitude\": 45.427408,\n        \"longitude\": -75.68903,\n        \"name\": \"Freddie Chimpenheimer\",\n        \"phone\": \"8675309\",\n        \"postal_code\": \"30308\",\n        \"province\": \"Georgia\",\n        \"province_code\": \"GA\"\n      },\n      \"campaign_id\": \"839488a60b\",\n      \"cart_id\": \"cart-123\",\n      \"cancelled_at_foreign\": \"2015-07-15T19:28:00Z\",\n      \"currency_code\": \"currency_code\",\n      \"customer\": {\n        \"address\": {\n          \"address1\": \"675 Ponce de Leon Ave NE\",\n          \"address2\": \"Suite 5000\",\n          \"city\": \"Atlanta\",\n          \"country\": \"United States\",\n          \"country_code\": \"US\",\n          \"postal_code\": \"30308\",\n          \"province\": \"Georgia\",\n          \"province_code\": \"GA\"\n        },\n        \"created_at\": \"2015-07-15T19:28:00Z\",\n        \"orders_count\": 4,\n        \"updated_at\": \"2015-07-15T19:28:00Z\"\n      },\n      \"discount_total\": 1.1,\n      \"financial_status\": \"financial_status\",\n      \"fulfillment_status\": \"fulfillment_status\",\n      \"id\": \"id\",\n      \"landing_site\": \"http://www.example.com?source=abc\",\n      \"lines\": [\n        {}\n      ],\n      \"order_total\": 1.1,\n      \"order_url\": \"order_url\",\n      \"outreach\": {\n        \"id\": \"839488a60b\",\n        \"name\": \"Freddie's Jokes\",\n        \"published_time\": \"2017-06-06T13:56:12Z\",\n        \"type\": \"regular\"\n      },\n      \"processed_at_foreign\": \"2015-07-15T19:28:00Z\",\n      \"promos\": [\n        {}\n      ],\n      \"shipping_address\": {\n        \"address1\": \"675 Ponce de Leon Ave NE\",\n        \"address2\": \"Suite 5000\",\n        \"city\": \"Atlanta\",\n        \"country\": \"United States\",\n        \"country_code\": \"US\",\n        \"latitude\": 45.427408,\n        \"longitude\": -75.68903,\n        \"name\": \"Freddie Chimpenheimer\",\n        \"phone\": \"8675309\",\n        \"postal_code\": \"30308\",\n        \"province\": \"Georgia\",\n        \"province_code\": \"GA\"\n      },\n      \"shipping_total\": 1.1,\n      \"store_id\": \"store_id\",\n      \"tax_total\": 1.1,\n      \"tracking_carrier\": \"tracking_carrier\",\n      \"tracking_code\": \"prec\",\n      \"tracking_number\": \"tracking_number\",\n      \"tracking_url\": \"tracking_url\",\n      \"updated_at_foreign\": \"2015-07-15T19:28:00Z\"\n    }\n  ],\n  \"store_id\": \"store_id\",\n  \"total_items\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5153,7 +5626,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"canceled_at\": \"2024-01-15T09:30:00Z\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"has_segment\": true,\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"published_time\": \"2024-01-15T09:30:00Z\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_is_active\": true,\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"conversion_rate\": 1.1,\n    \"ecommerce\": {\n      \"average_order_revenue\": 1.1,\n      \"currency_code\": \"currency_code\",\n      \"total_revenue\": 1.1\n    },\n    \"engagements\": 1,\n    \"impressions\": 1.1,\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"proxy_excluded_open_rate\": 1.1,\n    \"proxy_excluded_opens\": 1,\n    \"proxy_excluded_unique_opens\": 1,\n    \"reach\": 1,\n    \"subscriber_clicks\": 1,\n    \"subscribes\": 1,\n    \"total_sent\": 1,\n    \"unique_opens\": 1,\n    \"unique_visits\": 1,\n    \"visits\": 1\n  },\n  \"show_report\": true,\n  \"start_time\": \"2024-01-15T09:30:00Z\",\n  \"status\": \"save\",\n  \"type\": \"regular\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"web_id\": 1,\n  \"email_source_name\": \"email_source_name\",\n  \"end_time\": \"2024-01-15T09:30:00Z\",\n  \"needs_attention\": true,\n  \"paused_at\": \"2024-01-15T09:30:00Z\",\n  \"thumbnail\": \"thumbnail\",\n  \"was_canceled_by_facebook\": true,\n  \"audience\": {\n    \"email_source\": {\n      \"is_segment\": true,\n      \"list_name\": \"list_name\",\n      \"name\": \"name\",\n      \"segment_type\": \"segment_type\",\n      \"type\": \"type\"\n    },\n    \"include_source_in_target\": true,\n    \"lookalike_country_code\": \"lookalike_country_code\",\n    \"source_type\": \"facebook\",\n    \"targeting_specs\": {\n      \"gender\": 1,\n      \"interests\": [\n        {}\n      ],\n      \"max_age\": 1,\n      \"min_age\": 1\n    },\n    \"type\": \"Custom Audience\"\n  },\n  \"budget\": {\n    \"currency_code\": \"USD\",\n    \"duration\": 86400,\n    \"total_amount\": 500\n  },\n  \"channel\": {\n    \"fb_placement_audience\": false,\n    \"fb_placement_feed\": true,\n    \"ig_placement_feed\": false\n  },\n  \"content\": {\n    \"attachments\": [\n      {}\n    ],\n    \"call_to_action\": \"call_to_action\",\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"link_url\": \"link_url\",\n    \"message\": \"message\",\n    \"title\": \"title\"\n  },\n  \"feedback\": {\n    \"audience\": \"audience\",\n    \"budget\": \"budget\",\n    \"compliance\": \"compliance\",\n    \"content\": \"content\"\n  },\n  \"has_audience\": true,\n  \"has_content\": true,\n  \"is_connected\": true,\n  \"site\": {\n    \"id\": 43,\n    \"name\": \"My Connected Site\",\n    \"url\": \"www.example.com\"\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"canceled_at\": \"2024-01-15T09:30:00Z\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"has_segment\": true,\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"published_time\": \"2024-01-15T09:30:00Z\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_is_active\": true,\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"conversion_rate\": 1.1,\n    \"ecommerce\": {\n      \"average_order_revenue\": 1.1,\n      \"currency_code\": \"currency_code\",\n      \"total_revenue\": 1.1\n    },\n    \"engagements\": 1,\n    \"impressions\": 1.1,\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"proxy_excluded_open_rate\": 1.1,\n    \"proxy_excluded_opens\": 1,\n    \"proxy_excluded_unique_opens\": 1,\n    \"reach\": 1,\n    \"subscriber_clicks\": 1,\n    \"subscribes\": 1,\n    \"total_sent\": 1,\n    \"unique_opens\": 1,\n    \"unique_visits\": 1,\n    \"visits\": 1\n  },\n  \"show_report\": true,\n  \"start_time\": \"2024-01-15T09:30:00Z\",\n  \"status\": \"save\",\n  \"type\": \"regular\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"web_id\": 1,\n  \"email_source_name\": \"email_source_name\",\n  \"end_time\": \"2024-01-15T09:30:00Z\",\n  \"needs_attention\": true,\n  \"paused_at\": \"2024-01-15T09:30:00Z\",\n  \"thumbnail\": \"thumbnail\",\n  \"was_canceled_by_facebook\": true,\n  \"audience\": {\n    \"email_source\": {\n      \"is_segment\": true,\n      \"list_name\": \"list_name\",\n      \"name\": \"name\",\n      \"segment_type\": \"segment_type\",\n      \"type\": \"type\"\n    },\n    \"include_source_in_target\": true,\n    \"lookalike_country_code\": \"lookalike_country_code\",\n    \"source_type\": \"facebook\",\n    \"targeting_specs\": {\n      \"gender\": 1,\n      \"interests\": [\n        {}\n      ],\n      \"max_age\": 1,\n      \"min_age\": 1\n    },\n    \"type\": \"Custom Audience\"\n  },\n  \"budget\": {\n    \"currency_code\": \"USD\",\n    \"duration\": 86400,\n    \"total_amount\": 500\n  },\n  \"channel\": {\n    \"fb_placement_audience\": false,\n    \"fb_placement_feed\": true,\n    \"ig_placement_feed\": false\n  },\n  \"content\": {\n    \"attachments\": [\n      {}\n    ],\n    \"call_to_action\": \"call_to_action\",\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"link_url\": \"link_url\",\n    \"message\": \"message\",\n    \"title\": \"title\"\n  },\n  \"feedback\": {\n    \"audience\": \"audience\",\n    \"budget\": \"budget\",\n    \"compliance\": \"compliance\",\n    \"content\": \"content\"\n  },\n  \"has_audience\": true,\n  \"has_content\": true,\n  \"is_connected\": true,\n  \"site\": {\n    \"id\": 43,\n    \"name\": \"My Connected Site\",\n    \"url\": \"www.example.com\"\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8545,7 +9018,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
+        "body": "{\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ],\n  \"ab_split_opts\": {\n    \"from_name_a\": \"from_name_a\",\n    \"from_name_b\": \"from_name_b\",\n    \"pick_winner\": \"opens\",\n    \"reply_email_a\": \"reply_email_a\",\n    \"reply_email_b\": \"reply_email_b\",\n    \"send_time_a\": \"2024-01-15T09:30:00Z\",\n    \"send_time_b\": \"2024-01-15T09:30:00Z\",\n    \"send_time_winner\": \"send_time_winner\",\n    \"split_size\": 1,\n    \"split_test\": \"subject\",\n    \"subject_a\": \"subject_a\",\n    \"subject_b\": \"subject_b\",\n    \"wait_time\": 1,\n    \"wait_units\": \"hours\"\n  },\n  \"archive_url\": \"archive_url\",\n  \"content_type\": \"content_type\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"delivery_status\": {\n    \"can_cancel\": true,\n    \"emails_canceled\": 1,\n    \"emails_sent\": 1,\n    \"enabled\": true,\n    \"status\": \"delivering\"\n  },\n  \"emails_sent\": 1,\n  \"id\": \"id\",\n  \"long_archive_url\": \"long_archive_url\",\n  \"needs_block_refresh\": true,\n  \"parent_campaign_id\": \"parent_campaign_id\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\",\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    }\n  },\n  \"report_summary\": {\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"ecommerce\": {\n      \"total_orders\": 1,\n      \"total_revenue\": 1.1,\n      \"total_spent\": 1.1\n    },\n    \"open_rate\": 1.1,\n    \"opens\": 1,\n    \"subscriber_clicks\": 1,\n    \"unique_opens\": 1\n  },\n  \"resendable\": true,\n  \"rss_opts\": {\n    \"constrain_rss_img\": true,\n    \"feed_url\": \"feed_url\",\n    \"frequency\": \"daily\",\n    \"last_sent\": \"2024-01-15T09:30:00Z\",\n    \"schedule\": {\n      \"hour\": 1,\n      \"monthly_send_date\": 1.1,\n      \"weekly_send_day\": \"sunday\"\n    }\n  },\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"settings\": {\n    \"authenticate\": true,\n    \"auto_fb_post\": [\n      \"auto_fb_post\"\n    ],\n    \"auto_footer\": true,\n    \"auto_tweet\": true,\n    \"drag_and_drop\": true,\n    \"fb_comments\": true,\n    \"folder_id\": \"folder_id\",\n    \"from_name\": \"from_name\",\n    \"inline_css\": true,\n    \"preview_text\": \"preview_text\",\n    \"reply_to\": \"reply_to\",\n    \"subject_line\": \"subject_line\",\n    \"template_id\": 1,\n    \"timewarp\": true,\n    \"title\": \"title\",\n    \"to_name\": \"to_name\",\n    \"use_conversation\": true\n  },\n  \"social_card\": {\n    \"description\": \"description\",\n    \"image_url\": \"image_url\",\n    \"title\": \"title\"\n  },\n  \"status\": \"save\",\n  \"tracking\": {\n    \"capsule\": {\n      \"notes\": true\n    },\n    \"clicktale\": \"clicktale\",\n    \"ecomm360\": true,\n    \"goal_tracking\": true,\n    \"google_analytics\": \"google_analytics\",\n    \"html_clicks\": true,\n    \"opens\": true,\n    \"salesforce\": {\n      \"campaign\": true,\n      \"notes\": true\n    },\n    \"text_clicks\": true\n  },\n  \"type\": \"regular\",\n  \"variate_settings\": {\n    \"combinations\": [\n      {}\n    ],\n    \"contents\": [\n      \"contents\"\n    ],\n    \"from_names\": [\n      \"from_names\"\n    ],\n    \"reply_to_addresses\": [\n      \"reply_to_addresses\"\n    ],\n    \"send_times\": [\n      \"2024-01-15T09:30:00Z\"\n    ],\n    \"subject_lines\": [\n      \"subject_lines\"\n    ],\n    \"test_size\": 1,\n    \"wait_time\": 1,\n    \"winner_criteria\": \"opens\",\n    \"winning_campaign_id\": \"winning_campaign_id\",\n    \"winning_combination_id\": \"winning_combination_id\"\n  },\n  \"web_id\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8755,7 +9228,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"canceled_at\": \"2024-01-15T09:30:00Z\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"has_segment\": true,\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"published_time\": \"2024-01-15T09:30:00Z\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_is_active\": true,\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"average_daily_budget\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"average_order_amount\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"comments\": 1,\n    \"cost_per_click\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"ecommerce\": {\n      \"currency_code\": \"currency_code\",\n      \"total_revenue\": 1.1\n    },\n    \"extended_at\": {\n      \"datetime\": \"datetime\",\n      \"timezone\": \"timezone\"\n    },\n    \"first_time_buyers\": 1,\n    \"has_extended_ad_duration\": true,\n    \"impressions\": 1,\n    \"likes\": 1,\n    \"reach\": 1,\n    \"return_on_investment\": 1.1,\n    \"shares\": 1,\n    \"total_orders\": 1,\n    \"total_products_sold\": 1,\n    \"unique_clicks\": 1\n  },\n  \"show_report\": true,\n  \"start_time\": \"2024-01-15T09:30:00Z\",\n  \"status\": \"save\",\n  \"type\": \"regular\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"web_id\": 1,\n  \"email_source_name\": \"email_source_name\",\n  \"end_time\": \"2024-01-15T09:30:00Z\",\n  \"needs_attention\": true,\n  \"paused_at\": \"2024-01-15T09:30:00Z\",\n  \"thumbnail\": \"thumbnail\",\n  \"was_canceled_by_facebook\": true,\n  \"audience\": {\n    \"email_source\": {\n      \"is_segment\": true,\n      \"list_name\": \"list_name\",\n      \"name\": \"name\",\n      \"segment_type\": \"segment_type\",\n      \"type\": \"type\"\n    },\n    \"include_source_in_target\": true,\n    \"lookalike_country_code\": \"lookalike_country_code\",\n    \"source_type\": \"facebook\",\n    \"targeting_specs\": {\n      \"gender\": 1,\n      \"interests\": [\n        {}\n      ],\n      \"max_age\": 1,\n      \"min_age\": 1\n    },\n    \"type\": \"Custom Audience\"\n  },\n  \"audience_activity\": {\n    \"clicks\": [\n      {}\n    ],\n    \"impressions\": [\n      {}\n    ],\n    \"revenue\": [\n      {}\n    ]\n  },\n  \"budget\": {\n    \"currency_code\": \"USD\",\n    \"duration\": 86400,\n    \"total_amount\": 500\n  },\n  \"channel\": {\n    \"fb_placement_audience\": false,\n    \"fb_placement_feed\": true,\n    \"ig_placement_feed\": false\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"canceled_at\": \"2024-01-15T09:30:00Z\",\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"has_segment\": true,\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"published_time\": \"2024-01-15T09:30:00Z\",\n  \"recipients\": {\n    \"list_id\": \"list_id\",\n    \"list_is_active\": true,\n    \"list_name\": \"list_name\",\n    \"recipient_count\": 1,\n    \"segment_opts\": {\n      \"conditions\": [\n        {\n          \"value\": \"any\",\n          \"condition_type\": \"Aim\"\n        }\n      ],\n      \"match\": \"any\",\n      \"prebuilt_segment_id\": \"subscribers-female\",\n      \"saved_segment_id\": 1\n    },\n    \"segments\": {\n      \"excluded\": [\n        {}\n      ],\n      \"targets\": [\n        {}\n      ]\n    },\n    \"segment_text\": \"segment_text\"\n  },\n  \"report_summary\": {\n    \"average_daily_budget\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"average_order_amount\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"click_rate\": 1.1,\n    \"clicks\": 1,\n    \"comments\": 1,\n    \"cost_per_click\": {\n      \"amount\": 1.1,\n      \"currency_code\": \"currency_code\"\n    },\n    \"ecommerce\": {\n      \"currency_code\": \"currency_code\",\n      \"total_revenue\": 1.1\n    },\n    \"extended_at\": {\n      \"datetime\": \"datetime\",\n      \"timezone\": \"timezone\"\n    },\n    \"first_time_buyers\": 1,\n    \"has_extended_ad_duration\": true,\n    \"impressions\": 1,\n    \"likes\": 1,\n    \"reach\": 1,\n    \"return_on_investment\": 1.1,\n    \"shares\": 1,\n    \"total_orders\": 1,\n    \"total_products_sold\": 1,\n    \"unique_clicks\": 1\n  },\n  \"show_report\": true,\n  \"start_time\": \"2024-01-15T09:30:00Z\",\n  \"status\": \"save\",\n  \"type\": \"regular\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"web_id\": 1,\n  \"email_source_name\": \"email_source_name\",\n  \"end_time\": \"2024-01-15T09:30:00Z\",\n  \"needs_attention\": true,\n  \"paused_at\": \"2024-01-15T09:30:00Z\",\n  \"thumbnail\": \"thumbnail\",\n  \"was_canceled_by_facebook\": true,\n  \"audience\": {\n    \"email_source\": {\n      \"is_segment\": true,\n      \"list_name\": \"list_name\",\n      \"name\": \"name\",\n      \"segment_type\": \"segment_type\",\n      \"type\": \"type\"\n    },\n    \"include_source_in_target\": true,\n    \"lookalike_country_code\": \"lookalike_country_code\",\n    \"source_type\": \"facebook\",\n    \"targeting_specs\": {\n      \"gender\": 1,\n      \"interests\": [\n        {}\n      ],\n      \"max_age\": 1,\n      \"min_age\": 1\n    },\n    \"type\": \"Custom Audience\"\n  },\n  \"audience_activity\": {\n    \"clicks\": [\n      {}\n    ],\n    \"impressions\": [\n      {}\n    ],\n    \"revenue\": [\n      {}\n    ]\n  },\n  \"budget\": {\n    \"currency_code\": \"USD\",\n    \"duration\": 86400,\n    \"total_amount\": 500\n  },\n  \"channel\": {\n    \"fb_placement_audience\": false,\n    \"fb_placement_feed\": true,\n    \"ig_placement_feed\": false\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10036,7 +10509,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"campaign_segments\": {\n    \"inclusions\": [\n      {}\n    ],\n    \"exclusions\": [\n      {}\n    ]\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10072,7 +10545,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"campaign_segments\": {\n    \"inclusions\": [\n      {}\n    ],\n    \"exclusions\": [\n      {}\n    ]\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10144,7 +10617,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"web_id\": \"web_id\",\n  \"name\": \"name\",\n  \"status\": \"status\",\n  \"channel\": \"channel\",\n  \"list_id\": 1,\n  \"recipient_count\": 1,\n  \"create_time\": \"2024-01-15T09:30:00Z\",\n  \"send_time\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"expire_time\": \"2024-01-15T09:30:00Z\",\n  \"is_send_now\": true,\n  \"folder_id\": \"folder_id\",\n  \"segments\": [\n    1\n  ],\n  \"excluded_segments\": [\n    1\n  ],\n  \"campaign_segments\": {\n    \"inclusions\": [\n      {}\n    ],\n    \"exclusions\": [\n      {}\n    ]\n  },\n  \"_links\": [\n    {\n      \"href\": \"href\",\n      \"method\": \"GET\",\n      \"rel\": \"rel\",\n      \"schema\": \"schema\",\n      \"targetSchema\": \"targetSchema\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10929,6 +11402,6 @@
     }
   ],
   "meta": {
-    "total": 297
+    "total": 310
   }
 }

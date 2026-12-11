@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -26,10 +42,12 @@ type CreateAccountExportsRequest struct {
 }
 
 func (c *CreateAccountExportsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetIncludeStages sets the IncludeStages field and marks it as non-optional;
@@ -47,12 +65,18 @@ func (c *CreateAccountExportsRequest) SetSinceTimestamp(sinceTimestamp *time.Tim
 }
 
 func (c *CreateAccountExportsRequest) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateAccountExportsRequest
-	var body unmarshaler
+	type embed CreateAccountExportsRequest
+	var body = struct {
+		embed
+		SinceTimestamp *internal.DateTime `json:"since_timestamp,omitempty"`
+	}{
+		embed: embed(*c),
+	}
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateAccountExportsRequest(body)
+	*c = CreateAccountExportsRequest(body.embed)
+	c.SinceTimestamp = body.SinceTimestamp.TimePtr()
 	return nil
 }
 
@@ -88,10 +112,12 @@ type GetAccountExportsRequest struct {
 }
 
 func (g *GetAccountExportsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetExportID sets the ExportID field and marks it as non-optional;
@@ -137,10 +163,12 @@ type ListAccountExportsRequest struct {
 }
 
 func (l *ListAccountExportsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -205,7 +233,6 @@ func (c CreateAccountExportsRequestIncludeStagesItem) Ptr() *CreateAccountExport
 	return &c
 }
 
-// An account export.
 var (
 	createAccountExportsResponseFieldLinks       = big.NewInt(1 << 0)
 	createAccountExportsResponseFieldDownloadURL = big.NewInt(1 << 1)
@@ -215,6 +242,7 @@ var (
 	createAccountExportsResponseFieldStarted     = big.NewInt(1 << 5)
 )
 
+// An account export.
 type CreateAccountExportsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CreateAccountExportsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -286,10 +314,12 @@ func (c *CreateAccountExportsResponse) GetExtraProperties() map[string]interface
 }
 
 func (c *CreateAccountExportsResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -388,7 +418,6 @@ func (c *CreateAccountExportsResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	createAccountExportsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	createAccountExportsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -397,6 +426,7 @@ var (
 	createAccountExportsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CreateAccountExportsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -459,10 +489,12 @@ func (c *CreateAccountExportsResponseLinksItem) GetExtraProperties() map[string]
 }
 
 func (c *CreateAccountExportsResponseLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -580,7 +612,6 @@ func (c CreateAccountExportsResponseLinksItemMethod) Ptr() *CreateAccountExports
 	return &c
 }
 
-// An account export.
 var (
 	getAccountExportsResponseFieldLinks       = big.NewInt(1 << 0)
 	getAccountExportsResponseFieldDownloadURL = big.NewInt(1 << 1)
@@ -590,6 +621,7 @@ var (
 	getAccountExportsResponseFieldStarted     = big.NewInt(1 << 5)
 )
 
+// An account export.
 type GetAccountExportsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*GetAccountExportsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -661,10 +693,12 @@ func (g *GetAccountExportsResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (g *GetAccountExportsResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -763,7 +797,6 @@ func (g *GetAccountExportsResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getAccountExportsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getAccountExportsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -772,6 +805,7 @@ var (
 	getAccountExportsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetAccountExportsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -834,10 +868,12 @@ func (g *GetAccountExportsResponseLinksItem) GetExtraProperties() map[string]int
 }
 
 func (g *GetAccountExportsResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -955,13 +991,13 @@ func (g GetAccountExportsResponseLinksItemMethod) Ptr() *GetAccountExportsRespon
 	return &g
 }
 
-// An array of objects, each representing an account export.
 var (
 	listAccountExportsResponseFieldLinks      = big.NewInt(1 << 0)
 	listAccountExportsResponseFieldExports    = big.NewInt(1 << 1)
 	listAccountExportsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// An array of objects, each representing an account export.
 type ListAccountExportsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListAccountExportsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1006,10 +1042,12 @@ func (l *ListAccountExportsResponse) GetExtraProperties() map[string]interface{}
 }
 
 func (l *ListAccountExportsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1075,7 +1113,6 @@ func (l *ListAccountExportsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// An account export.
 var (
 	listAccountExportsResponseExportsItemFieldLinks       = big.NewInt(1 << 0)
 	listAccountExportsResponseExportsItemFieldDownloadURL = big.NewInt(1 << 1)
@@ -1085,6 +1122,7 @@ var (
 	listAccountExportsResponseExportsItemFieldStarted     = big.NewInt(1 << 5)
 )
 
+// An account export.
 type ListAccountExportsResponseExportsItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListAccountExportsResponseExportsItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1156,10 +1194,12 @@ func (l *ListAccountExportsResponseExportsItem) GetExtraProperties() map[string]
 }
 
 func (l *ListAccountExportsResponseExportsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1258,7 +1298,6 @@ func (l *ListAccountExportsResponseExportsItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listAccountExportsResponseExportsItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listAccountExportsResponseExportsItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1267,6 +1306,7 @@ var (
 	listAccountExportsResponseExportsItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListAccountExportsResponseExportsItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1329,10 +1369,12 @@ func (l *ListAccountExportsResponseExportsItemLinksItem) GetExtraProperties() ma
 }
 
 func (l *ListAccountExportsResponseExportsItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1450,7 +1492,6 @@ func (l ListAccountExportsResponseExportsItemLinksItemMethod) Ptr() *ListAccount
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listAccountExportsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listAccountExportsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1459,6 +1500,7 @@ var (
 	listAccountExportsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListAccountExportsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1521,10 +1563,12 @@ func (l *ListAccountExportsResponseLinksItem) GetExtraProperties() map[string]in
 }
 
 func (l *ListAccountExportsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;

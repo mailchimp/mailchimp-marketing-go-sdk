@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -27,7 +43,7 @@ type CreateAudienceContactRequest struct {
 	AudienceID string `json:"-" url:"-"`
 	// Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
 	MergeFieldValidationMode *CreateAudienceContactRequestMergeFieldValidationMode `json:"-" url:"merge_field_validation_mode,omitempty"`
-	// Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+	// Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
 	DataMode     *CreateAudienceContactRequestDataMode     `json:"-" url:"data_mode,omitempty"`
 	EmailChannel *CreateAudienceContactRequestEmailChannel `json:"email_channel,omitempty" url:"-"`
 	// The contact's detected language.
@@ -45,10 +61,12 @@ type CreateAudienceContactRequest struct {
 }
 
 func (c *CreateAudienceContactRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -136,6 +154,44 @@ func (c *CreateAudienceContactRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	deleteAudienceContactRequestFieldAudienceID = big.NewInt(1 << 0)
+	deleteAudienceContactRequestFieldContactID  = big.NewInt(1 << 1)
+)
+
+type DeleteAudienceContactRequest struct {
+	// The unique ID for the audience.
+	AudienceID string `json:"-" url:"-"`
+	// A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+	ContactID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteAudienceContactRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetAudienceID sets the AudienceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteAudienceContactRequest) SetAudienceID(audienceID string) {
+	d.AudienceID = audienceID
+	d.require(deleteAudienceContactRequestFieldAudienceID)
+}
+
+// SetContactID sets the ContactID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteAudienceContactRequest) SetContactID(contactID string) {
+	d.ContactID = contactID
+	d.require(deleteAudienceContactRequestFieldContactID)
+}
+
+var (
 	getAudienceContactRequestFieldAudienceID    = big.NewInt(1 << 0)
 	getAudienceContactRequestFieldContactID     = big.NewInt(1 << 1)
 	getAudienceContactRequestFieldFields        = big.NewInt(1 << 2)
@@ -157,10 +213,12 @@ type GetAudienceContactRequest struct {
 }
 
 func (g *GetAudienceContactRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -234,10 +292,12 @@ type GetAudienceContactListRequest struct {
 }
 
 func (g *GetAudienceContactListRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -336,7 +396,7 @@ type PatchAudienceContactRequest struct {
 	ContactID string `json:"-" url:"-"`
 	// Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
 	MergeFieldValidationMode *PatchAudienceContactRequestMergeFieldValidationMode `json:"-" url:"merge_field_validation_mode,omitempty"`
-	// Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+	// Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
 	DataMode     *PatchAudienceContactRequestDataMode     `json:"-" url:"data_mode,omitempty"`
 	EmailChannel *PatchAudienceContactRequestEmailChannel `json:"email_channel,omitempty" url:"-"`
 	// The contact's detected language.
@@ -352,10 +412,12 @@ type PatchAudienceContactRequest struct {
 }
 
 func (p *PatchAudienceContactRequest) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -458,10 +520,12 @@ type PostAudiencesContactsActionsArchiveRequest struct {
 }
 
 func (p *PostAudiencesContactsActionsArchiveRequest) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -494,10 +558,12 @@ type PostAudiencesContactsActionsForgetRequest struct {
 }
 
 func (p *PostAudiencesContactsActionsForgetRequest) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -514,7 +580,6 @@ func (p *PostAudiencesContactsActionsForgetRequest) SetContactID(contactID strin
 	p.require(postAudiencesContactsActionsForgetRequestFieldContactID)
 }
 
-// An instance of a contact.
 var (
 	audiencesContactFieldAudienceID    = big.NewInt(1 << 0)
 	audiencesContactFieldCreatedAt     = big.NewInt(1 << 1)
@@ -529,6 +594,7 @@ var (
 	audiencesContactFieldTags          = big.NewInt(1 << 10)
 )
 
+// An instance of a contact.
 type AudiencesContact struct {
 	// The unique ID for the audience.
 	AudienceID *string `json:"audience_id,omitempty" url:"audience_id,omitempty"`
@@ -643,10 +709,12 @@ func (a *AudiencesContact) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AudiencesContact) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetAudienceID sets the AudienceID field and marks it as non-optional;
@@ -850,10 +918,12 @@ func (a *AudiencesContactEmailChannel) GetExtraProperties() map[string]interface
 }
 
 func (a *AudiencesContactEmailChannel) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetEffectiveSubscriptionStatus sets the EffectiveSubscriptionStatus field and marks it as non-optional;
@@ -933,11 +1003,11 @@ func (a *AudiencesContactEmailChannel) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// A computation performed by the Mailchimp platform, triggered whenever any of its inputs change. Some inputs are controlled by API users, while others are tracked internally by the platform. Computation is based on: audience opt-in configuration (single vs. double opt-in), marketing consent status, and deliverability status (an internal state for a contact, maintained by Mailchimp for a specific marketing channel instance). This new API field is distinct from how contacts are displayed in the UI. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	audiencesContactEmailChannelEffectiveSubscriptionStatusFieldValue = big.NewInt(1 << 0)
 )
 
+// A computation performed by the Mailchimp platform, triggered whenever any of its inputs change. Some inputs are controlled by API users, while others are tracked internally by the platform. Computation is based on: audience opt-in configuration (single vs. double opt-in), marketing consent status, and deliverability status (an internal state for a contact, maintained by Mailchimp for a specific marketing channel instance). This new API field is distinct from how contacts are displayed in the UI. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type AudiencesContactEmailChannelEffectiveSubscriptionStatus struct {
 	Value *AudiencesContactEmailChannelEffectiveSubscriptionStatusValue `json:"value,omitempty" url:"value,omitempty"`
 
@@ -963,10 +1033,12 @@ func (a *AudiencesContactEmailChannelEffectiveSubscriptionStatus) GetExtraProper
 }
 
 func (a *AudiencesContactEmailChannelEffectiveSubscriptionStatus) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetValue sets the Value field and marks it as non-optional;
@@ -1046,13 +1118,13 @@ func (a AudiencesContactEmailChannelEffectiveSubscriptionStatusValue) Ptr() *Aud
 	return &a
 }
 
-// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	audiencesContactEmailChannelMarketingConsentFieldSource     = big.NewInt(1 << 0)
 	audiencesContactEmailChannelMarketingConsentFieldStatus     = big.NewInt(1 << 1)
 	audiencesContactEmailChannelMarketingConsentFieldCapturedAt = big.NewInt(1 << 2)
 )
 
+// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type AudiencesContactEmailChannelMarketingConsent struct {
 	// The source from which the parent's entity was created.
 	Source *AudiencesContactEmailChannelMarketingConsentSource `json:"source,omitempty" url:"source,omitempty"`
@@ -1096,10 +1168,12 @@ func (a *AudiencesContactEmailChannelMarketingConsent) GetExtraProperties() map[
 }
 
 func (a *AudiencesContactEmailChannelMarketingConsent) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -1173,11 +1247,11 @@ func (a *AudiencesContactEmailChannelMarketingConsent) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The source from which the parent's entity was created.
 var (
 	audiencesContactEmailChannelMarketingConsentSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type AudiencesContactEmailChannelMarketingConsentSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -1204,10 +1278,12 @@ func (a *AudiencesContactEmailChannelMarketingConsentSource) GetExtraProperties(
 }
 
 func (a *AudiencesContactEmailChannelMarketingConsentSource) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -1287,11 +1363,11 @@ func (a AudiencesContactEmailChannelMarketingConsentStatus) Ptr() *AudiencesCont
 	return &a
 }
 
-// The source from which the parent's entity was created.
 var (
 	audiencesContactEmailChannelSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type AudiencesContactEmailChannelSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -1318,10 +1394,12 @@ func (a *AudiencesContactEmailChannelSource) GetExtraProperties() map[string]int
 }
 
 func (a *AudiencesContactEmailChannelSource) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -1580,11 +1658,13 @@ func (a *AudiencesContactMergeFieldsValue) GetDouble() float64 {
 }
 
 func (a *AudiencesContactMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueAudiencesContactMergeFieldsValueAddr1 := new(AudiencesContactMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueAudiencesContactMergeFieldsValueAddr1); err == nil {
-		a.typ = "AudiencesContactMergeFieldsValueAddr1"
-		a.AudiencesContactMergeFieldsValueAddr1 = valueAudiencesContactMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueAudiencesContactMergeFieldsValueAddr1 := new(AudiencesContactMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueAudiencesContactMergeFieldsValueAddr1); err == nil {
+			a.typ = "AudiencesContactMergeFieldsValueAddr1"
+			a.AudiencesContactMergeFieldsValueAddr1 = valueAudiencesContactMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -1596,6 +1676,20 @@ func (a *AudiencesContactMergeFieldsValue) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		a.typ = "Double"
 		a.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueAudiencesContactMergeFieldsValueAddr1 := new(AudiencesContactMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueAudiencesContactMergeFieldsValueAddr1); err == nil {
+			a.typ = "AudiencesContactMergeFieldsValueAddr1"
+			a.AudiencesContactMergeFieldsValueAddr1 = valueAudiencesContactMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueAudiencesContactMergeFieldsValueAddr1 := new(AudiencesContactMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueAudiencesContactMergeFieldsValueAddr1); err == nil {
+		a.typ = "AudiencesContactMergeFieldsValueAddr1"
+		a.AudiencesContactMergeFieldsValueAddr1 = valueAudiencesContactMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
@@ -1707,10 +1801,12 @@ func (a *AudiencesContactMergeFieldsValueAddr1) GetExtraProperties() map[string]
 }
 
 func (a *AudiencesContactMergeFieldsValueAddr1) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -1867,10 +1963,12 @@ func (a *AudiencesContactSmsChannel) GetExtraProperties() map[string]interface{}
 }
 
 func (a *AudiencesContactSmsChannel) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetEffectiveSubscriptionStatus sets the EffectiveSubscriptionStatus field and marks it as non-optional;
@@ -1950,11 +2048,11 @@ func (a *AudiencesContactSmsChannel) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// A computation performed by the Mailchimp platform, triggered whenever any of its inputs change. Some inputs are controlled by API users, while others are tracked internally by the platform. Computation is based on: audience opt-in configuration (single vs. double opt-in), marketing consent status, and deliverability status (an internal state for a contact, maintained by Mailchimp for a specific marketing channel instance). This new API field is distinct from how contacts are displayed in the UI. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	audiencesContactSmsChannelEffectiveSubscriptionStatusFieldValue = big.NewInt(1 << 0)
 )
 
+// A computation performed by the Mailchimp platform, triggered whenever any of its inputs change. Some inputs are controlled by API users, while others are tracked internally by the platform. Computation is based on: audience opt-in configuration (single vs. double opt-in), marketing consent status, and deliverability status (an internal state for a contact, maintained by Mailchimp for a specific marketing channel instance). This new API field is distinct from how contacts are displayed in the UI. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type AudiencesContactSmsChannelEffectiveSubscriptionStatus struct {
 	Value *AudiencesContactSmsChannelEffectiveSubscriptionStatusValue `json:"value,omitempty" url:"value,omitempty"`
 
@@ -1980,10 +2078,12 @@ func (a *AudiencesContactSmsChannelEffectiveSubscriptionStatus) GetExtraProperti
 }
 
 func (a *AudiencesContactSmsChannelEffectiveSubscriptionStatus) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetValue sets the Value field and marks it as non-optional;
@@ -2063,13 +2163,13 @@ func (a AudiencesContactSmsChannelEffectiveSubscriptionStatusValue) Ptr() *Audie
 	return &a
 }
 
-// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	audiencesContactSmsChannelMarketingConsentFieldSource     = big.NewInt(1 << 0)
 	audiencesContactSmsChannelMarketingConsentFieldStatus     = big.NewInt(1 << 1)
 	audiencesContactSmsChannelMarketingConsentFieldCapturedAt = big.NewInt(1 << 2)
 )
 
+// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type AudiencesContactSmsChannelMarketingConsent struct {
 	// The source from which the parent's entity was created.
 	Source *AudiencesContactSmsChannelMarketingConsentSource `json:"source,omitempty" url:"source,omitempty"`
@@ -2114,10 +2214,12 @@ func (a *AudiencesContactSmsChannelMarketingConsent) GetExtraProperties() map[st
 }
 
 func (a *AudiencesContactSmsChannelMarketingConsent) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -2191,11 +2293,11 @@ func (a *AudiencesContactSmsChannelMarketingConsent) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The source from which the parent's entity was created.
 var (
 	audiencesContactSmsChannelMarketingConsentSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type AudiencesContactSmsChannelMarketingConsentSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -2222,10 +2324,12 @@ func (a *AudiencesContactSmsChannelMarketingConsentSource) GetExtraProperties() 
 }
 
 func (a *AudiencesContactSmsChannelMarketingConsentSource) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -2306,11 +2410,11 @@ func (a AudiencesContactSmsChannelMarketingConsentStatus) Ptr() *AudiencesContac
 	return &a
 }
 
-// The source from which the parent's entity was created.
 var (
 	audiencesContactSmsChannelSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type AudiencesContactSmsChannelSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -2337,10 +2441,12 @@ func (a *AudiencesContactSmsChannelSource) GetExtraProperties() map[string]inter
 }
 
 func (a *AudiencesContactSmsChannelSource) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -2392,11 +2498,11 @@ func (a *AudiencesContactSmsChannelSource) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The source from which the parent's entity was created.
 var (
 	audiencesContactSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type AudiencesContactSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -2423,10 +2529,12 @@ func (a *AudiencesContactSource) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AudiencesContactSource) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -2563,10 +2671,12 @@ func (c *CreateAudienceContactRequestEmailChannel) GetExtraProperties() map[stri
 }
 
 func (c *CreateAudienceContactRequestEmailChannel) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetEmail sets the Email field and marks it as non-optional;
@@ -2625,11 +2735,11 @@ func (c *CreateAudienceContactRequestEmailChannel) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	createAudienceContactRequestEmailChannelMarketingConsentFieldStatus = big.NewInt(1 << 0)
 )
 
+// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type CreateAudienceContactRequestEmailChannelMarketingConsent struct {
 	// Status of a contacts Marketing Consent
 	Status *CreateAudienceContactRequestEmailChannelMarketingConsentStatus `json:"status,omitempty" url:"status,omitempty"`
@@ -2656,10 +2766,12 @@ func (c *CreateAudienceContactRequestEmailChannelMarketingConsent) GetExtraPrope
 }
 
 func (c *CreateAudienceContactRequestEmailChannelMarketingConsent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
@@ -2793,11 +2905,13 @@ func (c *CreateAudienceContactRequestMergeFieldsValue) GetDouble() float64 {
 }
 
 func (c *CreateAudienceContactRequestMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valueCreateAudienceContactRequestMergeFieldsValueAddr1 := new(CreateAudienceContactRequestMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valueCreateAudienceContactRequestMergeFieldsValueAddr1); err == nil {
-		c.typ = "CreateAudienceContactRequestMergeFieldsValueAddr1"
-		c.CreateAudienceContactRequestMergeFieldsValueAddr1 = valueCreateAudienceContactRequestMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valueCreateAudienceContactRequestMergeFieldsValueAddr1 := new(CreateAudienceContactRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueCreateAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+			c.typ = "CreateAudienceContactRequestMergeFieldsValueAddr1"
+			c.CreateAudienceContactRequestMergeFieldsValueAddr1 = valueCreateAudienceContactRequestMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -2809,6 +2923,20 @@ func (c *CreateAudienceContactRequestMergeFieldsValue) UnmarshalJSON(data []byte
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		c.typ = "Double"
 		c.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valueCreateAudienceContactRequestMergeFieldsValueAddr1 := new(CreateAudienceContactRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valueCreateAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+			c.typ = "CreateAudienceContactRequestMergeFieldsValueAddr1"
+			c.CreateAudienceContactRequestMergeFieldsValueAddr1 = valueCreateAudienceContactRequestMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valueCreateAudienceContactRequestMergeFieldsValueAddr1 := new(CreateAudienceContactRequestMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valueCreateAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+		c.typ = "CreateAudienceContactRequestMergeFieldsValueAddr1"
+		c.CreateAudienceContactRequestMergeFieldsValueAddr1 = valueCreateAudienceContactRequestMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
@@ -2920,10 +3048,12 @@ func (c *CreateAudienceContactRequestMergeFieldsValueAddr1) GetExtraProperties()
 }
 
 func (c *CreateAudienceContactRequestMergeFieldsValueAddr1) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -3050,10 +3180,12 @@ func (c *CreateAudienceContactRequestSmsChannel) GetExtraProperties() map[string
 }
 
 func (c *CreateAudienceContactRequestSmsChannel) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetMarketingConsent sets the MarketingConsent field and marks it as non-optional;
@@ -3112,13 +3244,13 @@ func (c *CreateAudienceContactRequestSmsChannel) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	createAudienceContactRequestSmsChannelMarketingConsentFieldSource     = big.NewInt(1 << 0)
 	createAudienceContactRequestSmsChannelMarketingConsentFieldStatus     = big.NewInt(1 << 1)
 	createAudienceContactRequestSmsChannelMarketingConsentFieldCapturedAt = big.NewInt(1 << 2)
 )
 
+// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type CreateAudienceContactRequestSmsChannelMarketingConsent struct {
 	// The source from which the parent's entity was created.
 	Source *CreateAudienceContactRequestSmsChannelMarketingConsentSource `json:"source,omitempty" url:"source,omitempty"`
@@ -3163,10 +3295,12 @@ func (c *CreateAudienceContactRequestSmsChannelMarketingConsent) GetExtraPropert
 }
 
 func (c *CreateAudienceContactRequestSmsChannelMarketingConsent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -3240,11 +3374,11 @@ func (c *CreateAudienceContactRequestSmsChannelMarketingConsent) String() string
 	return fmt.Sprintf("%#v", c)
 }
 
-// The source from which the parent's entity was created.
 var (
 	createAudienceContactRequestSmsChannelMarketingConsentSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type CreateAudienceContactRequestSmsChannelMarketingConsentSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -3271,10 +3405,12 @@ func (c *CreateAudienceContactRequestSmsChannelMarketingConsentSource) GetExtraP
 }
 
 func (c *CreateAudienceContactRequestSmsChannelMarketingConsentSource) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -3380,6 +3516,22 @@ func (c *CreateAudienceContactRequestTagsItem) UnmarshalJSON(data []byte) error 
 		c.String = valueString
 		return nil
 	}
+	if internal.MatchesObjectKeys(data, []string{"name", "status"}, []string{"name", "status"}) {
+		valueCreateAudienceContactRequestTagsItemName := new(CreateAudienceContactRequestTagsItemName)
+		if err := json.Unmarshal(data, &valueCreateAudienceContactRequestTagsItemName); err == nil {
+			c.typ = "CreateAudienceContactRequestTagsItemName"
+			c.CreateAudienceContactRequestTagsItemName = valueCreateAudienceContactRequestTagsItemName
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"name", "status"}) {
+		valueCreateAudienceContactRequestTagsItemName := new(CreateAudienceContactRequestTagsItemName)
+		if err := json.Unmarshal(data, &valueCreateAudienceContactRequestTagsItemName); err == nil {
+			c.typ = "CreateAudienceContactRequestTagsItemName"
+			c.CreateAudienceContactRequestTagsItemName = valueCreateAudienceContactRequestTagsItemName
+			return nil
+		}
+	}
 	valueCreateAudienceContactRequestTagsItemName := new(CreateAudienceContactRequestTagsItemName)
 	if err := json.Unmarshal(data, &valueCreateAudienceContactRequestTagsItemName); err == nil {
 		c.typ = "CreateAudienceContactRequestTagsItemName"
@@ -3452,10 +3604,12 @@ func (c *CreateAudienceContactRequestTagsItemName) GetExtraProperties() map[stri
 }
 
 func (c *CreateAudienceContactRequestTagsItemName) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -3580,13 +3734,13 @@ func (g GetAudienceContactListRequestSortField) Ptr() *GetAudienceContactListReq
 	return &g
 }
 
-// An array of objects, each representing a contact record.
 var (
 	getAudienceContactListResponseFieldContacts   = big.NewInt(1 << 0)
 	getAudienceContactListResponseFieldNextCursor = big.NewInt(1 << 1)
 	getAudienceContactListResponseFieldLinks      = big.NewInt(1 << 2)
 )
 
+// An array of objects, each representing a contact record.
 type GetAudienceContactListResponse struct {
 	// An array of objects, each representing a contact record.
 	Contacts []*AudiencesContact `json:"contacts,omitempty" url:"contacts,omitempty"`
@@ -3631,10 +3785,12 @@ func (g *GetAudienceContactListResponse) GetExtraProperties() map[string]interfa
 }
 
 func (g *GetAudienceContactListResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetContacts sets the Contacts field and marks it as non-optional;
@@ -3700,7 +3856,6 @@ func (g *GetAudienceContactListResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	getAudienceContactListResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	getAudienceContactListResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -3709,6 +3864,7 @@ var (
 	getAudienceContactListResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type GetAudienceContactListResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -3771,10 +3927,12 @@ func (g *GetAudienceContactListResponseLinksItem) GetExtraProperties() map[strin
 }
 
 func (g *GetAudienceContactListResponseLinksItem) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -3954,10 +4112,12 @@ func (p *PatchAudienceContactRequestEmailChannel) GetExtraProperties() map[strin
 }
 
 func (p *PatchAudienceContactRequestEmailChannel) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetEmail sets the Email field and marks it as non-optional;
@@ -4016,13 +4176,13 @@ func (p *PatchAudienceContactRequestEmailChannel) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	patchAudienceContactRequestEmailChannelMarketingConsentFieldSource     = big.NewInt(1 << 0)
 	patchAudienceContactRequestEmailChannelMarketingConsentFieldStatus     = big.NewInt(1 << 1)
 	patchAudienceContactRequestEmailChannelMarketingConsentFieldCapturedAt = big.NewInt(1 << 2)
 )
 
+// A contact's current consent status for email marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type PatchAudienceContactRequestEmailChannelMarketingConsent struct {
 	// The source from which the parent's entity was created.
 	Source *PatchAudienceContactRequestEmailChannelMarketingConsentSource `json:"source,omitempty" url:"source,omitempty"`
@@ -4066,10 +4226,12 @@ func (p *PatchAudienceContactRequestEmailChannelMarketingConsent) GetExtraProper
 }
 
 func (p *PatchAudienceContactRequestEmailChannelMarketingConsent) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -4143,11 +4305,11 @@ func (p *PatchAudienceContactRequestEmailChannelMarketingConsent) String() strin
 	return fmt.Sprintf("%#v", p)
 }
 
-// The source from which the parent's entity was created.
 var (
 	patchAudienceContactRequestEmailChannelMarketingConsentSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type PatchAudienceContactRequestEmailChannelMarketingConsentSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -4174,10 +4336,12 @@ func (p *PatchAudienceContactRequestEmailChannelMarketingConsentSource) GetExtra
 }
 
 func (p *PatchAudienceContactRequestEmailChannelMarketingConsentSource) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -4310,11 +4474,13 @@ func (p *PatchAudienceContactRequestMergeFieldsValue) GetDouble() float64 {
 }
 
 func (p *PatchAudienceContactRequestMergeFieldsValue) UnmarshalJSON(data []byte) error {
-	valuePatchAudienceContactRequestMergeFieldsValueAddr1 := new(PatchAudienceContactRequestMergeFieldsValueAddr1)
-	if err := json.Unmarshal(data, &valuePatchAudienceContactRequestMergeFieldsValueAddr1); err == nil {
-		p.typ = "PatchAudienceContactRequestMergeFieldsValueAddr1"
-		p.PatchAudienceContactRequestMergeFieldsValueAddr1 = valuePatchAudienceContactRequestMergeFieldsValueAddr1
-		return nil
+	if internal.MatchesObjectKeys(data, []string{"addr1", "addr2", "city", "state", "zip", "country"}, []string{"addr1", "city", "state", "zip"}) {
+		valuePatchAudienceContactRequestMergeFieldsValueAddr1 := new(PatchAudienceContactRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valuePatchAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+			p.typ = "PatchAudienceContactRequestMergeFieldsValueAddr1"
+			p.PatchAudienceContactRequestMergeFieldsValueAddr1 = valuePatchAudienceContactRequestMergeFieldsValueAddr1
+			return nil
+		}
 	}
 	var valueString string
 	if err := json.Unmarshal(data, &valueString); err == nil {
@@ -4326,6 +4492,20 @@ func (p *PatchAudienceContactRequestMergeFieldsValue) UnmarshalJSON(data []byte)
 	if err := json.Unmarshal(data, &valueDouble); err == nil {
 		p.typ = "Double"
 		p.Double = valueDouble
+		return nil
+	}
+	if internal.HasObjectKeys(data, []string{"addr1", "city", "state", "zip"}) {
+		valuePatchAudienceContactRequestMergeFieldsValueAddr1 := new(PatchAudienceContactRequestMergeFieldsValueAddr1)
+		if err := json.Unmarshal(data, &valuePatchAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+			p.typ = "PatchAudienceContactRequestMergeFieldsValueAddr1"
+			p.PatchAudienceContactRequestMergeFieldsValueAddr1 = valuePatchAudienceContactRequestMergeFieldsValueAddr1
+			return nil
+		}
+	}
+	valuePatchAudienceContactRequestMergeFieldsValueAddr1 := new(PatchAudienceContactRequestMergeFieldsValueAddr1)
+	if err := json.Unmarshal(data, &valuePatchAudienceContactRequestMergeFieldsValueAddr1); err == nil {
+		p.typ = "PatchAudienceContactRequestMergeFieldsValueAddr1"
+		p.PatchAudienceContactRequestMergeFieldsValueAddr1 = valuePatchAudienceContactRequestMergeFieldsValueAddr1
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, p)
@@ -4437,10 +4617,12 @@ func (p *PatchAudienceContactRequestMergeFieldsValueAddr1) GetExtraProperties() 
 }
 
 func (p *PatchAudienceContactRequestMergeFieldsValueAddr1) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetAddr1 sets the Addr1 field and marks it as non-optional;
@@ -4567,10 +4749,12 @@ func (p *PatchAudienceContactRequestSmsChannel) GetExtraProperties() map[string]
 }
 
 func (p *PatchAudienceContactRequestSmsChannel) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetMarketingConsent sets the MarketingConsent field and marks it as non-optional;
@@ -4629,13 +4813,13 @@ func (p *PatchAudienceContactRequestSmsChannel) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
-// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 var (
 	patchAudienceContactRequestSmsChannelMarketingConsentFieldSource     = big.NewInt(1 << 0)
 	patchAudienceContactRequestSmsChannelMarketingConsentFieldStatus     = big.NewInt(1 << 1)
 	patchAudienceContactRequestSmsChannelMarketingConsentFieldCapturedAt = big.NewInt(1 << 2)
 )
 
+// A contact's current consent status for SMS marketing communications. See the [Audiences (BETA) documentation](https://mailchimp.com/developer/marketing/docs/audiences-introduction) to learn about supported values.
 type PatchAudienceContactRequestSmsChannelMarketingConsent struct {
 	// The source from which the parent's entity was created.
 	Source *PatchAudienceContactRequestSmsChannelMarketingConsentSource `json:"source,omitempty" url:"source,omitempty"`
@@ -4680,10 +4864,12 @@ func (p *PatchAudienceContactRequestSmsChannelMarketingConsent) GetExtraProperti
 }
 
 func (p *PatchAudienceContactRequestSmsChannelMarketingConsent) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetSource sets the Source field and marks it as non-optional;
@@ -4757,11 +4943,11 @@ func (p *PatchAudienceContactRequestSmsChannelMarketingConsent) String() string 
 	return fmt.Sprintf("%#v", p)
 }
 
-// The source from which the parent's entity was created.
 var (
 	patchAudienceContactRequestSmsChannelMarketingConsentSourceFieldName = big.NewInt(1 << 0)
 )
 
+// The source from which the parent's entity was created.
 type PatchAudienceContactRequestSmsChannelMarketingConsentSource struct {
 	// The name of the entity's source
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -4788,10 +4974,12 @@ func (p *PatchAudienceContactRequestSmsChannelMarketingConsentSource) GetExtraPr
 }
 
 func (p *PatchAudienceContactRequestSmsChannelMarketingConsentSource) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -4900,6 +5088,22 @@ func (p *PatchAudienceContactRequestTagsItem) UnmarshalJSON(data []byte) error {
 		p.String = valueString
 		return nil
 	}
+	if internal.MatchesObjectKeys(data, []string{"name", "status"}, []string{"name", "status"}) {
+		valuePatchAudienceContactRequestTagsItemName := new(PatchAudienceContactRequestTagsItemName)
+		if err := json.Unmarshal(data, &valuePatchAudienceContactRequestTagsItemName); err == nil {
+			p.typ = "PatchAudienceContactRequestTagsItemName"
+			p.PatchAudienceContactRequestTagsItemName = valuePatchAudienceContactRequestTagsItemName
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"name", "status"}) {
+		valuePatchAudienceContactRequestTagsItemName := new(PatchAudienceContactRequestTagsItemName)
+		if err := json.Unmarshal(data, &valuePatchAudienceContactRequestTagsItemName); err == nil {
+			p.typ = "PatchAudienceContactRequestTagsItemName"
+			p.PatchAudienceContactRequestTagsItemName = valuePatchAudienceContactRequestTagsItemName
+			return nil
+		}
+	}
 	valuePatchAudienceContactRequestTagsItemName := new(PatchAudienceContactRequestTagsItemName)
 	if err := json.Unmarshal(data, &valuePatchAudienceContactRequestTagsItemName); err == nil {
 		p.typ = "PatchAudienceContactRequestTagsItemName"
@@ -4972,10 +5176,12 @@ func (p *PatchAudienceContactRequestTagsItemName) GetExtraProperties() map[strin
 }
 
 func (p *PatchAudienceContactRequestTagsItemName) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;

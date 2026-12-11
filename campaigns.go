@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Code generated from our API definition. DO NOT EDIT.
 
 package api
@@ -43,10 +59,12 @@ type CreateCampaignsRequest struct {
 }
 
 func (c *CreateCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetContentType sets the ContentType field and marks it as non-optional;
@@ -139,10 +157,12 @@ type CreateActionCancelSendCampaignsRequest struct {
 }
 
 func (c *CreateActionCancelSendCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -168,10 +188,12 @@ type CreateActionCreateResendCampaignsRequest struct {
 }
 
 func (c *CreateActionCreateResendCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -222,10 +244,12 @@ type CreateActionPauseCampaignsRequest struct {
 }
 
 func (c *CreateActionPauseCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -248,10 +272,12 @@ type CreateActionReplicateCampaignsRequest struct {
 }
 
 func (c *CreateActionReplicateCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -274,10 +300,12 @@ type CreateActionResumeCampaignsRequest struct {
 }
 
 func (c *CreateActionResumeCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -309,10 +337,12 @@ type CreateActionScheduleCampaignsRequest struct {
 }
 
 func (c *CreateActionScheduleCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -344,12 +374,18 @@ func (c *CreateActionScheduleCampaignsRequest) SetTimewarp(timewarp *bool) {
 }
 
 func (c *CreateActionScheduleCampaignsRequest) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateActionScheduleCampaignsRequest
-	var body unmarshaler
+	type embed CreateActionScheduleCampaignsRequest
+	var body = struct {
+		embed
+		ScheduleTime *internal.DateTime `json:"schedule_time"`
+	}{
+		embed: embed(*c),
+	}
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateActionScheduleCampaignsRequest(body)
+	*c = CreateActionScheduleCampaignsRequest(body.embed)
+	c.ScheduleTime = body.ScheduleTime.Time()
 	return nil
 }
 
@@ -379,10 +415,12 @@ type CreateActionSendCampaignsRequest struct {
 }
 
 func (c *CreateActionSendCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -411,10 +449,12 @@ type CreateActionTestCampaignsRequest struct {
 }
 
 func (c *CreateActionTestCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -472,10 +512,12 @@ type CreateActionUnscheduleCampaignsRequest struct {
 }
 
 func (c *CreateActionUnscheduleCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -507,10 +549,12 @@ type CreateFeedbackCampaignsRequest struct {
 }
 
 func (c *CreateFeedbackCampaignsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -575,10 +619,12 @@ type DeleteCampaignsRequest struct {
 }
 
 func (d *DeleteCampaignsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -604,10 +650,12 @@ type DeleteFeedbackCampaignsRequest struct {
 }
 
 func (d *DeleteFeedbackCampaignsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -649,10 +697,12 @@ type GetCampaignsRequest struct {
 }
 
 func (g *GetCampaignsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -709,10 +759,12 @@ type GetContentCampaignsRequest struct {
 }
 
 func (g *GetContentCampaignsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -758,10 +810,12 @@ type GetFeedbackCampaignsRequest struct {
 }
 
 func (g *GetFeedbackCampaignsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -853,10 +907,12 @@ type ListCampaignsRequest struct {
 }
 
 func (l *ListCampaignsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
@@ -997,10 +1053,12 @@ type ListFeedbackCampaignsRequest struct {
 }
 
 func (l *ListFeedbackCampaignsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -1043,10 +1101,12 @@ type ListSendChecklistCampaignsRequest struct {
 }
 
 func (l *ListSendChecklistCampaignsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -1070,7 +1130,6 @@ func (l *ListSendChecklistCampaignsRequest) SetExcludeFields(excludeFields []*st
 	l.require(listSendChecklistCampaignsRequestFieldExcludeFields)
 }
 
-// The HTML and plain-text content for a campaign.
 var (
 	campaignContentFieldLinks           = big.NewInt(1 << 0)
 	campaignContentFieldArchiveHTML     = big.NewInt(1 << 1)
@@ -1079,6 +1138,7 @@ var (
 	campaignContentFieldVariateContents = big.NewInt(1 << 4)
 )
 
+// The HTML and plain-text content for a campaign.
 type CampaignContent struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CampaignContentLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1141,10 +1201,12 @@ func (c *CampaignContent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CampaignContent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1224,7 +1286,6 @@ func (c *CampaignContent) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	campaignContentLinksItemFieldHref         = big.NewInt(1 << 0)
 	campaignContentLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1233,6 +1294,7 @@ var (
 	campaignContentLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CampaignContentLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1295,10 +1357,12 @@ func (c *CampaignContentLinksItem) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CampaignContentLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -1466,10 +1530,12 @@ func (c *CampaignContentVariateContentsItem) GetExtraProperties() map[string]int
 }
 
 func (c *CampaignContentVariateContentsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetContentLabel sets the ContentLabel field and marks it as non-optional;
@@ -1535,7 +1601,6 @@ func (c *CampaignContentVariateContentsItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// A specific feedback message from a specific campaign.
 var (
 	campaignFeedbackFieldLinks      = big.NewInt(1 << 0)
 	campaignFeedbackFieldBlockID    = big.NewInt(1 << 1)
@@ -1550,6 +1615,7 @@ var (
 	campaignFeedbackFieldUpdatedAt  = big.NewInt(1 << 10)
 )
 
+// A specific feedback message from a specific campaign.
 type CampaignFeedback struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*CampaignFeedbackLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -1666,10 +1732,12 @@ func (c *CampaignFeedback) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CampaignFeedback) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -1803,7 +1871,6 @@ func (c *CampaignFeedback) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	campaignFeedbackLinksItemFieldHref         = big.NewInt(1 << 0)
 	campaignFeedbackLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -1812,6 +1879,7 @@ var (
 	campaignFeedbackLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type CampaignFeedbackLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -1874,10 +1942,12 @@ func (c *CampaignFeedbackLinksItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (c *CampaignFeedbackLinksItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -2059,12 +2129,12 @@ func (c CreateActionCreateResendCampaignsRequestShortcutType) Ptr() *CreateActio
 	return &c
 }
 
-// Choose whether the campaign should use [Batch Delivery](https://mailchimp.com/help/schedule-batch-delivery/). Cannot be set to `true` for campaigns using [Timewarp](https://mailchimp.com/help/use-timewarp/).
 var (
 	createActionScheduleCampaignsRequestBatchDeliveryFieldBatchCount = big.NewInt(1 << 0)
 	createActionScheduleCampaignsRequestBatchDeliveryFieldBatchDelay = big.NewInt(1 << 1)
 )
 
+// Choose whether the campaign should use [Batch Delivery](https://mailchimp.com/help/schedule-batch-delivery/). Cannot be set to `true` for campaigns using [Timewarp](https://mailchimp.com/help/use-timewarp/).
 type CreateActionScheduleCampaignsRequestBatchDelivery struct {
 	// The number of batches for the campaign send.
 	BatchCount int `json:"batch_count" url:"batch_count"`
@@ -2100,10 +2170,12 @@ func (c *CreateActionScheduleCampaignsRequestBatchDelivery) GetExtraProperties()
 }
 
 func (c *CreateActionScheduleCampaignsRequestBatchDelivery) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetBatchCount sets the BatchCount field and marks it as non-optional;
@@ -2208,17 +2280,20 @@ func (c CreateCampaignsRequestContentType) Ptr() *CreateCampaignsRequestContentT
 	return &c
 }
 
-// List settings for the campaign.
 var (
 	createCampaignsRequestRecipientsFieldListID      = big.NewInt(1 << 0)
 	createCampaignsRequestRecipientsFieldSegmentOpts = big.NewInt(1 << 1)
+	createCampaignsRequestRecipientsFieldSegments    = big.NewInt(1 << 2)
 )
 
+// List settings for the campaign.
 type CreateCampaignsRequestRecipients struct {
 	// The unique list id.
 	ListID string `json:"list_id" url:"list_id"`
 	// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 	SegmentOpts *CreateCampaignsRequestRecipientsSegmentOpts `json:"segment_opts,omitempty" url:"segment_opts,omitempty"`
+	// The target and excluded segments for the new campaign. If `segment_opts` is sent too, as when another campaign's GET recipients are copied, it must describe the target these segments give the campaign, or the request returns an error. Up to 10 segments in each list.
+	Segments *CreateCampaignsRequestRecipientsSegments `json:"segments,omitempty" url:"segments,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2241,6 +2316,13 @@ func (c *CreateCampaignsRequestRecipients) GetSegmentOpts() *CreateCampaignsRequ
 	return c.SegmentOpts
 }
 
+func (c *CreateCampaignsRequestRecipients) GetSegments() *CreateCampaignsRequestRecipientsSegments {
+	if c == nil {
+		return nil
+	}
+	return c.Segments
+}
+
 func (c *CreateCampaignsRequestRecipients) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
@@ -2249,10 +2331,12 @@ func (c *CreateCampaignsRequestRecipients) GetExtraProperties() map[string]inter
 }
 
 func (c *CreateCampaignsRequestRecipients) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -2267,6 +2351,13 @@ func (c *CreateCampaignsRequestRecipients) SetListID(listID string) {
 func (c *CreateCampaignsRequestRecipients) SetSegmentOpts(segmentOpts *CreateCampaignsRequestRecipientsSegmentOpts) {
 	c.SegmentOpts = segmentOpts
 	c.require(createCampaignsRequestRecipientsFieldSegmentOpts)
+}
+
+// SetSegments sets the Segments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignsRequestRecipients) SetSegments(segments *CreateCampaignsRequestRecipientsSegments) {
+	c.Segments = segments
+	c.require(createCampaignsRequestRecipientsFieldSegments)
 }
 
 func (c *CreateCampaignsRequestRecipients) UnmarshalJSON(data []byte) error {
@@ -2311,13 +2402,13 @@ func (c *CreateCampaignsRequestRecipients) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 var (
 	createCampaignsRequestRecipientsSegmentOptsFieldConditions     = big.NewInt(1 << 0)
 	createCampaignsRequestRecipientsSegmentOptsFieldMatch          = big.NewInt(1 << 1)
 	createCampaignsRequestRecipientsSegmentOptsFieldSavedSegmentID = big.NewInt(1 << 2)
 )
 
+// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 type CreateCampaignsRequestRecipientsSegmentOpts struct {
 	Conditions *SegmentType `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// Segment match type.
@@ -2361,10 +2452,12 @@ func (c *CreateCampaignsRequestRecipientsSegmentOpts) GetExtraProperties() map[s
 }
 
 func (c *CreateCampaignsRequestRecipientsSegmentOpts) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConditions sets the Conditions field and marks it as non-optional;
@@ -2453,7 +2546,111 @@ func (c CreateCampaignsRequestRecipientsSegmentOptsMatch) Ptr() *CreateCampaigns
 	return &c
 }
 
-// [RSS](https://mailchimp.com/help/share-your-blog-posts-with-mailchimp/) options, specific to an RSS campaign.
+var (
+	createCampaignsRequestRecipientsSegmentsFieldExcluded = big.NewInt(1 << 0)
+	createCampaignsRequestRecipientsSegmentsFieldTargets  = big.NewInt(1 << 1)
+)
+
+// The target and excluded segments for the new campaign. If `segment_opts` is sent too, as when another campaign's GET recipients are copied, it must describe the target these segments give the campaign, or the request returns an error. Up to 10 segments in each list.
+type CreateCampaignsRequestRecipientsSegments struct {
+	// Segments whose contacts are excluded. At most 10.
+	Excluded []any `json:"excluded,omitempty" url:"excluded,omitempty"`
+	// Segments to send to. At most 10.
+	Targets []any `json:"targets,omitempty" url:"targets,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) GetExcluded() []any {
+	if c == nil {
+		return nil
+	}
+	return c.Excluded
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) GetTargets() []any {
+	if c == nil {
+		return nil
+	}
+	return c.Targets
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetExcluded sets the Excluded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignsRequestRecipientsSegments) SetExcluded(excluded []any) {
+	c.Excluded = excluded
+	c.require(createCampaignsRequestRecipientsSegmentsFieldExcluded)
+}
+
+// SetTargets sets the Targets field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignsRequestRecipientsSegments) SetTargets(targets []any) {
+	c.Targets = targets
+	c.require(createCampaignsRequestRecipientsSegmentsFieldTargets)
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateCampaignsRequestRecipientsSegments
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateCampaignsRequestRecipientsSegments(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) MarshalJSON() ([]byte, error) {
+	type embed CreateCampaignsRequestRecipientsSegments
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateCampaignsRequestRecipientsSegments) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 var (
 	createCampaignsRequestRssOptsFieldConstrainRssImg = big.NewInt(1 << 0)
 	createCampaignsRequestRssOptsFieldFeedURL         = big.NewInt(1 << 1)
@@ -2461,6 +2658,7 @@ var (
 	createCampaignsRequestRssOptsFieldSchedule        = big.NewInt(1 << 3)
 )
 
+// [RSS](https://mailchimp.com/help/share-your-blog-posts-with-mailchimp/) options, specific to an RSS campaign.
 type CreateCampaignsRequestRssOpts struct {
 	// Whether to add CSS to images in the RSS feed to constrain their width in campaigns.
 	ConstrainRssImg *bool `json:"constrain_rss_img,omitempty" url:"constrain_rss_img,omitempty"`
@@ -2514,10 +2712,12 @@ func (c *CreateCampaignsRequestRssOpts) GetExtraProperties() map[string]interfac
 }
 
 func (c *CreateCampaignsRequestRssOpts) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConstrainRssImg sets the ConstrainRssImg field and marks it as non-optional;
@@ -2616,7 +2816,6 @@ func (c CreateCampaignsRequestRssOptsFrequency) Ptr() *CreateCampaignsRequestRss
 	return &c
 }
 
-// The schedule for sending the RSS Campaign.
 var (
 	createCampaignsRequestRssOptsScheduleFieldDailySend       = big.NewInt(1 << 0)
 	createCampaignsRequestRssOptsScheduleFieldHour            = big.NewInt(1 << 1)
@@ -2624,6 +2823,7 @@ var (
 	createCampaignsRequestRssOptsScheduleFieldWeeklySendDay   = big.NewInt(1 << 3)
 )
 
+// The schedule for sending the RSS Campaign.
 type CreateCampaignsRequestRssOptsSchedule struct {
 	// The days of the week to send a daily RSS Campaign.
 	DailySend *CreateCampaignsRequestRssOptsScheduleDailySend `json:"daily_send,omitempty" url:"daily_send,omitempty"`
@@ -2677,10 +2877,12 @@ func (c *CreateCampaignsRequestRssOptsSchedule) GetExtraProperties() map[string]
 }
 
 func (c *CreateCampaignsRequestRssOptsSchedule) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetDailySend sets the DailySend field and marks it as non-optional;
@@ -2753,7 +2955,6 @@ func (c *CreateCampaignsRequestRssOptsSchedule) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The days of the week to send a daily RSS Campaign.
 var (
 	createCampaignsRequestRssOptsScheduleDailySendFieldFriday    = big.NewInt(1 << 0)
 	createCampaignsRequestRssOptsScheduleDailySendFieldMonday    = big.NewInt(1 << 1)
@@ -2764,6 +2965,7 @@ var (
 	createCampaignsRequestRssOptsScheduleDailySendFieldWednesday = big.NewInt(1 << 6)
 )
 
+// The days of the week to send a daily RSS Campaign.
 type CreateCampaignsRequestRssOptsScheduleDailySend struct {
 	// Sends the daily RSS Campaign on Fridays.
 	Friday *bool `json:"friday,omitempty" url:"friday,omitempty"`
@@ -2844,10 +3046,12 @@ func (c *CreateCampaignsRequestRssOptsScheduleDailySend) GetExtraProperties() ma
 }
 
 func (c *CreateCampaignsRequestRssOptsScheduleDailySend) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFriday sets the Friday field and marks it as non-optional;
@@ -2979,7 +3183,6 @@ func (c CreateCampaignsRequestRssOptsScheduleWeeklySendDay) Ptr() *CreateCampaig
 	return &c
 }
 
-// The settings for your campaign, including subject, from name, reply-to address, and more.
 var (
 	createCampaignsRequestSettingsFieldAuthenticate    = big.NewInt(1 << 0)
 	createCampaignsRequestSettingsFieldAutoFbPost      = big.NewInt(1 << 1)
@@ -2998,6 +3201,7 @@ var (
 	createCampaignsRequestSettingsFieldUseConversation = big.NewInt(1 << 14)
 )
 
+// The settings for your campaign, including subject, from name, reply-to address, and more.
 type CreateCampaignsRequestSettings struct {
 	// Whether Mailchimp [authenticated](https://mailchimp.com/help/about-email-authentication/) the campaign. Defaults to `true`.
 	Authenticate *bool `json:"authenticate,omitempty" url:"authenticate,omitempty"`
@@ -3150,10 +3354,12 @@ func (c *CreateCampaignsRequestSettings) GetExtraProperties() map[string]interfa
 }
 
 func (c *CreateCampaignsRequestSettings) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAuthenticate sets the Authenticate field and marks it as non-optional;
@@ -3303,13 +3509,13 @@ func (c *CreateCampaignsRequestSettings) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The preview for the campaign, rendered by social networks like Facebook and Twitter. [Learn more](https://mailchimp.com/help/enable-and-customize-social-cards/).
 var (
 	createCampaignsRequestSocialCardFieldDescription = big.NewInt(1 << 0)
 	createCampaignsRequestSocialCardFieldImageURL    = big.NewInt(1 << 1)
 	createCampaignsRequestSocialCardFieldTitle       = big.NewInt(1 << 2)
 )
 
+// The preview for the campaign, rendered by social networks like Facebook and Twitter. [Learn more](https://mailchimp.com/help/enable-and-customize-social-cards/).
 type CreateCampaignsRequestSocialCard struct {
 	// A short summary of the campaign to display.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
@@ -3354,10 +3560,12 @@ func (c *CreateCampaignsRequestSocialCard) GetExtraProperties() map[string]inter
 }
 
 func (c *CreateCampaignsRequestSocialCard) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -3455,7 +3663,6 @@ func (c CreateCampaignsRequestType) Ptr() *CreateCampaignsRequestType {
 	return &c
 }
 
-// The settings specific to A/B test campaigns.
 var (
 	createCampaignsRequestVariateSettingsFieldFromNames        = big.NewInt(1 << 0)
 	createCampaignsRequestVariateSettingsFieldReplyToAddresses = big.NewInt(1 << 1)
@@ -3466,6 +3673,7 @@ var (
 	createCampaignsRequestVariateSettingsFieldWinnerCriteria   = big.NewInt(1 << 6)
 )
 
+// The settings specific to A/B test campaigns.
 type CreateCampaignsRequestVariateSettings struct {
 	// The possible from names. The number of from_names provided must match the number of reply_to_addresses. If no from_names are provided, settings.from_name will be used.
 	FromNames []string `json:"from_names,omitempty" url:"from_names,omitempty"`
@@ -3546,10 +3754,12 @@ func (c *CreateCampaignsRequestVariateSettings) GetExtraProperties() map[string]
 }
 
 func (c *CreateCampaignsRequestVariateSettings) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFromNames sets the FromNames field and marks it as non-optional;
@@ -3734,13 +3944,13 @@ func (c CreateCampaignsRequestVariateSettingsWinnerCriteria) Ptr() *CreateCampai
 	return &c
 }
 
-// A specific feedback message from a specific campaign.
 var (
 	createFeedbackCampaignsResponseFieldBlockID    = big.NewInt(1 << 0)
 	createFeedbackCampaignsResponseFieldIsComplete = big.NewInt(1 << 1)
 	createFeedbackCampaignsResponseFieldMessage    = big.NewInt(1 << 2)
 )
 
+// A specific feedback message from a specific campaign.
 type CreateFeedbackCampaignsResponse struct {
 	// The block id for the editable block that the feedback addresses.
 	BlockID *int `json:"block_id,omitempty" url:"block_id,omitempty"`
@@ -3785,10 +3995,12 @@ func (c *CreateFeedbackCampaignsResponse) GetExtraProperties() map[string]interf
 }
 
 func (c *CreateFeedbackCampaignsResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetBlockID sets the BlockID field and marks it as non-optional;
@@ -3960,13 +4172,13 @@ func (l ListCampaignsRequestType) Ptr() *ListCampaignsRequestType {
 	return &l
 }
 
-// An array of campaigns.
 var (
 	listCampaignsResponseFieldLinks      = big.NewInt(1 << 0)
 	listCampaignsResponseFieldCampaigns  = big.NewInt(1 << 1)
 	listCampaignsResponseFieldTotalItems = big.NewInt(1 << 2)
 )
 
+// An array of campaigns.
 type ListCampaignsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListCampaignsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -4011,10 +4223,12 @@ func (l *ListCampaignsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListCampaignsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -4080,7 +4294,6 @@ func (l *ListCampaignsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listCampaignsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listCampaignsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -4089,6 +4302,7 @@ var (
 	listCampaignsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListCampaignsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4151,10 +4365,12 @@ func (l *ListCampaignsResponseLinksItem) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListCampaignsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -4272,7 +4488,6 @@ func (l ListCampaignsResponseLinksItemMethod) Ptr() *ListCampaignsResponseLinksI
 	return &l
 }
 
-// A summary of the comment feedback for a specific campaign.
 var (
 	listFeedbackCampaignsResponseFieldLinks      = big.NewInt(1 << 0)
 	listFeedbackCampaignsResponseFieldCampaignID = big.NewInt(1 << 1)
@@ -4280,6 +4495,7 @@ var (
 	listFeedbackCampaignsResponseFieldTotalItems = big.NewInt(1 << 3)
 )
 
+// A summary of the comment feedback for a specific campaign.
 type ListFeedbackCampaignsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFeedbackCampaignsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -4333,10 +4549,12 @@ func (l *ListFeedbackCampaignsResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListFeedbackCampaignsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -4409,7 +4627,6 @@ func (l *ListFeedbackCampaignsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// A specific feedback message from a specific campaign.
 var (
 	listFeedbackCampaignsResponseFeedbackItemFieldLinks      = big.NewInt(1 << 0)
 	listFeedbackCampaignsResponseFeedbackItemFieldBlockID    = big.NewInt(1 << 1)
@@ -4424,6 +4641,7 @@ var (
 	listFeedbackCampaignsResponseFeedbackItemFieldUpdatedAt  = big.NewInt(1 << 10)
 )
 
+// A specific feedback message from a specific campaign.
 type ListFeedbackCampaignsResponseFeedbackItem struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListFeedbackCampaignsResponseFeedbackItemLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -4540,10 +4758,12 @@ func (l *ListFeedbackCampaignsResponseFeedbackItem) GetExtraProperties() map[str
 }
 
 func (l *ListFeedbackCampaignsResponseFeedbackItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -4677,7 +4897,6 @@ func (l *ListFeedbackCampaignsResponseFeedbackItem) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFeedbackCampaignsResponseFeedbackItemLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFeedbackCampaignsResponseFeedbackItemLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -4686,6 +4905,7 @@ var (
 	listFeedbackCampaignsResponseFeedbackItemLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFeedbackCampaignsResponseFeedbackItemLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4748,10 +4968,12 @@ func (l *ListFeedbackCampaignsResponseFeedbackItemLinksItem) GetExtraProperties(
 }
 
 func (l *ListFeedbackCampaignsResponseFeedbackItemLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -4904,7 +5126,6 @@ func (l ListFeedbackCampaignsResponseFeedbackItemSource) Ptr() *ListFeedbackCamp
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listFeedbackCampaignsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listFeedbackCampaignsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -4913,6 +5134,7 @@ var (
 	listFeedbackCampaignsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListFeedbackCampaignsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -4975,10 +5197,12 @@ func (l *ListFeedbackCampaignsResponseLinksItem) GetExtraProperties() map[string
 }
 
 func (l *ListFeedbackCampaignsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -5096,13 +5320,13 @@ func (l ListFeedbackCampaignsResponseLinksItemMethod) Ptr() *ListFeedbackCampaig
 	return &l
 }
 
-// The send checklist for the campaign.
 var (
 	listSendChecklistCampaignsResponseFieldLinks   = big.NewInt(1 << 0)
 	listSendChecklistCampaignsResponseFieldIsReady = big.NewInt(1 << 1)
 	listSendChecklistCampaignsResponseFieldItems   = big.NewInt(1 << 2)
 )
 
+// The send checklist for the campaign.
 type ListSendChecklistCampaignsResponse struct {
 	// A list of link types and descriptions for the API schema documents.
 	Links []*ListSendChecklistCampaignsResponseLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
@@ -5147,10 +5371,12 @@ func (l *ListSendChecklistCampaignsResponse) GetExtraProperties() map[string]int
 }
 
 func (l *ListSendChecklistCampaignsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetLinks sets the Links field and marks it as non-optional;
@@ -5276,10 +5502,12 @@ func (l *ListSendChecklistCampaignsResponseItemsItem) GetExtraProperties() map[s
 }
 
 func (l *ListSendChecklistCampaignsResponseItemsItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetDetails sets the Details field and marks it as non-optional;
@@ -5378,7 +5606,6 @@ func (l ListSendChecklistCampaignsResponseItemsItemType) Ptr() *ListSendChecklis
 	return &l
 }
 
-// This object represents a link from the resource where it is found to another resource or action that may be performed.
 var (
 	listSendChecklistCampaignsResponseLinksItemFieldHref         = big.NewInt(1 << 0)
 	listSendChecklistCampaignsResponseLinksItemFieldMethod       = big.NewInt(1 << 1)
@@ -5387,6 +5614,7 @@ var (
 	listSendChecklistCampaignsResponseLinksItemFieldTargetSchema = big.NewInt(1 << 4)
 )
 
+// This object represents a link from the resource where it is found to another resource or action that may be performed.
 type ListSendChecklistCampaignsResponseLinksItem struct {
 	// This property contains a fully-qualified URL that can be called to retrieve the linked resource or perform the linked action.
 	Href *string `json:"href,omitempty" url:"href,omitempty"`
@@ -5449,10 +5677,12 @@ func (l *ListSendChecklistCampaignsResponseLinksItem) GetExtraProperties() map[s
 }
 
 func (l *ListSendChecklistCampaignsResponseLinksItem) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetHref sets the Href field and marks it as non-optional;
@@ -5570,17 +5800,20 @@ func (l ListSendChecklistCampaignsResponseLinksItemMethod) Ptr() *ListSendCheckl
 	return &l
 }
 
-// List settings for the campaign.
 var (
 	updateCampaignsRequestRecipientsFieldListID      = big.NewInt(1 << 0)
 	updateCampaignsRequestRecipientsFieldSegmentOpts = big.NewInt(1 << 1)
+	updateCampaignsRequestRecipientsFieldSegments    = big.NewInt(1 << 2)
 )
 
+// List settings for the campaign.
 type UpdateCampaignsRequestRecipients struct {
 	// The unique list id.
 	ListID *string `json:"list_id,omitempty" url:"list_id,omitempty"`
 	// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 	SegmentOpts *UpdateCampaignsRequestRecipientsSegmentOpts `json:"segment_opts,omitempty" url:"segment_opts,omitempty"`
+	// The target and excluded segments for the campaign. A list you leave out keeps its current segments, unless `list_id` changes in the same request, which clears both. A GET response can be sent back with either `segments` or `segment_opts` edited: the one sent back unchanged is not written. Changing both in one request returns an error. A `segment_opts` change describes one target, so it replaces every current target and keeps the exclusions, except an exclusion of the new target, which is removed. Up to 10 segments in each list.
+	Segments *UpdateCampaignsRequestRecipientsSegments `json:"segments,omitempty" url:"segments,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5603,6 +5836,13 @@ func (u *UpdateCampaignsRequestRecipients) GetSegmentOpts() *UpdateCampaignsRequ
 	return u.SegmentOpts
 }
 
+func (u *UpdateCampaignsRequestRecipients) GetSegments() *UpdateCampaignsRequestRecipientsSegments {
+	if u == nil {
+		return nil
+	}
+	return u.Segments
+}
+
 func (u *UpdateCampaignsRequestRecipients) GetExtraProperties() map[string]interface{} {
 	if u == nil {
 		return nil
@@ -5611,10 +5851,12 @@ func (u *UpdateCampaignsRequestRecipients) GetExtraProperties() map[string]inter
 }
 
 func (u *UpdateCampaignsRequestRecipients) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetListID sets the ListID field and marks it as non-optional;
@@ -5629,6 +5871,13 @@ func (u *UpdateCampaignsRequestRecipients) SetListID(listID *string) {
 func (u *UpdateCampaignsRequestRecipients) SetSegmentOpts(segmentOpts *UpdateCampaignsRequestRecipientsSegmentOpts) {
 	u.SegmentOpts = segmentOpts
 	u.require(updateCampaignsRequestRecipientsFieldSegmentOpts)
+}
+
+// SetSegments sets the Segments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignsRequestRecipients) SetSegments(segments *UpdateCampaignsRequestRecipientsSegments) {
+	u.Segments = segments
+	u.require(updateCampaignsRequestRecipientsFieldSegments)
 }
 
 func (u *UpdateCampaignsRequestRecipients) UnmarshalJSON(data []byte) error {
@@ -5673,7 +5922,6 @@ func (u *UpdateCampaignsRequestRecipients) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 var (
 	updateCampaignsRequestRecipientsSegmentOptsFieldConditions        = big.NewInt(1 << 0)
 	updateCampaignsRequestRecipientsSegmentOptsFieldMatch             = big.NewInt(1 << 1)
@@ -5681,6 +5929,7 @@ var (
 	updateCampaignsRequestRecipientsSegmentOptsFieldSavedSegmentID    = big.NewInt(1 << 3)
 )
 
+// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
 type UpdateCampaignsRequestRecipientsSegmentOpts struct {
 	Conditions *SegmentType `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// Segment match type.
@@ -5733,10 +5982,12 @@ func (u *UpdateCampaignsRequestRecipientsSegmentOpts) GetExtraProperties() map[s
 }
 
 func (u *UpdateCampaignsRequestRecipientsSegmentOpts) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetConditions sets the Conditions field and marks it as non-optional;
@@ -5895,7 +6146,111 @@ func (u *UpdateCampaignsRequestRecipientsSegmentOptsSavedSegmentID) Accept(visit
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
-// [RSS](https://mailchimp.com/help/share-your-blog-posts-with-mailchimp/) options for a campaign.
+var (
+	updateCampaignsRequestRecipientsSegmentsFieldExcluded = big.NewInt(1 << 0)
+	updateCampaignsRequestRecipientsSegmentsFieldTargets  = big.NewInt(1 << 1)
+)
+
+// The target and excluded segments for the campaign. A list you leave out keeps its current segments, unless `list_id` changes in the same request, which clears both. A GET response can be sent back with either `segments` or `segment_opts` edited: the one sent back unchanged is not written. Changing both in one request returns an error. A `segment_opts` change describes one target, so it replaces every current target and keeps the exclusions, except an exclusion of the new target, which is removed. Up to 10 segments in each list.
+type UpdateCampaignsRequestRecipientsSegments struct {
+	// Segments whose contacts are excluded. At most 10.
+	Excluded []any `json:"excluded,omitempty" url:"excluded,omitempty"`
+	// Segments to send to. At most 10.
+	Targets []any `json:"targets,omitempty" url:"targets,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) GetExcluded() []any {
+	if u == nil {
+		return nil
+	}
+	return u.Excluded
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) GetTargets() []any {
+	if u == nil {
+		return nil
+	}
+	return u.Targets
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetExcluded sets the Excluded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignsRequestRecipientsSegments) SetExcluded(excluded []any) {
+	u.Excluded = excluded
+	u.require(updateCampaignsRequestRecipientsSegmentsFieldExcluded)
+}
+
+// SetTargets sets the Targets field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignsRequestRecipientsSegments) SetTargets(targets []any) {
+	u.Targets = targets
+	u.require(updateCampaignsRequestRecipientsSegmentsFieldTargets)
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateCampaignsRequestRecipientsSegments
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateCampaignsRequestRecipientsSegments(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) MarshalJSON() ([]byte, error) {
+	type embed UpdateCampaignsRequestRecipientsSegments
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateCampaignsRequestRecipientsSegments) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
 var (
 	updateCampaignsRequestRssOptsFieldConstrainRssImg = big.NewInt(1 << 0)
 	updateCampaignsRequestRssOptsFieldFeedURL         = big.NewInt(1 << 1)
@@ -5903,6 +6258,7 @@ var (
 	updateCampaignsRequestRssOptsFieldSchedule        = big.NewInt(1 << 3)
 )
 
+// [RSS](https://mailchimp.com/help/share-your-blog-posts-with-mailchimp/) options for a campaign.
 type UpdateCampaignsRequestRssOpts struct {
 	// Whether to add CSS to images in the RSS feed to constrain their width in campaigns.
 	ConstrainRssImg *bool `json:"constrain_rss_img,omitempty" url:"constrain_rss_img,omitempty"`
@@ -5956,10 +6312,12 @@ func (u *UpdateCampaignsRequestRssOpts) GetExtraProperties() map[string]interfac
 }
 
 func (u *UpdateCampaignsRequestRssOpts) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetConstrainRssImg sets the ConstrainRssImg field and marks it as non-optional;
@@ -6058,7 +6416,6 @@ func (u UpdateCampaignsRequestRssOptsFrequency) Ptr() *UpdateCampaignsRequestRss
 	return &u
 }
 
-// The schedule for sending the RSS Campaign.
 var (
 	updateCampaignsRequestRssOptsScheduleFieldDailySend       = big.NewInt(1 << 0)
 	updateCampaignsRequestRssOptsScheduleFieldHour            = big.NewInt(1 << 1)
@@ -6066,6 +6423,7 @@ var (
 	updateCampaignsRequestRssOptsScheduleFieldWeeklySendDay   = big.NewInt(1 << 3)
 )
 
+// The schedule for sending the RSS Campaign.
 type UpdateCampaignsRequestRssOptsSchedule struct {
 	// The days of the week to send a daily RSS Campaign.
 	DailySend *UpdateCampaignsRequestRssOptsScheduleDailySend `json:"daily_send,omitempty" url:"daily_send,omitempty"`
@@ -6119,10 +6477,12 @@ func (u *UpdateCampaignsRequestRssOptsSchedule) GetExtraProperties() map[string]
 }
 
 func (u *UpdateCampaignsRequestRssOptsSchedule) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetDailySend sets the DailySend field and marks it as non-optional;
@@ -6195,7 +6555,6 @@ func (u *UpdateCampaignsRequestRssOptsSchedule) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The days of the week to send a daily RSS Campaign.
 var (
 	updateCampaignsRequestRssOptsScheduleDailySendFieldFriday    = big.NewInt(1 << 0)
 	updateCampaignsRequestRssOptsScheduleDailySendFieldMonday    = big.NewInt(1 << 1)
@@ -6206,6 +6565,7 @@ var (
 	updateCampaignsRequestRssOptsScheduleDailySendFieldWednesday = big.NewInt(1 << 6)
 )
 
+// The days of the week to send a daily RSS Campaign.
 type UpdateCampaignsRequestRssOptsScheduleDailySend struct {
 	// Sends the daily RSS Campaign on Fridays.
 	Friday *bool `json:"friday,omitempty" url:"friday,omitempty"`
@@ -6286,10 +6646,12 @@ func (u *UpdateCampaignsRequestRssOptsScheduleDailySend) GetExtraProperties() ma
 }
 
 func (u *UpdateCampaignsRequestRssOptsScheduleDailySend) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFriday sets the Friday field and marks it as non-optional;
@@ -6421,7 +6783,6 @@ func (u UpdateCampaignsRequestRssOptsScheduleWeeklySendDay) Ptr() *UpdateCampaig
 	return &u
 }
 
-// The settings for your campaign, including subject, from name, reply-to address, and more.
 var (
 	updateCampaignsRequestSettingsFieldAuthenticate    = big.NewInt(1 << 0)
 	updateCampaignsRequestSettingsFieldAutoFbPost      = big.NewInt(1 << 1)
@@ -6440,6 +6801,7 @@ var (
 	updateCampaignsRequestSettingsFieldUseConversation = big.NewInt(1 << 14)
 )
 
+// The settings for your campaign, including subject, from name, reply-to address, and more.
 type UpdateCampaignsRequestSettings struct {
 	// Whether Mailchimp [authenticated](https://mailchimp.com/help/about-email-authentication/) the campaign. Defaults to `true`.
 	Authenticate *bool `json:"authenticate,omitempty" url:"authenticate,omitempty"`
@@ -6592,10 +6954,12 @@ func (u *UpdateCampaignsRequestSettings) GetExtraProperties() map[string]interfa
 }
 
 func (u *UpdateCampaignsRequestSettings) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetAuthenticate sets the Authenticate field and marks it as non-optional;
@@ -6745,13 +7109,13 @@ func (u *UpdateCampaignsRequestSettings) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The preview for the campaign, rendered by social networks like Facebook and Twitter. [Learn more](https://mailchimp.com/help/enable-and-customize-social-cards/).
 var (
 	updateCampaignsRequestSocialCardFieldDescription = big.NewInt(1 << 0)
 	updateCampaignsRequestSocialCardFieldImageURL    = big.NewInt(1 << 1)
 	updateCampaignsRequestSocialCardFieldTitle       = big.NewInt(1 << 2)
 )
 
+// The preview for the campaign, rendered by social networks like Facebook and Twitter. [Learn more](https://mailchimp.com/help/enable-and-customize-social-cards/).
 type UpdateCampaignsRequestSocialCard struct {
 	// A short summary of the campaign to display.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
@@ -6796,10 +7160,12 @@ func (u *UpdateCampaignsRequestSocialCard) GetExtraProperties() map[string]inter
 }
 
 func (u *UpdateCampaignsRequestSocialCard) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -6865,7 +7231,6 @@ func (u *UpdateCampaignsRequestSocialCard) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The settings specific to A/B test campaigns.
 var (
 	updateCampaignsRequestVariateSettingsFieldFromNames        = big.NewInt(1 << 0)
 	updateCampaignsRequestVariateSettingsFieldReplyToAddresses = big.NewInt(1 << 1)
@@ -6876,6 +7241,7 @@ var (
 	updateCampaignsRequestVariateSettingsFieldWinnerCriteria   = big.NewInt(1 << 6)
 )
 
+// The settings specific to A/B test campaigns.
 type UpdateCampaignsRequestVariateSettings struct {
 	// The possible from names. The number of from_names provided must match the number of reply_to_addresses. If no from_names are provided, settings.from_name will be used.
 	FromNames []string `json:"from_names,omitempty" url:"from_names,omitempty"`
@@ -6956,10 +7322,12 @@ func (u *UpdateCampaignsRequestVariateSettings) GetExtraProperties() map[string]
 }
 
 func (u *UpdateCampaignsRequestVariateSettings) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFromNames sets the FromNames field and marks it as non-optional;
@@ -7174,10 +7542,12 @@ type UpdateCampaignsRequest struct {
 }
 
 func (u *UpdateCampaignsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -7275,10 +7645,12 @@ type UpdateFeedbackCampaignsRequest struct {
 }
 
 func (u *UpdateFeedbackCampaignsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
@@ -7351,10 +7723,12 @@ type UpsertContentCampaignsRequest struct {
 }
 
 func (u *UpsertContentCampaignsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetCampaignID sets the CampaignID field and marks it as non-optional;
