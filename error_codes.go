@@ -19,7 +19,14 @@
 package api
 
 import (
+	core "github.com/mailchimp/mailchimp-marketing-go-sdk/core"
 	internal "github.com/mailchimp/mailchimp-marketing-go-sdk/internal"
 )
 
-var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{}
+var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
+	413: func(apiError *core.APIError) error {
+		return &ContentTooLargeError{
+			APIError: apiError,
+		}
+	},
+}

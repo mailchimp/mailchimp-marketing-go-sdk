@@ -8189,28 +8189,29 @@ func (l *ListsAbuseReportsMergeFieldsValueAddr1) String() string {
 var (
 	listsPostFieldLinks           = big.NewInt(1 << 0)
 	listsPostFieldContactID       = big.NewInt(1 << 1)
-	listsPostFieldEmailAddress    = big.NewInt(1 << 2)
-	listsPostFieldEmailClient     = big.NewInt(1 << 3)
-	listsPostFieldEmailType       = big.NewInt(1 << 4)
-	listsPostFieldID              = big.NewInt(1 << 5)
-	listsPostFieldInterests       = big.NewInt(1 << 6)
-	listsPostFieldIPOpt           = big.NewInt(1 << 7)
-	listsPostFieldIPSignup        = big.NewInt(1 << 8)
-	listsPostFieldLanguage        = big.NewInt(1 << 9)
-	listsPostFieldLastChanged     = big.NewInt(1 << 10)
-	listsPostFieldLastNote        = big.NewInt(1 << 11)
-	listsPostFieldListID          = big.NewInt(1 << 12)
-	listsPostFieldLocation        = big.NewInt(1 << 13)
-	listsPostFieldMemberRating    = big.NewInt(1 << 14)
-	listsPostFieldMergeFields     = big.NewInt(1 << 15)
-	listsPostFieldStats           = big.NewInt(1 << 16)
-	listsPostFieldStatus          = big.NewInt(1 << 17)
-	listsPostFieldTags            = big.NewInt(1 << 18)
-	listsPostFieldTagsCount       = big.NewInt(1 << 19)
-	listsPostFieldTimestampOpt    = big.NewInt(1 << 20)
-	listsPostFieldTimestampSignup = big.NewInt(1 << 21)
-	listsPostFieldUniqueEmailID   = big.NewInt(1 << 22)
-	listsPostFieldVip             = big.NewInt(1 << 23)
+	listsPostFieldDateAdded       = big.NewInt(1 << 2)
+	listsPostFieldEmailAddress    = big.NewInt(1 << 3)
+	listsPostFieldEmailClient     = big.NewInt(1 << 4)
+	listsPostFieldEmailType       = big.NewInt(1 << 5)
+	listsPostFieldID              = big.NewInt(1 << 6)
+	listsPostFieldInterests       = big.NewInt(1 << 7)
+	listsPostFieldIPOpt           = big.NewInt(1 << 8)
+	listsPostFieldIPSignup        = big.NewInt(1 << 9)
+	listsPostFieldLanguage        = big.NewInt(1 << 10)
+	listsPostFieldLastChanged     = big.NewInt(1 << 11)
+	listsPostFieldLastNote        = big.NewInt(1 << 12)
+	listsPostFieldListID          = big.NewInt(1 << 13)
+	listsPostFieldLocation        = big.NewInt(1 << 14)
+	listsPostFieldMemberRating    = big.NewInt(1 << 15)
+	listsPostFieldMergeFields     = big.NewInt(1 << 16)
+	listsPostFieldStats           = big.NewInt(1 << 17)
+	listsPostFieldStatus          = big.NewInt(1 << 18)
+	listsPostFieldTags            = big.NewInt(1 << 19)
+	listsPostFieldTagsCount       = big.NewInt(1 << 20)
+	listsPostFieldTimestampOpt    = big.NewInt(1 << 21)
+	listsPostFieldTimestampSignup = big.NewInt(1 << 22)
+	listsPostFieldUniqueEmailID   = big.NewInt(1 << 23)
+	listsPostFieldVip             = big.NewInt(1 << 24)
 )
 
 // Individuals who are currently or have been previously subscribed to this list, including members who have bounced or unsubscribed.
@@ -8219,6 +8220,8 @@ type ListsPost struct {
 	Links []*ListsPostLinksItem `json:"_links,omitempty" url:"_links,omitempty"`
 	// A unique ID for the contact record.
 	ContactID *string `json:"contact_id,omitempty" url:"contact_id,omitempty"`
+	// The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+	DateAdded *time.Time `json:"date_added,omitempty" url:"date_added,omitempty"`
 	// Email address for a subscriber.
 	EmailAddress *string `json:"email_address,omitempty" url:"email_address,omitempty"`
 	// The list member's email client.
@@ -8283,6 +8286,13 @@ func (l *ListsPost) GetContactID() *string {
 		return nil
 	}
 	return l.ContactID
+}
+
+func (l *ListsPost) GetDateAdded() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.DateAdded
 }
 
 func (l *ListsPost) GetEmailAddress() *string {
@@ -8469,6 +8479,13 @@ func (l *ListsPost) SetContactID(contactID *string) {
 	l.require(listsPostFieldContactID)
 }
 
+// SetDateAdded sets the DateAdded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListsPost) SetDateAdded(dateAdded *time.Time) {
+	l.DateAdded = dateAdded
+	l.require(listsPostFieldDateAdded)
+}
+
 // SetEmailAddress sets the EmailAddress field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListsPost) SetEmailAddress(emailAddress *string) {
@@ -8627,6 +8644,7 @@ func (l *ListsPost) UnmarshalJSON(data []byte) error {
 	type embed ListsPost
 	var unmarshaler = struct {
 		embed
+		DateAdded       *internal.DateTime `json:"date_added,omitempty"`
 		LastChanged     *internal.DateTime `json:"last_changed,omitempty"`
 		TimestampOpt    *internal.DateTime `json:"timestamp_opt,omitempty"`
 		TimestampSignup *internal.DateTime `json:"timestamp_signup,omitempty"`
@@ -8637,6 +8655,7 @@ func (l *ListsPost) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	*l = ListsPost(unmarshaler.embed)
+	l.DateAdded = unmarshaler.DateAdded.TimePtr()
 	l.LastChanged = unmarshaler.LastChanged.TimePtr()
 	l.TimestampOpt = unmarshaler.TimestampOpt.TimePtr()
 	l.TimestampSignup = unmarshaler.TimestampSignup.TimePtr()
@@ -8653,11 +8672,13 @@ func (l *ListsPost) MarshalJSON() ([]byte, error) {
 	type embed ListsPost
 	var marshaler = struct {
 		embed
+		DateAdded       *internal.DateTime `json:"date_added,omitempty"`
 		LastChanged     *internal.DateTime `json:"last_changed,omitempty"`
 		TimestampOpt    *internal.DateTime `json:"timestamp_opt,omitempty"`
 		TimestampSignup *internal.DateTime `json:"timestamp_signup,omitempty"`
 	}{
 		embed:           embed(*l),
+		DateAdded:       internal.NewOptionalDateTime(l.DateAdded),
 		LastChanged:     internal.NewOptionalDateTime(l.LastChanged),
 		TimestampOpt:    internal.NewOptionalDateTime(l.TimestampOpt),
 		TimestampSignup: internal.NewOptionalDateTime(l.TimestampSignup),

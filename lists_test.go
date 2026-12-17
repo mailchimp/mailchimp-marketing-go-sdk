@@ -20734,6 +20734,14 @@ func TestSettersListsPost(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDateAdded", func(t *testing.T) {
+		obj := &ListsPost{}
+		var fernTestValueDateAdded *time.Time
+		obj.SetDateAdded(fernTestValueDateAdded)
+		assert.Equal(t, fernTestValueDateAdded, obj.DateAdded)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEmailAddress", func(t *testing.T) {
 		obj := &ListsPost{}
 		var fernTestValueEmailAddress *string
@@ -20977,6 +20985,39 @@ func TestGettersListsPost(t *testing.T) {
 			}
 		}()
 		_ = obj.GetContactID() // Should return zero value
+	})
+
+	t.Run("GetDateAdded", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListsPost{}
+		var expected *time.Time
+		obj.DateAdded = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDateAdded(), "getter should return the property value")
+	})
+
+	t.Run("GetDateAdded_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListsPost{}
+		obj.DateAdded = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDateAdded(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDateAdded_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListsPost
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDateAdded() // Should return zero value
 	})
 
 	t.Run("GetEmailAddress", func(t *testing.T) {
@@ -21747,6 +21788,37 @@ func TestSettersMarkExplicitListsPost(t *testing.T) {
 
 		// Act
 		obj.SetContactID(fernTestValueContactID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDateAdded_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListsPost{}
+		var fernTestValueDateAdded *time.Time
+
+		// Act
+		obj.SetDateAdded(fernTestValueDateAdded)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
