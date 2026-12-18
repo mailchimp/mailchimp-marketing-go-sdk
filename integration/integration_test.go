@@ -157,6 +157,16 @@ func TestMailchimpMarketingAPI(t *testing.T) {
 			listID = *created.ID
 		}},
 
+		{"GET /3.0/lists/{list_id}", func(t *testing.T) {
+			list, err := c.Lists.Get(ctx, &mailchimp.GetListsRequest{ListID: listID})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if deref(list.ID) != listID {
+				t.Errorf("id = %q, want %q", deref(list.ID), listID)
+			}
+		}},
+
 		{"POST /3.0/lists/{list_id}/members", func(t *testing.T) {
 			member, err := c.Lists.CreateMember(ctx, &mailchimp.CreateMemberListsRequest{
 				ListID:       listID,
