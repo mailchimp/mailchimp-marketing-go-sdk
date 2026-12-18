@@ -1,0 +1,3 @@
+# Test binaries and coverage output
+*.test
+*.out
